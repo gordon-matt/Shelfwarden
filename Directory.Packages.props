@@ -21,7 +21,7 @@
     <PackageVersion Include="Heroicsoft.NetForge.Abstractions" Version="1.3.2" />
     <PackageVersion Include="Heroicsoft.NetForge.Authentication" Version="1.3.2" />
     <PackageVersion Include="Heroicsoft.NetForge.Components" Version="1.3.2" />
-    <PackageVersion Include="Heroicsoft.NetForge.Components.Bootstrap" Version="1.3.2" />
+    <PackageVersion Include="Heroicsoft.NetForge.Components.Bootstrap" Version="1.3.2.1" />
     <PackageVersion Include="Heroicsoft.NetForge.Drawing" Version="1.3.2" />
     <PackageVersion Include="Heroicsoft.NetForge.Hangfire" Version="1.3.2" />
     <PackageVersion Include="Heroicsoft.NetForge.Results" Version="1.3.2" />
