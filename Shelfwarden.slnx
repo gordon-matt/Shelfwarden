@@ -1,4 +1,17 @@
 <Solution>
+  <Folder Name="/_Solution Items/">
+    <File Path=".cursorignore" />
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".env.example" />
+    <File Path=".gitignore" />
+    <File Path="CONTEXT.md" />
+    <File Path="create-installer-win.ps1" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="docker-compose.dcproj" Id="956119fc-191f-41aa-b23b-4c8b573f80ad">
     <Build />
   </Project>
