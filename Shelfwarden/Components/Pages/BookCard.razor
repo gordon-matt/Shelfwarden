@@ -110,7 +110,7 @@
         <div class="book-meta">
             <div class="book-title">@Book.Title</div>
             <div class="book-author">
-                @(string.IsNullOrEmpty(Book.PrimaryAuthor) ? "Unknown author" : Book.PrimaryAuthor)
+                @(string.IsNullOrEmpty(Book.PrimaryAuthor) ? L[ShelfwardenStrings.Card.UnknownAuthor] : Book.PrimaryAuthor)
             </div>
             @if (!string.IsNullOrEmpty(Book.SeriesName))
             {

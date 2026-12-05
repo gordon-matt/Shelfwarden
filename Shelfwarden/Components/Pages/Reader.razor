@@ -7,7 +7,7 @@
 @inject IJSRuntime JS
 @inject NavigationManager Nav
 
-<PageTitle>@(book?.Title ?? "Reader") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, book?.Title ?? L[ShelfwardenStrings.Common.Book]]</PageTitle>
 
 @* Full-viewport shell: fixed chrome (toolbar + bottom bar) + flex main row (optional bookmarks
    sidebar + document viewport). Zoom/transform never applies to chrome — only pdf.js canvas scale
@@ -16,11 +16,11 @@
    toggled via JS), not here — that's what stops the light→dark flash when the reader opens. *@
 <div class="reader-shell" @key="Id">
     <header class="reader-topbar reader-toolbar">
-        <a class="btn btn-sm btn-outline-secondary border-0" href="@($"books/{Id}")" title="Back">
+        <a class="btn btn-sm btn-outline-secondary border-0" href="@($"books/{Id}")" title="@L[ShelfwardenStrings.Common.Back]">
             <i class="bi bi-arrow-left"></i>
         </a>
         <div class="reader-title">
-            @(book?.Title ?? "Loading…")
+            @(book?.Title ?? L[ShelfwardenStrings.Common.Loading])
             @if (book is not null && book.Authors.Count > 0)
             {
                 <span class="text-secondary small ms-2">@book.Authors[0].Name</span>
@@ -28,25 +28,25 @@
         </div>
         @if (book?.FileFormat == EbookFormat.Epub)
         {
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="GoToFirstPageAsync" @onclick:preventDefault="true" title="First page (Home)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="GoToFirstPageAsync" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.FirstPage]">
                 <i class="bi bi-house"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="PrevPage" @onclick:preventDefault="true" title="Previous page (←)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="PrevPage" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.PrevPage]">
                 <i class="bi bi-chevron-left"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="NextPage" @onclick:preventDefault="true" title="Next page (→)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="NextPage" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.NextPage]">
                 <i class="bi bi-chevron-right"></i>
             </button>
         }
         else if (book?.FileFormat == EbookFormat.Pdf)
         {
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="GoToFirstPageAsync" @onclick:preventDefault="true" title="First page (Home)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="GoToFirstPageAsync" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.FirstPage]">
                 <i class="bi bi-house"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="PrevPdfPage" @onclick:preventDefault="true" title="Previous page (←)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="PrevPdfPage" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.PrevPage]">
                 <i class="bi bi-chevron-left"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="NextPdfPage" @onclick:preventDefault="true" title="Next page (→)">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="NextPdfPage" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.NextPage]">
                 <i class="bi bi-chevron-right"></i>
             </button>
         }
@@ -54,15 +54,15 @@
         {
             @if (book.FileFormat != EbookFormat.Unknown)
             {
-                <div class="btn-group btn-group-sm reader-zoom-group" role="group" aria-label="Zoom"
+                <div class="btn-group btn-group-sm reader-zoom-group" role="group" aria-label="@L[ShelfwardenStrings.Reader.Zoom]"
                      @onclick:stopPropagation="true" @onpointerdown:stopPropagation="true">
-                    <button type="button" class="btn btn-outline-secondary" @onclick="ZoomOutAsync" @onclick:preventDefault="true" title="Zoom out (smaller text / page)">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="ZoomOutAsync" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.ZoomOut]">
                         <i class="bi bi-zoom-out"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-secondary" @onclick="ResetZoomAsync" @onclick:preventDefault="true" title="Reset zoom">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="ResetZoomAsync" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.ResetZoom]">
                         <i class="bi bi-arrow-counterclockwise"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-secondary" @onclick="ZoomInAsync" @onclick:preventDefault="true" title="Zoom in (larger text / page)">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="ZoomInAsync" @onclick:preventDefault="true" title="@L[ShelfwardenStrings.Reader.ZoomIn]">
                         <i class="bi bi-zoom-in"></i>
                     </button>
                 </div>
@@ -75,17 +75,17 @@
                 <button type="button"
                         class="btn btn-sm btn-outline-secondary reader-dark-toggle"
                         @onclick="ToggleReaderDarkModeAsync"
-                        title="Toggle reader dark mode">
+                        title="@L[ShelfwardenStrings.Reader.DarkMode]">
                     <i class="bi bi-moon-stars reader-dark-toggle-icon-off"></i>
                     <i class="bi bi-sun reader-dark-toggle-icon-on"></i>
                 </button>
             }
 
-            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="AddBookmarkAsync" title="Bookmark this spot">
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="AddBookmarkAsync" title="@L[ShelfwardenStrings.Reader.BookmarkSpot]">
                 <i class="bi bi-bookmark-plus"></i>
             </button>
             <button type="button" class="btn btn-sm btn-outline-secondary @(showBookmarks ? "active" : null)"
-                    @onclick="ToggleBookmarks" title="Bookmarks">
+                    @onclick="ToggleBookmarks" title="@L[ShelfwardenStrings.Common.Bookmarks]">
                 <i class="bi bi-bookmarks"></i>
                 @if (bookmarks.Count > 0)
                 {
@@ -98,14 +98,14 @@
     <div class="reader-main">
         @if (showBookmarks)
         {
-            <aside class="reader-sidebar reader-bookmarks-panel" aria-label="Bookmarks">
+            <aside class="reader-sidebar reader-bookmarks-panel" aria-label="@L[ShelfwardenStrings.Common.Bookmarks]">
                 <div class="d-flex align-items-center justify-content-between mb-2">
-                    <strong>Bookmarks</strong>
-                    <button class="btn-close" aria-label="Close" @onclick="() => showBookmarks = false"></button>
+                    <strong>@L[ShelfwardenStrings.Common.Bookmarks]</strong>
+                    <button class="btn-close" aria-label="@L[ShelfwardenStrings.Common.Close]" @onclick="() => showBookmarks = false"></button>
                 </div>
                 @if (bookmarks.Count == 0)
                 {
-                    <p class="text-secondary small mb-0">No bookmarks yet. Use <i class="bi bi-bookmark-plus"></i> in the toolbar to drop one.</p>
+                    <p class="text-secondary small mb-0">@L[ShelfwardenStrings.Reader.NoBookmarks]</p>
                 }
                 else
                 {
@@ -115,20 +115,20 @@
                             bool isOpen = expandedBookmarkId == bm.Id;
                             <li class="bookmark-row flex-column align-items-stretch">
                                 <div class="d-flex align-items-start w-100">
-                                    <button class="btn btn-link p-0 text-start flex-grow-1" @onclick="() => GotoBookmarkAsync(bm)" title="Jump to this spot">
+                                    <button class="btn btn-link p-0 text-start flex-grow-1" @onclick="() => GotoBookmarkAsync(bm)" title="@L[ShelfwardenStrings.Reader.Jump]">
                                         <span class="d-block fw-semibold">@(bm.Title ?? DefaultBookmarkTitle(bm))</span>
                                         <span class="d-block text-secondary small">
                                             @bm.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
                                             @if (bm.PageNumber.HasValue)
                                             {
-                                                <text> · Page @bm.PageNumber</text>
+                                                <text> · @L[ShelfwardenStrings.BookDetail.Page, bm.PageNumber]</text>
                                             }
                                         </span>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-secondary border-0" title="Notes" @onclick="() => ToggleBookmarkNotes(bm)">
+                                    <button class="btn btn-sm btn-outline-secondary border-0" title="@L[ShelfwardenStrings.Common.Notes]" @onclick="() => ToggleBookmarkNotes(bm)">
                                         <i class="bi bi-journal-text"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-secondary border-0" title="Remove" @onclick="() => DeleteBookmarkAsync(bm)">
+                                    <button class="btn btn-sm btn-outline-secondary border-0" title="@L[ShelfwardenStrings.Common.Remove]" @onclick="() => DeleteBookmarkAsync(bm)">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
                                 </div>
@@ -136,10 +136,10 @@
                                 {
                                     <div class="w-100 mt-2">
                                         <textarea class="form-control form-control-sm" rows="3"
-                                                  placeholder="Add a note…" @bind="bookmarkNoteDraft"></textarea>
+                                                  placeholder="@L[ShelfwardenStrings.Reader.NotePlaceholder]" @bind="bookmarkNoteDraft"></textarea>
                                         <div class="d-flex align-items-center gap-2 mt-1">
                                             <button class="btn btn-sm btn-primary" disabled="@bookmarkNoteSaving"
-                                                    @onclick="() => SaveBookmarkNoteAsync(bm)">Save</button>
+                                                    @onclick="() => SaveBookmarkNoteAsync(bm)">@L[ShelfwardenStrings.Common.Save]</button>
                                             @if (bookmarkNoteFlash is not null)
                                             {
                                                 <span class="text-success small">@bookmarkNoteFlash</span>
@@ -161,14 +161,14 @@
                     <div class="empty-state reader-document-empty">
                         <i class="bi bi-exclamation-triangle empty-icon"></i>
                         <h3>@loadError</h3>
-                        <a class="btn btn-outline-secondary" href="books"><i class="bi bi-arrow-left"></i> Back to books</a>
+                        <a class="btn btn-outline-secondary" href="books"><i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.BookDetail.Back]</a>
                     </div>
                 }
                 else if (book is null)
                 {
                     <div class="text-center text-secondary py-5 reader-document-empty">
                         <div class="spinner-border" role="status"></div>
-                        <div class="mt-2">Loading book…</div>
+                        <div class="mt-2">@L[ShelfwardenStrings.BookDetail.Loading]</div>
                     </div>
                 }
                 else if (book.FileFormat == EbookFormat.Epub)
@@ -183,8 +183,8 @@
                 {
                     <div class="empty-state reader-document-empty">
                         <i class="bi bi-file-earmark-x empty-icon"></i>
-                        <h3>Unsupported format</h3>
-                        <p>Shelfwarden currently supports EPUB and PDF.</p>
+                        <h3>@L[ShelfwardenStrings.Reader.Unsupported]</h3>
+                        <p>@L[ShelfwardenStrings.Reader.UnsupportedHint]</p>
                     </div>
                 }
             </div>
@@ -196,7 +196,7 @@
         {
             <span class="text-secondary">
                 <i class="bi bi-bookmark"></i>
-                @(progressPercent.HasValue ? $"{progressPercent.Value:0}% read" : "Tracking progress…")
+                @(progressPercent.HasValue ? L[ShelfwardenStrings.Reader.Progress, progressPercent.Value.ToString("0")] : L[ShelfwardenStrings.Reader.Tracking])
             </span>
         }
         else if (book?.FileFormat == EbookFormat.Pdf)
@@ -205,22 +205,22 @@
                 <i class="bi bi-bookmark"></i>
                 @if (pdfPageCount > 0)
                 {
-                    <text>Page @pdfCurrentPage of @pdfPageCount</text>
+                    <text>@L[ShelfwardenStrings.Reader.PageOf, pdfCurrentPage, pdfPageCount]</text>
                     @if (progressPercent.HasValue)
                     {
-                        <span class="ms-2">@($"({progressPercent.Value:0}% read)")</span>
+                        <span class="ms-2">@L[ShelfwardenStrings.Reader.PercentRead, progressPercent.Value.ToString("0")]</span>
                     }
                 }
                 else
                 {
-                    <text>Loading…</text>
+                    <text>@L[ShelfwardenStrings.Common.Loading]</text>
                 }
             </span>
         }
         @if (lastSavedAt.HasValue)
         {
             <span class="ms-auto text-secondary small">
-                <i class="bi bi-cloud-check"></i> Saved @FormatRelative(lastSavedAt.Value)
+                <i class="bi bi-cloud-check"></i> @L[ShelfwardenStrings.Reader.Saved, FormatRelative(lastSavedAt.Value)]
             </span>
         }
     </footer>

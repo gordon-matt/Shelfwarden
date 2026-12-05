@@ -12,7 +12,7 @@
     <h1 class="mb-0">@L[ShelfwardenStrings.Nav.ExtraContent]</h1>
     <div class="d-flex gap-2">
         <button type="button" class="btn btn-sm btn-outline-primary" @onclick="OpenAddContentPicker"
-                disabled="@(scanning || addContentBusy)" title="Register files already on disk (paths are not moved)">
+                disabled="@(scanning || addContentBusy)" title="@L[ShelfwardenStrings.Extra.RegisterHint]">
             @if (addContentBusy)
             {
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
@@ -21,18 +21,18 @@
             {
                 <i class="bi bi-plus-lg me-1"></i>
             }
-            Add content
+            @L[ShelfwardenStrings.Extra.AddContent]
         </button>
         <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="ScanExtrasAsync" disabled="@(scanning || addContentBusy)">
             @if (scanning)
             {
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
-                <text>Scanning...</text>
+                <text>@L[ShelfwardenStrings.Extra.Scanning]</text>
             }
             else
             {
                 <i class="bi bi-arrow-repeat me-1"></i>
-                <text>Scan _extras folder</text>
+                <text>@L[ShelfwardenStrings.Extra.IntroScan]</text>
             }
         </button>
     </div>
@@ -58,10 +58,10 @@
 @* Filters — four equal columns on lg; fourth is empty when tag chips are hidden *@
 <div class="row g-2 mb-3 row-cols-1 row-cols-sm-2 row-cols-lg-4 align-items-end extra-content-filters">
     <div class="col">
-        <Field Label="Author" LabelClass="form-label small text-body-secondary mb-1">
+        <Field Label="@L[ShelfwardenStrings.Common.Author]" LabelClass="form-label small text-body-secondary mb-1">
             <select class="form-select form-select-sm" @bind="authorFilter" @bind:after="OnFiltersChangedAsync">
-                <option value="-1">None (unassigned)</option>
-                <option value="0">Any</option>
+                <option value="-1">@L[ShelfwardenStrings.Extra.NoneUnassigned]</option>
+                <option value="0">@L[ShelfwardenStrings.Common.Any]</option>
                 @if (authors is not null)
                 {
                     @foreach (var a in authors)
@@ -73,10 +73,10 @@
         </Field>
     </div>
     <div class="col">
-        <Field Label="Series" LabelClass="form-label small text-body-secondary mb-1">
+        <Field Label="@L[ShelfwardenStrings.Common.Series]" LabelClass="form-label small text-body-secondary mb-1">
             <select class="form-select form-select-sm" @bind="seriesFilter" @bind:after="OnFiltersChangedAsync">
-                <option value="-1">None (no series)</option>
-                <option value="0">Any</option>
+                <option value="-1">@L[ShelfwardenStrings.Extra.NoneSeries]</option>
+                <option value="0">@L[ShelfwardenStrings.Common.Any]</option>
                 @if (seriesList is not null)
                 {
                     @foreach (var s in seriesList)
@@ -88,20 +88,20 @@
         </Field>
     </div>
     <div class="col">
-        <Field Label="Tag" LabelClass="form-label small text-body-secondary mb-1">
+        <Field Label="@L[ShelfwardenStrings.Extra.Tag]" LabelClass="form-label small text-body-secondary mb-1">
             <select class="form-select form-select-sm" @bind="tagFilterMode" @bind:after="OnTagModeChangedAsync">
-                <option value="@TagFilterMode.Any">Any</option>
-                <option value="@TagFilterMode.None">None</option>
-                <option value="@TagFilterMode.Selected">Selected</option>
+                <option value="@TagFilterMode.Any">@L[ShelfwardenStrings.Common.Any]</option>
+                <option value="@TagFilterMode.None">@L[ShelfwardenStrings.Common.None]</option>
+                <option value="@TagFilterMode.Selected">@L[ShelfwardenStrings.Extra.Selected]</option>
             </select>
         </Field>
     </div>
     <div class="col extra-content-filters__tag-chips">
         @if (tagFilterMode == TagFilterMode.Selected)
         {
-            <label class="form-label small text-body-secondary mb-1">Tags (match all)</label>
+            <label class="form-label small text-body-secondary mb-1">@L[ShelfwardenStrings.Extra.TagsMatchAll]</label>
             <TagPicker TItem="AdditionalContentTagDto"
-                       Label="Tags"
+                       Label="@L[ShelfwardenStrings.Common.Tags]"
                        Selected="selectedTagFilters"
                        ChipClass="chip-tag"
                        NameOf="(t => t.Name)"
@@ -117,19 +117,19 @@
 @if (selectedIds.Count > 0)
 {
     <div class="d-flex align-items-center gap-2 mb-3 p-2 bg-body-secondary rounded">
-        <span class="small fw-semibold">@selectedIds.Count selected</span>
+        <span class="small fw-semibold">@L[ShelfwardenStrings.Books.Selected, selectedIds.Count]</span>
         <button type="button" class="btn btn-sm btn-danger" @onclick="BulkDeleteAsync" disabled="@bulkActionBusy">
             @if (bulkActionBusy)
             {
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
             }
-            <i class="bi bi-trash me-1"></i> Delete all
+            <i class="bi bi-trash me-1"></i> @L[ShelfwardenStrings.Extra.DeleteAll]
         </button>
         <button type="button" class="btn btn-sm btn-primary" @onclick="OpenBulkAssign" disabled="@bulkActionBusy">
-            <i class="bi bi-person-plus me-1"></i> Assign to Author
+            <i class="bi bi-person-plus me-1"></i> @L[ShelfwardenStrings.Extra.AssignAuthor]
         </button>
         <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="OpenBulkTags" disabled="@bulkActionBusy">
-            <i class="bi bi-tags me-1"></i> Edit tags
+            <i class="bi bi-tags me-1"></i> @L[ShelfwardenStrings.Extra.EditTags]
         </button>
     </div>
 }
@@ -138,15 +138,15 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading...</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Extra.Loading]</div>
     </div>
 }
 else if (loadedItems.Count == 0)
 {
     <div class="empty-state">
         <i class="bi bi-folder2 empty-icon"></i>
-        <h3>No extra content</h3>
-        <p>Drop files into the <code>_extras</code> folder and click &quot;Scan _extras folder&quot;, or use <strong>Add content</strong> to register files elsewhere on disk.</p>
+        <h3>@L[ShelfwardenStrings.Extra.Empty]</h3>
+        <p>@L[ShelfwardenStrings.Extra.EmptyHint]</p>
     </div>
 }
 else
@@ -156,7 +156,7 @@ else
             <input class="form-check-input" type="checkbox" id="selectAll"
                    @bind="allSelected"
                    @bind:after="ToggleSelectAll" />
-            <label class="form-check-label" for="selectAll">Select all (visible)</label>
+            <label class="form-check-label" for="selectAll">@L[ShelfwardenStrings.Extra.SelectAll]</label>
         </div>
         <span class="text-secondary small">
             @totalCount total · showing @loadedItems.Count loaded
@@ -199,7 +199,7 @@ else
                         <div class="text-secondary small">
                             @if (item.IsManuallyImported)
                             {
-                                <span class="badge text-bg-info me-1" title="File path was registered as-is; not under _extras">External</span>
+                                <span class="badge text-bg-info me-1" title="@L[ShelfwardenStrings.Extra.ExternalHint]">@L[ShelfwardenStrings.Extra.External]</span>
                             }
                             @if (item.AuthorName is not null)
                             {
@@ -207,7 +207,7 @@ else
                             }
                             else
                             {
-                                <span class="fst-italic">Unassigned</span>
+                                <span class="fst-italic">@L[ShelfwardenStrings.Extra.Unassigned]</span>
                             }
                         </div>
                         <div class="text-secondary small">@FormatBytes(item.FileSizeBytes)</div>
@@ -232,7 +232,7 @@ else
         </small>
         @if (isLoadingMore && loadedItems.Count > 0)
         {
-            <span class="text-secondary small"><span class="spinner-border spinner-border-sm me-1" role="status"></span>Loading more…</span>
+            <span class="text-secondary small"><span class="spinner-border spinner-border-sm me-1" role="status"></span>@L[ShelfwardenStrings.Books.LoadingMore]</span>
         }
     </div>
     @if (hasMorePages || isLoadingMore)
@@ -270,7 +270,7 @@ else
                     </Field>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" @onclick="() => bulkAssignOpen = false">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="() => bulkAssignOpen = false">@L[ShelfwardenStrings.Common.Cancel]</button>
                     <button type="button" class="btn btn-primary"
                             disabled="@(bulkActionBusy || bulkAssignAuthorId == 0)"
                             @onclick="BulkAssignToAuthorAsync">

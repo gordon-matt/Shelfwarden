@@ -190,7 +190,7 @@ public partial class AuthorDetail : ComponentBase
     {
         assignEntityId = bookId;
         assignEntityType = "book";
-        assignEntityLabel = "book";
+        assignEntityLabel = L[ShelfwardenStrings.Common.Book];
         assignEntityName = bookTitle;
         isAssignContentModalOpen = true;
     }
@@ -199,7 +199,7 @@ public partial class AuthorDetail : ComponentBase
     {
         assignEntityId = seriesId;
         assignEntityType = "series";
-        assignEntityLabel = "series";
+        assignEntityLabel = L[ShelfwardenStrings.Common.Series];
         assignEntityName = seriesName;
         isAssignContentModalOpen = true;
     }

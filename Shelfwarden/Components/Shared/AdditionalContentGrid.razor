@@ -86,7 +86,7 @@
                                     · @FormatBytes(item.FileSizeBytes)
                                     @if (item.Books.Count > 0)
                                     {
-                                        <span> · @item.Books.Count book@(item.Books.Count == 1 ? "" : "s")</span>
+                                        <span> · @(item.Books.Count == 1 ? L[ShelfwardenStrings.Books.BookCount, item.Books.Count] : L[ShelfwardenStrings.Books.BookCountPlural, item.Books.Count])</span>
                                     }
                                     @if (item.Series.Count > 0)
                                     {
@@ -124,7 +124,7 @@
                             · @FormatBytes(item.FileSizeBytes)
                             @if (item.Books.Count > 0)
                             {
-                                <span> · @item.Books.Count book@(item.Books.Count == 1 ? "" : "s")</span>
+                                <span> · @(item.Books.Count == 1 ? L[ShelfwardenStrings.Books.BookCount, item.Books.Count] : L[ShelfwardenStrings.Books.BookCountPlural, item.Books.Count])</span>
                             }
                             @if (item.Series.Count > 0)
                             {

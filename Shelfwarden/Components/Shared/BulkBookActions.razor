@@ -7,16 +7,16 @@
     <button type="button"
             class="btn btn-sm btn-outline-primary"
             disabled="@busy"
-            title="Add selected books to a collection"
+            title="@L[ShelfwardenStrings.Bulk.AddCollectionTitle]"
             @onclick="OpenCollectionModalAsync">
-        <i class="bi bi-bookshelf"></i> Add to collection
+        <i class="bi bi-bookshelf"></i> @L[ShelfwardenStrings.AddTo.Collection]
     </button>
     <button type="button"
             class="btn btn-sm btn-outline-primary"
             disabled="@busy"
-            title="Append selected books to a reading list"
+            title="@L[ShelfwardenStrings.Bulk.AddListTitle]"
             @onclick="OpenReadingListModalAsync">
-        <i class="bi bi-list-ol"></i> Add to reading list
+        <i class="bi bi-list-ol"></i> @L[ShelfwardenStrings.AddTo.ReadingList]
     </button>
 }
 
@@ -26,8 +26,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Add to collection</h5>
-                    <button type="button" class="btn-close" @onclick="CloseCollectionModal" aria-label="Close"></button>
+                    <h5 class="modal-title">@L[ShelfwardenStrings.AddTo.Collection]</h5>
+                    <button type="button" class="btn-close" @onclick="CloseCollectionModal" aria-label="@L[ShelfwardenStrings.Common.Close]"></button>
                 </div>
                 <div class="modal-body">
                     @if (collectionsLoadError is not null)
@@ -36,11 +36,11 @@
                     }
                     else if (writableCollections.Count == 0)
                     {
-                        <p class="text-secondary mb-0">No collections you can add to. Create one from the Collections page.</p>
+                        <p class="text-secondary mb-0">@L[ShelfwardenStrings.Bulk.NoCollections]</p>
                     }
                     else
                     {
-                        <Field Label="Collection" LabelClass="form-label">
+                        <Field Label="@L[ShelfwardenStrings.Common.Collection]" LabelClass="form-label">
                             <select class="form-select" @bind="selectedCollectionId">
                                 @foreach (var c in writableCollections)
                                 {
@@ -49,7 +49,7 @@
                             </select>
                         </Field>
                         <p class="small text-secondary mt-2 mb-0">
-                            Adds @SelectedBookIds.Count book@(SelectedBookIds.Count == 1 ? "" : "s") (skips any already in the collection).
+                            @(SelectedBookIds.Count == 1 ? L[ShelfwardenStrings.Bulk.Adds, SelectedBookIds.Count] : L[ShelfwardenStrings.Bulk.AddsPlural, SelectedBookIds.Count])
                         </p>
                     }
                     @if (bulkActionError is not null)
@@ -58,7 +58,7 @@
                     }
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseCollectionModal" disabled="@busy">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseCollectionModal" disabled="@busy">@L[ShelfwardenStrings.Common.Cancel]</button>
                     <button type="button"
                             class="btn btn-primary"
                             disabled="@(busy || writableCollections.Count == 0)"
@@ -67,7 +67,7 @@
                         {
                             <span class="spinner-border spinner-border-sm me-1"></span>
                         }
-                        Add
+                        @L[ShelfwardenStrings.Common.Add]
                     </button>
                 </div>
             </div>
@@ -81,8 +81,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Add to reading list</h5>
-                    <button type="button" class="btn-close" @onclick="CloseReadingListModal" aria-label="Close"></button>
+                    <h5 class="modal-title">@L[ShelfwardenStrings.AddTo.ReadingList]</h5>
+                    <button type="button" class="btn-close" @onclick="CloseReadingListModal" aria-label="@L[ShelfwardenStrings.Common.Close]"></button>
                 </div>
                 <div class="modal-body">
                     @if (readingListsLoadError is not null)
@@ -91,11 +91,11 @@
                     }
                     else if (readingLists.Count == 0)
                     {
-                        <p class="text-secondary mb-0">No reading lists yet. Create one from the Reading lists page.</p>
+                        <p class="text-secondary mb-0">@L[ShelfwardenStrings.Bulk.NoLists]</p>
                     }
                     else
                     {
-                        <Field Label="Reading list" LabelClass="form-label">
+                        <Field Label="@L[ShelfwardenStrings.Bulk.ReadingList]" LabelClass="form-label">
                             <select class="form-select" @bind="selectedReadingListId">
                                 @foreach (var l in readingLists)
                                 {
@@ -104,7 +104,7 @@
                             </select>
                         </Field>
                         <p class="small text-secondary mt-2 mb-0">
-                            Appends @SelectedBookIds.Count book@(SelectedBookIds.Count == 1 ? "" : "s") to the end (skips duplicates).
+                            @(SelectedBookIds.Count == 1 ? L[ShelfwardenStrings.Bulk.Appends, SelectedBookIds.Count] : L[ShelfwardenStrings.Bulk.AppendsPlural, SelectedBookIds.Count])
                         </p>
                     }
                     @if (bulkActionError is not null)
@@ -113,7 +113,7 @@
                     }
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseReadingListModal" disabled="@busy">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseReadingListModal" disabled="@busy">@L[ShelfwardenStrings.Common.Cancel]</button>
                     <button type="button"
                             class="btn btn-primary"
                             disabled="@(busy || readingLists.Count == 0)"
@@ -122,7 +122,7 @@
                         {
                             <span class="spinner-border spinner-border-sm me-1"></span>
                         }
-                        Add
+                        @L[ShelfwardenStrings.Common.Add]
                     </button>
                 </div>
             </div>

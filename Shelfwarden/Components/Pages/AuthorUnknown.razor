@@ -7,38 +7,38 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Common.Loading]</div>
     </div>
 }
 else if (author is null)
 {
-    <PageTitle>Unknown - Shelfwarden</PageTitle>
+    <PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Authors.Unknown]]</PageTitle>
     <div class="empty-state">
         <i class="bi bi-patch-question empty-icon"></i>
-        <h3>Could not load</h3>
-        <p>Books without authors could not be loaded.</p>
-        <a class="btn btn-outline-primary" href="authors"><i class="bi bi-arrow-left"></i> Back to authors</a>
+        <h3>@L[ShelfwardenStrings.Authors.CouldNotLoad]</h3>
+        <p>@L[ShelfwardenStrings.Authors.CouldNotLoadHint]</p>
+        <a class="btn btn-outline-primary" href="authors"><i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.Authors.Back]</a>
     </div>
 }
 else
 {
-    <PageTitle>Unknown - Shelfwarden</PageTitle>
+    <PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Authors.Unknown]]</PageTitle>
 
     <div class="author-header mb-4">
         <div class="author-header-photo author-header-photo-unknown no-photo">
             <i class="bi bi-question-lg placeholder-icon text-secondary"></i>
         </div>
         <div class="author-header-body">
-            <h1 class="mb-2">Unknown</h1>
+            <h1 class="mb-2">@L[ShelfwardenStrings.Authors.Unknown]</h1>
             <div class="text-secondary small mb-3">
-                @author.BookCount book@(author.BookCount == 1 ? "" : "s") (no linked authors)
+                @(author.BookCount == 1 ? L[ShelfwardenStrings.Authors.NoLinked, author.BookCount] : L[ShelfwardenStrings.Authors.NoLinkedPlural, author.BookCount])
                 @if (author.SeriesGroups.Count > 0)
                 {
-                    <span> · @author.SeriesGroups.Count series</span>
+                    <span> · @(author.SeriesGroups.Count == 1 ? L[ShelfwardenStrings.SeriesPage.One] : L[ShelfwardenStrings.SeriesPage.Count, author.SeriesGroups.Count])</span>
                 }
             </div>
             <p class="text-secondary mb-0">
-                These books are not linked to any author record. Assign authors from each book’s edit page or batch edit.
+                @L[ShelfwardenStrings.Authors.UnlinkedHint]
             </p>
         </div>
     </div>
@@ -47,8 +47,8 @@ else
     {
         <section class="mb-5">
             <div class="d-flex justify-content-between align-items-end mb-3">
-                <h2 class="mb-0">Series</h2>
-                <a class="small text-decoration-none" href="series">Browse all series <i class="bi bi-arrow-right"></i></a>
+                <h2 class="mb-0">@L[ShelfwardenStrings.Common.Series]</h2>
+                <a class="small text-decoration-none" href="series">@L[ShelfwardenStrings.Authors.BrowseSeries] <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="book-grid">
                 @foreach (var s in author.SeriesGroups)
@@ -58,7 +58,7 @@ else
                         <div class="series-tile-body">
                             <div class="series-tile-name text-truncate">@s.SeriesName</div>
                             <div class="series-tile-count text-secondary small">
-                                @s.BookCount book@(s.BookCount == 1 ? "" : "s")
+                                @(s.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, s.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, s.BookCount])
                             </div>
                         </div>
                     </a>
@@ -71,7 +71,7 @@ else
     {
         <section>
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                <h2 class="mb-0">Standalone books</h2>
+                <h2 class="mb-0">@L[ShelfwardenStrings.Authors.Standalone]</h2>
                 <div class="d-flex align-items-center gap-2">
                     <AuthorizeView Roles="@WellKnownRoles.Administrator">
                         <Authorized>
@@ -81,24 +81,24 @@ else
                                 <i class="bi bi-check2-square"></i>
                                 @if (selectMode)
                                 {
-                                    <span class="ms-1">@selectedBookIds.Count selected</span>
+                                    <span class="ms-1">@L[ShelfwardenStrings.Books.Selected, selectedBookIds.Count]</span>
                                 }
                                 else
                                 {
-                                    <span class="ms-1">Select</span>
+                                    <span class="ms-1">@L[ShelfwardenStrings.Common.Select]</span>
                                 }
                             </button>
                             @if (selectMode)
                             {
                                 <button class="btn btn-sm btn-outline-secondary" @onclick="SelectAll">
-                                    <i class="bi bi-check2-all"></i> Select all
+                                    <i class="bi bi-check2-all"></i> @L[ShelfwardenStrings.Books.SelectAll]
                                 </button>
                                 <button class="btn btn-sm btn-outline-secondary" @onclick="ClearSelection" disabled="@(selectedBookIds.Count == 0)">
-                                    <i class="bi bi-x-circle"></i> Clear
+                                    <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Common.Clear]
                                 </button>
                                 <BulkBookActions SelectedBookIds="selectedBookIds" />
                                 <button class="btn btn-sm btn-primary" @onclick="GoToBatchEdit" disabled="@(selectedBookIds.Count == 0)">
-                                    <i class="bi bi-pencil-square"></i> Batch edit
+                                    <i class="bi bi-pencil-square"></i> @L[ShelfwardenStrings.Books.BatchEdit]
                                 </button>
                             }
                         </Authorized>
@@ -128,9 +128,9 @@ else
     {
         <div class="empty-state">
             <i class="bi bi-book empty-icon"></i>
-            <h3>No books without authors</h3>
-            <p>Every book in the library is linked to at least one author.</p>
-            <a class="btn btn-outline-primary" href="authors"><i class="bi bi-arrow-left"></i> Back to authors</a>
+            <h3>@L[ShelfwardenStrings.Authors.NoUnlinked]</h3>
+            <p>@L[ShelfwardenStrings.Authors.AllLinked]</p>
+            <a class="btn btn-outline-primary" href="authors"><i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.Authors.Back]</a>
         </div>
     }
 }

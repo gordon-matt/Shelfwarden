@@ -2,27 +2,27 @@
 @inject ILogger<CardHeaderImageSelector> Logger
 
 <div class="card-header-image-selector">
-    <label class="form-label">Tile header image</label>
+    <label class="form-label">@L[ShelfwardenStrings.Banner.Label]</label>
     <div class="btn-group-vertical btn-group-sm mb-3 d-flex flex-column align-items-stretch" role="group">
         <input type="radio" class="btn-check" name="@_groupName" id="@($"{_groupName}-rand")"
                checked="@(Mode == CardHeaderBannerMode.RandomCovers)"
                @onchange="@(() => SetMode(CardHeaderBannerMode.RandomCovers))" />
         <label class="btn btn-outline-secondary text-start" for="@($"{_groupName}-rand")">
-            <i class="bi bi-shuffle me-1"></i> Random covers (up to @CardBannerLimits.MaxStripCovers from this list; refreshes each visit)
+            <i class="bi bi-shuffle me-1"></i> @L[ShelfwardenStrings.Banner.Random, CardBannerLimits.MaxStripCovers]
         </label>
 
         <input type="radio" class="btn-check" name="@_groupName" id="@($"{_groupName}-up")"
                checked="@(Mode == CardHeaderBannerMode.UploadedImage)"
                @onchange="@(() => SetMode(CardHeaderBannerMode.UploadedImage))" />
         <label class="btn btn-outline-secondary text-start" for="@($"{_groupName}-up")">
-            <i class="bi bi-image me-1"></i> Upload an image
+            <i class="bi bi-image me-1"></i> @L[ShelfwardenStrings.Banner.Upload]
         </label>
 
         <input type="radio" class="btn-check" name="@_groupName" id="@($"{_groupName}-sel")"
                checked="@(Mode == CardHeaderBannerMode.SelectedBooks)"
                @onchange="@(() => SetMode(CardHeaderBannerMode.SelectedBooks))" />
         <label class="btn btn-outline-secondary text-start" for="@($"{_groupName}-sel")">
-            <i class="bi bi-grid-3x2-gap me-1"></i> Choose up to @CardBannerLimits.MaxStripCovers books
+            <i class="bi bi-grid-3x2-gap me-1"></i> @L[ShelfwardenStrings.Banner.Choose, CardBannerLimits.MaxStripCovers]
         </label>
     </div>
 
@@ -30,7 +30,7 @@
     {
         <div class="mb-3">
             <InputFile OnChange="OnFileChosenAsync" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control form-control-sm" />
-            <div class="form-text">JPG, PNG, GIF, or WebP. Max 2 MB.</div>
+            <div class="form-text">@L[ShelfwardenStrings.Banner.FileHint]</div>
         </div>
     }
 
@@ -40,7 +40,7 @@
             <div class="d-flex flex-wrap gap-1 mb-2">
                 @if (SelectedBooks.Count == 0)
                 {
-                    <span class="text-secondary small fst-italic">No books selected yet.</span>
+                    <span class="text-secondary small fst-italic">@L[ShelfwardenStrings.Banner.NoneSelected]</span>
                 }
                 else
                 {
@@ -48,7 +48,7 @@
                     {
                         <span class="chip chip-tag">
                             <span>@b.Title</span>
-                            <button type="button" class="btn-close btn-close-sm ms-1" aria-label="Remove"
+                            <button type="button" class="btn-close btn-close-sm ms-1" aria-label="@L[ShelfwardenStrings.Common.Remove]"
                                     @onclick="@(() => RemoveBookAsync(b))"></button>
                         </span>
                     }
@@ -56,7 +56,7 @@
             </div>
             <div class="position-relative">
                 <input class="form-control form-control-sm" type="text"
-                       placeholder="Search books in this list…"
+                       placeholder="@L[ShelfwardenStrings.Banner.Search]"
                        value="@bookQuery"
                        @oninput="OnBookQueryInput"
                        @onfocus="@(() => showSuggestions = true)" />
@@ -78,7 +78,7 @@
                     </ul>
                 }
             </div>
-            <div class="form-text">Pick at most @CardBannerLimits.MaxStripCovers; order is left to right on the tile.</div>
+            <div class="form-text">@L[ShelfwardenStrings.Banner.PickHint, CardBannerLimits.MaxStripCovers]</div>
         </div>
     }
 </div>

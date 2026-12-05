@@ -8,23 +8,23 @@
 @inject IConfiguration Configuration
 @using Microsoft.AspNetCore.Components.Forms
 
-<PageTitle>@(collection?.Name ?? "Collection") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, collection?.Name ?? L[ShelfwardenStrings.Common.Collection]]</PageTitle>
 
 @if (loading)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading collection…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.CollectionDetail.Loading]</div>
     </div>
 }
 else if (collection is null)
 {
     <div class="empty-state">
         <i class="bi bi-question-circle empty-icon"></i>
-        <h3>Collection not found</h3>
-        <p>It may have been deleted, or you don't have permission to see it.</p>
+        <h3>@L[ShelfwardenStrings.CollectionDetail.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.CollectionDetail.NotFoundHint]</p>
         <a class="btn btn-outline-secondary" href="collections">
-            <i class="bi bi-arrow-left"></i> Back to collections
+            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.CollectionDetail.Back]
         </a>
     </div>
 }
@@ -33,13 +33,13 @@ else
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>
             <a href="collections" class="text-secondary text-decoration-none small">
-                <i class="bi bi-arrow-left"></i> All collections
+                <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.CollectionDetail.All]
             </a>
             <h1 class="mb-1 mt-1 d-flex align-items-center gap-2">
                 @collection.Name
                 @if (collection.IsGlobal)
                 {
-                    <span class="badge bg-info-subtle text-info-emphasis"><i class="bi bi-globe"></i> Global</span>
+                    <span class="badge bg-info-subtle text-info-emphasis"><i class="bi bi-globe"></i> @L[ShelfwardenStrings.CollectionsPage.GlobalBadge]</span>
                 }
             </h1>
             @if (!string.IsNullOrEmpty(collection.Description))
@@ -51,10 +51,10 @@ else
         {
             <div class="d-flex gap-2">
                 <button class="btn btn-outline-secondary" @onclick="() => editing = !editing">
-                    <i class="bi bi-pencil-square"></i> @(editing ? "Cancel" : "Edit")
+                    <i class="bi bi-pencil-square"></i> @(editing ? L[ShelfwardenStrings.Common.Cancel] : L[ShelfwardenStrings.Common.Edit])
                 </button>
                 <button class="btn btn-outline-danger" @onclick="DeleteAsync">
-                    <i class="bi bi-trash"></i> Delete
+                    <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Delete]
                 </button>
             </div>
         }
@@ -69,7 +69,7 @@ else
                     <div class="row g-3">
                         <div class="col-md-6">
                             <Field LabelClass="form-label">
-                                <LabelContent>Name <span class="text-danger">*</span></LabelContent>
+                                <LabelContent>@L[ShelfwardenStrings.Common.Name] <span class="text-danger">*</span></LabelContent>
                                 <ChildContent>
                                     <InputText class="form-control" @bind-Value="editModel.Name" />
                                 </ChildContent>
@@ -77,7 +77,7 @@ else
                             <ValidationMessage For="() => editModel.Name" class="text-danger small" />
                         </div>
                         <div class="col-md-6">
-                            <Field Label="Description" LabelClass="form-label">
+                            <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                                 <InputText class="form-control" @bind-Value="editModel.Description" />
                             </Field>
                         </div>
@@ -87,7 +87,7 @@ else
                                 <div class="form-check">
                                     <InputCheckbox class="form-check-input" @bind-Value="editModel.IsGlobal" id="collection-edit-global" />
                                     <label class="form-check-label" for="collection-edit-global">
-                                        Global collection (visible to every signed-in user)
+                                        @L[ShelfwardenStrings.CollectionsPage.GlobalEdit]
                                     </label>
                                 </div>
                             </div>
@@ -102,7 +102,7 @@ else
                     </div>
                     <div class="mt-3 d-flex gap-2">
                         <button type="submit" class="btn btn-primary" disabled="@savingEdit">
-                            <i class="bi bi-check-lg"></i> Save
+                            <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.Common.Save]
                         </button>
                     </div>
                 </EditForm>
@@ -114,9 +114,9 @@ else
     {
         <div class="card mb-4">
             <div class="card-body">
-                <h5 class="card-title">Add a book</h5>
+                <h5 class="card-title">@L[ShelfwardenStrings.CollectionDetail.AddBook]</h5>
                 <div class="position-relative">
-                    <input class="form-control" type="text" placeholder="Search books to add…"
+                    <input class="form-control" type="text" placeholder="@L[ShelfwardenStrings.UniversesPage.SearchBooks]"
                            value="@searchInput" @oninput="OnSearchInput" @onfocus="() => showSearch = true" />
                     @if (showSearch && searchResults.Count > 0)
                     {
@@ -145,14 +145,14 @@ else
     {
         <div class="empty-state">
             <i class="bi bi-bookmark-x empty-icon"></i>
-            <h3>This collection is empty</h3>
+            <h3>@L[ShelfwardenStrings.CollectionDetail.Empty]</h3>
             @if (canModify)
             {
-                <p>Use the search box above to drop books into this collection.</p>
+                <p>@L[ShelfwardenStrings.CollectionDetail.EmptyHint]</p>
             }
             else
             {
-                <p>The owner hasn't added any books yet.</p>
+                <p>@L[ShelfwardenStrings.CollectionDetail.EmptyVisitor]</p>
             }
         </div>
     }
@@ -162,10 +162,10 @@ else
         {
             <div class="selection-toolbar mb-3 d-flex flex-wrap align-items-center gap-2">
                 <span class="text-secondary small">
-                    <i class="bi bi-check2-square"></i> @selectedBookIds.Count selected
+                    <i class="bi bi-check2-square"></i> @L[ShelfwardenStrings.Books.Selected, selectedBookIds.Count]
                 </span>
                 <button class="btn btn-sm btn-outline-secondary" @onclick="SelectAllVisible" disabled="@(FilteredBooks.Count == 0)">
-                    <i class="bi bi-ui-checks"></i> Select visible
+                    <i class="bi bi-ui-checks"></i> @L[ShelfwardenStrings.Books.SelectVisible]
                 </button>
                 @if (CanSelectAllMatching)
                 {
@@ -173,15 +173,15 @@ else
                             @onclick="SelectAllMatching"
                             disabled="@(MatchingBooksCount == 0)">
                         <i class="bi bi-check2-all"></i>
-                        Select all@(MatchingBooksCount > 0 ? $" ({MatchingBooksCount})" : "")
+                        @(MatchingBooksCount > 0 ? L[ShelfwardenStrings.Books.SelectAllCount, MatchingBooksCount] : L[ShelfwardenStrings.Books.SelectAll])
                     </button>
                 }
                 <button class="btn btn-sm btn-outline-secondary" @onclick="ClearSelection" disabled="@(selectedBookIds.Count == 0)">
-                    <i class="bi bi-x-circle"></i> Clear
+                    <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Common.Clear]
                 </button>
                 <BulkBookActions SelectedBookIds="selectedBookIds" />
                 <button class="btn btn-sm btn-primary ms-auto" @onclick="GoToBatchEdit" disabled="@(selectedBookIds.Count == 0)">
-                    <i class="bi bi-pencil-square"></i> Batch edit
+                    <i class="bi bi-pencil-square"></i> @L[ShelfwardenStrings.Books.BatchEdit]
                 </button>
             </div>
         }
@@ -190,7 +190,7 @@ else
                 @if (FilteredBooks.Count == 0)
                 {
                     <div class="alert alert-secondary d-flex flex-wrap align-items-center gap-2">
-                        <span>No books in this collection match the <strong>@startsWithFilter</strong> filter.</span>
+                        <span>@L[ShelfwardenStrings.CollectionDetail.NoLetterMatch, startsWithFilter]</span>
                         <button class="btn btn-sm btn-outline-secondary" @onclick="ClearLetterFilter">
                             Show all
                         </button>
@@ -202,7 +202,7 @@ else
                     {
                         <div class="d-flex justify-content-end mb-2">
                             <button class="btn btn-sm btn-outline-secondary" @onclick="ClearLetterFilter">
-                                <i class="bi bi-x-circle"></i> Clear title filter
+                                <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Shelves.ClearTitleFilter]
                             </button>
                         </div>
                     }
@@ -228,7 +228,7 @@ else
                                                         @onclick="() => RemoveBookAsync(b.Id)"
                                                         @onclick:stopPropagation="true"
                                                         @onclick:preventDefault="true">
-                                                    <i class="bi bi-x-circle me-1"></i> Remove from collection
+                                                    <i class="bi bi-x-circle me-1"></i> @L[ShelfwardenStrings.CollectionDetail.Remove]
                                                 </button>
                                             </li>
                                         </ExtraMenuItems>

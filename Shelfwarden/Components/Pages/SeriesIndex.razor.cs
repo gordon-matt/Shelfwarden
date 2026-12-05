@@ -39,9 +39,9 @@ public partial class SeriesIndex : ComponentBase
     private async Task ConfirmDeleteSeriesAsync(SeriesListItemDto s)
     {
         bool ok = await Dialogs.ConfirmAsync(
-            "Delete series",
-            $"Delete series \"{s.Name}\"? Books stay in the library but are removed from this series.",
-            "Delete",
+            L[ShelfwardenStrings.SeriesPage.DeleteTitle],
+            L[ShelfwardenStrings.SeriesPage.DeleteConfirm, s.Name],
+            L[ShelfwardenStrings.Common.Delete],
             isDestructive: true);
         if (!ok)
         {

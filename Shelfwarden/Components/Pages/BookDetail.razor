@@ -141,7 +141,7 @@ else
                 <p class="mb-3 d-flex flex-wrap gap-1">
                     @foreach (var t in book.Tags)
                     {
-                        <a class="chip chip-tag text-decoration-none" href="@($"books?tagId={t.Id}")" title="Browse books tagged #@t.Name">
+                        <a class="chip chip-tag text-decoration-none" href="@($"books?tagId={t.Id}")" title="@L[ShelfwardenStrings.BookDetail.Tagged, t.Name]">
                             #@t.Name
                         </a>
                     }
@@ -181,14 +181,14 @@ else
                     }
                     else
                     {
-                        <p class="text-secondary mb-0">No description available.</p>
+                        <p class="text-secondary mb-0">@L[ShelfwardenStrings.BookDetail.NoDescription]</p>
                     }
                 }
                 else if (activeTab == DetailTab.Bookmarks)
                 {
                     @if (bookmarks.Count == 0)
                     {
-                        <p class="text-secondary mb-0">You haven't added any bookmarks to this book yet.</p>
+                        <p class="text-secondary mb-0">@L[ShelfwardenStrings.BookDetail.NoBookmarks]</p>
                     }
                     else
                     {
@@ -206,7 +206,7 @@ else
                                                     @bm.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
                                                     @if (bm.PageNumber.HasValue)
                                                     {
-                                                        <text> · Page @bm.PageNumber</text>
+                                                        <text> · @L[ShelfwardenStrings.BookDetail.Page, bm.PageNumber]</text>
                                                     }
                                                 </span>
                                             </span>
@@ -217,19 +217,19 @@ else
                                         <div class="accordion-collapse collapse show">
                                             <div class="accordion-body">
                                                 <textarea class="form-control" rows="3"
-                                                          placeholder="Add a note for this bookmark…"
+                                                          placeholder="@L[ShelfwardenStrings.BookDetail.BookmarkNote]"
                                                           @bind="bookmarkNoteDraft"></textarea>
                                                 <div class="d-flex align-items-center gap-2 mt-2">
                                                     <button class="btn btn-sm btn-primary" disabled="@bookmarkNoteSaving"
                                                             @onclick="() => SaveBookmarkNoteAsync(bm)">
-                                                        <i class="bi bi-save"></i> Save note
+                                                        <i class="bi bi-save"></i> @L[ShelfwardenStrings.BookDetail.SaveNote]
                                                     </button>
                                                     <a class="btn btn-sm btn-outline-secondary" href="@($"read/{book.Id}")">
-                                                        <i class="bi bi-box-arrow-up-right"></i> Open
+                                                        <i class="bi bi-box-arrow-up-right"></i> @L[ShelfwardenStrings.BookDetail.Open]
                                                     </a>
                                                     <button class="btn btn-sm btn-outline-danger ms-auto"
                                                             @onclick="() => RemoveBookmarkAsync(bm)">
-                                                        <i class="bi bi-trash"></i> Remove
+                                                        <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Remove]
                                                     </button>
                                                 </div>
                                                 @if (bookmarkNoteFlash is not null)
@@ -247,11 +247,11 @@ else
                 else
                 {
                     <textarea class="form-control" rows="8"
-                              placeholder="Your private notes about this book…"
+                              placeholder="@L[ShelfwardenStrings.BookDetail.PrivateNotes]"
                               @bind="bookNotesDraft"></textarea>
                     <div class="d-flex align-items-center gap-2 mt-2">
                         <button class="btn btn-primary" disabled="@bookNotesSaving" @onclick="SaveBookNotesAsync">
-                            <i class="bi bi-save"></i> Save notes
+                            <i class="bi bi-save"></i> @L[ShelfwardenStrings.BookDetail.SaveNotes]
                         </button>
                         @if (bookNotesFlash is not null)
                         {
@@ -263,7 +263,7 @@ else
 
             <div class="mt-4 d-flex flex-wrap gap-2">
                 <a class="btn btn-primary" href="@($"read/{book.Id}")">
-                    <i class="bi bi-book-half"></i> Read
+                    <i class="bi bi-book-half"></i> @L[ShelfwardenStrings.Common.Read]
                 </a>
                 @if (audiobookSupported)
                 {
@@ -272,7 +272,7 @@ else
                         @if (isAdministrator)
                         {
                             <button class="btn btn-outline-primary" type="button" @onclick="StartGenerateFlowAsync">
-                                <i class="bi bi-headphones"></i> Generate Audio
+                                <i class="bi bi-headphones"></i> @L[ShelfwardenStrings.BookDetail.GenerateAudio]
                             </button>
                         }
                     }
@@ -280,13 +280,13 @@ else
                     {
                         <button class="btn btn-success" type="button" @onclick="ToggleListen">
                             <i class="bi bi-volume-up"></i>
-                            @(showPlayer ? "Hide Player" : "Listen")
+                            @(showPlayer ? L[ShelfwardenStrings.BookDetail.HidePlayer] : L[ShelfwardenStrings.BookDetail.Listen])
                         </button>
                         @if (isAdministrator)
                         {
                             <button class="btn btn-outline-secondary" type="button" @onclick="StartGenerateFlowAsync"
-                                    title="Regenerate with different sections, chapters or voice">
-                                <i class="bi bi-arrow-repeat"></i> Regenerate
+                                    title="@L[ShelfwardenStrings.BookDetail.RegenerateHint]">
+                                <i class="bi bi-arrow-repeat"></i> @L[ShelfwardenStrings.BookDetail.Regenerate]
                             </button>
                         }
                     }
@@ -294,7 +294,7 @@ else
                     {
                         <button class="btn btn-outline-primary" type="button" disabled>
                             <span class="spinner-border spinner-border-sm me-1" role="status"></span>
-                            @(audiobook.State == AudiobookState.Pending ? "Queued…" : "Generating…")
+                            @(audiobook.State == AudiobookState.Pending ? L[ShelfwardenStrings.BookDetail.QueuedEllipsis] : L[ShelfwardenStrings.BookDetail.GeneratingEllipsis])
                         </button>
                     }
                 }
@@ -303,27 +303,27 @@ else
                 <div class="dropdown">
                     <button class="btn btn-outline-secondary dropdown-toggle" type="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-plus-circle"></i> Add to&hellip;
+                        <i class="bi bi-plus-circle"></i> @L[ShelfwardenStrings.BookDetail.AddTo]
                     </button>
                     <ul class="dropdown-menu">
                         <AddToActions BookId="book.Id" SubjectName="@book.Title" />
                     </ul>
                 </div>
                 <a class="btn btn-outline-secondary" href="@($"files/{book.Id}?download=true")">
-                    <i class="bi bi-download"></i> Download
+                    <i class="bi bi-download"></i> @L[ShelfwardenStrings.Common.Download]
                 </a>
 
                 <AuthorizeView Roles="@WellKnownRoles.Administrator">
                     <Authorized>
                         <a class="btn btn-outline-secondary" href="@($"books/{book.Id}/edit")">
-                            <i class="bi bi-pencil"></i> Edit
+                            <i class="bi bi-pencil"></i> @L[ShelfwardenStrings.Common.Edit]
                         </a>
                     </Authorized>
                 </AuthorizeView>
                 <AuthorizeView Roles="@WellKnownRoles.Administrator">
                     <Authorized>
                         <button class="btn btn-outline-danger" @onclick="DeleteAsync">
-                            <i class="bi bi-trash"></i> Delete
+                            <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Delete]
                         </button>
                     </Authorized>
                 </AuthorizeView>
@@ -336,14 +336,14 @@ else
                         <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
                             <div>
                                 <h3 class="h6 mb-1">
-                                    <i class="bi bi-headphones"></i> Audiobook
+                                    <i class="bi bi-headphones"></i> @L[ShelfwardenStrings.BookDetail.Audiobook]
                                     <span class="badge ms-1 @StatusBadgeClass(audiobook.State)">@FormatState(audiobook.State)</span>
                                 </h3>
                                 <div class="small text-body-secondary">
-                                    Voice: <code>@audiobook.VoiceName</code>
+                                    @L[ShelfwardenStrings.Common.Voice]: <code>@audiobook.VoiceName</code>
                                     @if (audiobook.SplitByChapter && audiobook.Chapters is { Count: > 0 } chapters)
                                     {
-                                        <text> · @chapters.Count chapters</text>
+                                        <text> · @L[ShelfwardenStrings.BookDetail.Chapters, chapters.Count]</text>
                                     }
                                     @if (audiobook.State == AudiobookState.Completed && audiobook.OutputSizeBytes is long sz)
                                     {
@@ -360,15 +360,15 @@ else
                                 <div class="text-end small text-body-secondary text-nowrap">
                                     @if (IsStitchingPhase(audiobook))
                                     {
-                                        <span class="text-body">Stitching&hellip;</span>
+                                        <span class="text-body">@L[ShelfwardenStrings.BookDetail.Stitching]</span>
                                     }
                                     else if (audiobook.TotalChunks > 0)
                                     {
-                                        <text>@audiobook.CompletedChunks / @audiobook.TotalChunks chunks</text>
+                                        <text>@L[ShelfwardenStrings.BookDetail.Chunks, audiobook.CompletedChunks, audiobook.TotalChunks]</text>
                                     }
                                     else
                                     {
-                                        <text>Preparing&hellip;</text>
+                                        <text>@L[ShelfwardenStrings.BookDetail.Preparing]</text>
                                     }
                                 </div>
                             }
@@ -383,16 +383,16 @@ else
                                             disabled="@audiobookActionBusy"
                                             @onclick="CancelAudiobookGenerationAsync">
                                         <i class="bi bi-x-circle"></i>
-                                        @(audiobook.State == AudiobookState.Failed ? "Clear and try again" : "Cancel generation")
+                                        @(audiobook.State == AudiobookState.Failed ? L[ShelfwardenStrings.BookDetail.ClearRetry] : L[ShelfwardenStrings.BookDetail.CancelGeneration])
                                     </button>
                                 }
                                 @if (audiobook.State == AudiobookState.Completed)
                                 {
                                     <button type="button" class="btn btn-sm btn-outline-danger"
                                             disabled="@audiobookActionBusy"
-                                            title="Remove the file so you can generate again with another voice"
+                                            title="@L[ShelfwardenStrings.BookDetail.DeleteAudiobookHint]"
                                             @onclick="DeleteFinishedAudiobookAsync">
-                                        <i class="bi bi-trash"></i> Delete audiobook
+                                        <i class="bi bi-trash"></i> @L[ShelfwardenStrings.BookDetail.DeleteAudiobook]
                                     </button>
                                 }
                             </div>
@@ -419,24 +419,20 @@ else
                             @if (IsStitchingPhase(audiobook))
                             {
                                 <p class="small text-body-secondary mt-2 mb-0">
-                                    All speech parts are done. The app is now joining them and compressing the file
-                                    to M4A. <strong>This step can take a while</strong> for long books (large files
-                                    to copy and encode) — it is not stuck. This page keeps polling until the
-                                    audiobook is ready.
+                                    @L[ShelfwardenStrings.BookDetail.StitchingHint]
                                 </p>
                             }
                             else
                             {
                                 <p class="small text-body-secondary mt-2 mb-0">
-                                    Audiobook generation runs in the background — feel free to navigate away and come
-                                    back later. Status updates automatically.
+                                    @L[ShelfwardenStrings.BookDetail.BackgroundHint]
                                 </p>
                             }
                         }
                         else if (audiobook.State == AudiobookState.Failed)
                         {
                             <div class="alert alert-danger mt-3 mb-0 py-2 small">
-                                <strong>Generation failed.</strong>
+                                <strong>@L[ShelfwardenStrings.BookDetail.GenerationFailed]</strong>
                                 @if (!string.IsNullOrWhiteSpace(audiobook.ErrorMessage))
                                 {
                                     <text> @audiobook.ErrorMessage</text>
@@ -460,14 +456,14 @@ else
                                                     }
                                                     <a href="@($"audiobooks/{book.Id}/chapters/{chapter.Index}")"
                                                        download="@($"{chapter.Index + 1:D3} - {chapter.Title}.m4a")"
-                                                       title="Download this chapter">
+                                                       title="@L[ShelfwardenStrings.BookDetail.DownloadChapter]">
                                                         <i class="bi bi-download"></i>
                                                     </a>
                                                     @if (isAdministrator)
                                                     {
                                                         <button type="button"
                                                                 class="btn btn-sm btn-outline-danger border-0 py-0"
-                                                                title="Remove this chapter"
+                                                                title="@L[ShelfwardenStrings.BookDetail.RemoveChapterTitle]"
                                                                 disabled="@audiobookActionBusy"
                                                                 @onclick="() => DeleteChapterAsync(chapter.Index)">
                                                             <i class="bi bi-trash"></i>
@@ -482,7 +478,7 @@ else
                                 </ul>
                                 <p class="small text-body-secondary mt-2 mb-0">
                                     <a href="@($"audiobooks/{book.Id}/zip")" download="@($"{book.Title}.zip")">
-                                        <i class="bi bi-file-zip"></i> Download all chapters (.zip)
+                                        <i class="bi bi-file-zip"></i> @L[ShelfwardenStrings.BookDetail.DownloadAllChapters]
                                     </a>
                                 </p>
                             }
@@ -491,7 +487,7 @@ else
                                 <audio controls preload="metadata" class="w-100 mt-3" src="@($"audiobooks/{book.Id}")"></audio>
                                 <p class="small text-body-secondary mt-2 mb-0">
                                     <a href="@($"audiobooks/{book.Id}")" download="@($"{book.Title}.m4a")">
-                                        <i class="bi bi-download"></i> Download .m4a
+                                        <i class="bi bi-download"></i> @L[ShelfwardenStrings.BookDetail.DownloadM4a]
                                     </a>
                                 </p>
                             }
@@ -508,7 +504,7 @@ else
     {
         <div class="mt-4">
             <h3 class="h5 mb-3">
-                <i class="bi bi-folder2-open me-1"></i> Extra Content
+                <i class="bi bi-folder2-open me-1"></i> @L[ShelfwardenStrings.Nav.ExtraContent]
             </h3>
             <AdditionalContentGrid Items="bookExtraContent"
                                    TagScopeAuthorId="extraContentTagScopeAuthorId"
@@ -543,18 +539,15 @@ else
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Generate audiobook?</h5>
-                        <button type="button" class="btn-close" aria-label="Close" @onclick="CancelGenerate"></button>
+                        <h5 class="modal-title">@L[ShelfwardenStrings.BookDetail.GenerateTitle]</h5>
+                        <button type="button" class="btn-close" aria-label="@L[ShelfwardenStrings.Common.Close]" @onclick="CancelGenerate"></button>
                     </div>
                     <div class="modal-body">
                         <p>
-                            We'll generate an audiobook of <strong>@book.Title</strong> using voice
-                            <code>@pendingVoiceConfirmation</code>.
+                            @L[ShelfwardenStrings.BookDetail.GenerateBody, book.Title, pendingVoiceConfirmation]
                         </p>
                         <p class="mb-0">
-                            <strong>This can take a long time</strong> — typically several hours for a full novel,
-                            depending on your CPU. The job runs in the background and you can navigate away; the
-                            "Listen" button will appear here when it's finished.
+                            @L[ShelfwardenStrings.BookDetail.GenerateWarning]
                         </p>
                         @if (generateError is not null)
                         {
@@ -562,13 +555,13 @@ else
                         }
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" @onclick="CancelGenerate">Cancel</button>
+                        <button type="button" class="btn btn-outline-secondary" @onclick="CancelGenerate">@L[ShelfwardenStrings.Common.Cancel]</button>
                         <button type="button" class="btn btn-primary" disabled="@enqueuingGenerate" @onclick="ConfirmGenerateAsync">
                             @if (enqueuingGenerate)
                             {
                                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
                             }
-                            Yes, start generating
+                            @L[ShelfwardenStrings.BookDetail.StartGenerating]
                         </button>
                     </div>
                 </div>

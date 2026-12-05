@@ -7,23 +7,23 @@
 @inject NavigationManager NavigationManager
 @using Microsoft.AspNetCore.Components.Forms
 
-<PageTitle>@(list?.Name ?? "Reading list") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, list?.Name ?? L[ShelfwardenStrings.Bulk.ReadingList]]</PageTitle>
 
 @if (loading)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading reading list…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Lists.LoadingOne]</div>
     </div>
 }
 else if (list is null)
 {
     <div class="empty-state">
         <i class="bi bi-question-circle empty-icon"></i>
-        <h3>Reading list not found</h3>
-        <p>It may have been deleted, or you don't have permission to see it.</p>
+        <h3>@L[ShelfwardenStrings.Lists.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.Lists.NotFoundHint]</p>
         <a class="btn btn-outline-secondary" href="reading-lists">
-            <i class="bi bi-arrow-left"></i> Back to reading lists
+            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.Lists.Back]
         </a>
     </div>
 }
@@ -40,7 +40,7 @@ else
             else
             {
                 <a href="reading-lists" class="text-secondary text-decoration-none small">
-                    <i class="bi bi-arrow-left"></i> All reading lists
+                    <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.Lists.All]
                 </a>
             }
             <h1 class="mb-1 mt-1">@list.Name</h1>
@@ -53,16 +53,16 @@ else
             @if (list.Items.Count > 0 && firstUnreadId.HasValue)
             {
                 <a class="btn btn-primary" href="@($"read/{firstUnreadId.Value}")">
-                    <i class="bi bi-book-half"></i> Read next
+                    <i class="bi bi-book-half"></i> @L[ShelfwardenStrings.Lists.ReadNext]
                 </a>
             }
             @if (CanModify)
             {
                 <button class="btn btn-outline-secondary" @onclick="() => editing = !editing">
-                    <i class="bi bi-pencil"></i> @(editing ? "Cancel" : "Rename")
+                    <i class="bi bi-pencil"></i> @(editing ? L[ShelfwardenStrings.Common.Cancel] : L[ShelfwardenStrings.Common.Rename])
                 </button>
                 <button class="btn btn-outline-danger" @onclick="DeleteAsync">
-                    <i class="bi bi-trash"></i> Delete
+                    <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Delete]
                 </button>
             }
         </div>
@@ -77,7 +77,7 @@ else
                     <div class="row g-3">
                         <div class="col-md-6">
                             <Field LabelClass="form-label">
-                                <LabelContent>Name <span class="text-danger">*</span></LabelContent>
+                                <LabelContent>@L[ShelfwardenStrings.Common.Name] <span class="text-danger">*</span></LabelContent>
                                 <ChildContent>
                                     <InputText class="form-control" @bind-Value="editModel.Name" />
                                 </ChildContent>
@@ -85,7 +85,7 @@ else
                             <ValidationMessage For="() => editModel.Name" class="text-danger small" />
                         </div>
                         <div class="col-md-6">
-                            <Field Label="Description" LabelClass="form-label">
+                            <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                                 <InputText class="form-control" @bind-Value="editModel.Description" />
                             </Field>
                         </div>
@@ -99,7 +99,7 @@ else
                     </div>
                     <div class="mt-3 d-flex gap-2">
                         <button type="submit" class="btn btn-primary" disabled="@savingEdit">
-                            <i class="bi bi-check-lg"></i> Save
+                            <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.Common.Save]
                         </button>
                     </div>
                 </EditForm>
@@ -111,9 +111,9 @@ else
     {
         <div class="card mb-4">
             <div class="card-body">
-                <h5 class="card-title">Add a book</h5>
+                <h5 class="card-title">@L[ShelfwardenStrings.CollectionDetail.AddBook]</h5>
                 <div class="position-relative">
-                    <input class="form-control" type="text" placeholder="Search books to add…"
+                    <input class="form-control" type="text" placeholder="@L[ShelfwardenStrings.UniversesPage.SearchBooks]"
                            value="@searchInput" @oninput="OnSearchInput" @onfocus="() => showSearch = true" />
                     @if (showSearch && searchResults.Count > 0)
                     {
@@ -136,7 +136,7 @@ else
                 </div>
                 @if (list.UniverseId is not null)
                 {
-                    <div class="form-text">Only books in @list.UniverseName can be added to this order.</div>
+                    <div class="form-text">@L[ShelfwardenStrings.Lists.OnlyInUniverse, list.UniverseName]</div>
                 }
             </div>
         </div>
@@ -146,8 +146,8 @@ else
     {
         <div class="empty-state">
             <i class="bi bi-bookmark-x empty-icon"></i>
-            <h3>This list is empty</h3>
-            <p>Use the search box above to queue up books to read.</p>
+            <h3>@L[ShelfwardenStrings.Lists.EmptyItems]</h3>
+            <p>@L[ShelfwardenStrings.Lists.EmptyItemsHint]</p>
         </div>
     }
     else
@@ -155,7 +155,7 @@ else
         @if (CanModify)
         {
             <p class="text-body-secondary small mb-2">
-                <i class="bi bi-grip-vertical"></i> Drag a book by its handle to reorder the list.
+                <i class="bi bi-grip-vertical"></i> @L[ShelfwardenStrings.Lists.DragHint]
             </p>
         }
         <ol class="reading-list">
@@ -171,7 +171,7 @@ else
                     @if (CanModify)
                     {
                         <button type="button" class="reorder-handle" draggable="true"
-                                title="Drag to reorder" aria-label="Drag to reorder"
+                                title="@L[ShelfwardenStrings.Lists.Drag]" aria-label="@L[ShelfwardenStrings.Lists.Drag]"
                                 @ondragstart="() => reorder.Start(index)"
                                 @ondragend="OnDragEnd">
                             <i class="bi bi-grip-vertical"></i>
@@ -219,23 +219,23 @@ else
                     </div>
                     <div class="reading-list-actions d-flex flex-column gap-1">
                         <a class="btn btn-sm btn-primary" href="@($"read/{entry.Book.Id}")">
-                            <i class="bi bi-book-half"></i> Read
+                            <i class="bi bi-book-half"></i> @L[ShelfwardenStrings.Common.Read]
                         </a>
                         @if (CanModify)
                         {
-                            <div class="btn-group btn-group-sm" role="group" aria-label="Reorder">
-                                <button class="btn btn-outline-secondary" title="Move to top"
+                            <div class="btn-group btn-group-sm" role="group" aria-label="@L[ShelfwardenStrings.UniversesPage.Reorder]">
+                                <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.Lists.MoveTop]"
                                         disabled="@(index == 0 || reordering)"
                                         @onclick="() => MoveAsync(index, 0)">
                                     <i class="bi bi-chevron-double-up"></i>
                                 </button>
-                                <button class="btn btn-outline-secondary" title="Move to bottom"
+                                <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.Lists.MoveBottom]"
                                         disabled="@(index == list.Items.Count - 1 || reordering)"
                                         @onclick="() => MoveAsync(index, list.Items.Count - 1)">
                                     <i class="bi bi-chevron-double-down"></i>
                                 </button>
                             </div>
-                            <button class="btn btn-sm btn-outline-danger" title="Remove from list"
+                            <button class="btn btn-sm btn-outline-danger" title="@L[ShelfwardenStrings.Lists.Remove]"
                                     @onclick="() => RemoveBookAsync(entry.Book.Id)">
                                 <i class="bi bi-x-lg"></i>
                             </button>

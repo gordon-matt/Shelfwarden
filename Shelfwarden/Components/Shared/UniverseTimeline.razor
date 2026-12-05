@@ -31,8 +31,8 @@
                             var idx = TrailingIndexByDateId[g.TimelineDateId ?? UnscheduledKey];
                             <div class="universe-timeline-trailing-head text-truncate @(g.TimelineDateId is null ? "is-unscheduled" : null)"
                                  style="left: @(TrailingLeftRem(idx))rem; width: @(TrailingSlotWidthRem)rem;"
-                                 title="@g.Label">
-                                @g.Label
+                                 title="@TimelineLabel(g.Label)">
+                                @TimelineLabel(g.Label)
                             </div>
                         }
                     </div>
@@ -45,13 +45,13 @@
                             <span class="universe-timeline-lane-swatch"></span>
                             @if (row.SeriesId is int seriesId)
                             {
-                                <a class="universe-timeline-lane-label text-truncate" href="@($"series/{seriesId}")" title="@($"{row.Label} — go to series")">@row.Label</a>
+                                <a class="universe-timeline-lane-label text-truncate" href="@($"series/{seriesId}")" title="@L[ShelfwardenStrings.UniversesPage.GoToSeriesTip, TimelineLabel(row.Label)]">@TimelineLabel(row.Label)</a>
                             }
                             else
                             {
-                                <button type="button" class="universe-timeline-lane-label text-truncate" title="@($"{row.Label} — show books")"
+                                <button type="button" class="universe-timeline-lane-label text-truncate" title="@L[ShelfwardenStrings.UniversesPage.ShowBooksTip, TimelineLabel(row.Label)]"
                                         @onclick="() => OpenLaneCovers(row)">
-                                    @row.Label
+                                    @TimelineLabel(row.Label)
                                 </button>
                             }
                         </div>
@@ -60,18 +60,18 @@
                             {
                                 var (leftRem, widthRem) = SegmentGeometry(seg);
                                 <button type="button" class="universe-timeline-pill" style="left: @(leftRem)rem; width: @(widthRem)rem; --tl-colour: @RowColour(row)"
-                                        title="@($"{seg.Label} · {seg.Entries.Count} book{(seg.Entries.Count == 1 ? "" : "s")}")"
+                                        title="@($"{TimelineLabel(seg.Label)} · {(seg.Entries.Count == 1 ? L[ShelfwardenStrings.Books.BookCount, seg.Entries.Count] : L[ShelfwardenStrings.Books.BookCountPlural, seg.Entries.Count])}")"
                                         @onclick="() => OpenSegmentCovers(row, seg)">
-                                    <span class="text-truncate">@seg.Label</span>
+                                    <span class="text-truncate">@TimelineLabel(seg.Label)</span>
                                 </button>
                             }
                             @foreach (var t in TrailingCells(row))
                             {
                                 <button type="button" class="universe-timeline-pill @(t.Group.TimelineDateId is null ? "is-unscheduled" : null)"
                                         style="left: @(t.LeftRem)rem; width: @(TrailingSlotWidthRem)rem; --tl-colour: @RowColour(row)"
-                                        title="@($"{t.Group.Label} · {t.Cell.Entries.Count} book{(t.Cell.Entries.Count == 1 ? "" : "s")}")"
+                                        title="@($"{TimelineLabel(t.Group.Label)} · {(t.Cell.Entries.Count == 1 ? L[ShelfwardenStrings.Books.BookCount, t.Cell.Entries.Count] : L[ShelfwardenStrings.Books.BookCountPlural, t.Cell.Entries.Count])}")"
                                         @onclick="() => OpenCellCovers(row, t.Group, t.Cell)">
-                                    <span class="text-truncate">@t.Group.Label</span>
+                                    <span class="text-truncate">@TimelineLabel(t.Group.Label)</span>
                                 </button>
                             }
                         </div>
@@ -86,7 +86,7 @@
                 @foreach (var group in Groups)
                 {
                     <div class="universe-timeline-head @(group.TimelineDateId is null ? "is-unscheduled" : null)">
-                        <span class="universe-timeline-head-label text-truncate" title="@group.Label">@group.Label</span>
+                        <span class="universe-timeline-head-label text-truncate" title="@TimelineLabel(group.Label)">@TimelineLabel(group.Label)</span>
                         <span class="universe-timeline-head-count">@group.Entries.Count</span>
                     </div>
                 }
@@ -99,13 +99,13 @@
                         <span class="universe-timeline-lane-swatch"></span>
                         @if (row.SeriesId is int seriesId)
                         {
-                            <a class="universe-timeline-lane-label text-truncate" href="@($"series/{seriesId}")" title="@($"{row.Label} — go to series")">@row.Label</a>
+                            <a class="universe-timeline-lane-label text-truncate" href="@($"series/{seriesId}")" title="@L[ShelfwardenStrings.UniversesPage.GoToSeriesTip, TimelineLabel(row.Label)]">@TimelineLabel(row.Label)</a>
                         }
                         else
                         {
-                            <button type="button" class="universe-timeline-lane-label text-truncate" title="@($"{row.Label} — show books")"
+                            <button type="button" class="universe-timeline-lane-label text-truncate" title="@L[ShelfwardenStrings.UniversesPage.ShowBooksTip, TimelineLabel(row.Label)]"
                                     @onclick="() => OpenLaneCovers(row)">
-                                @row.Label
+                                @TimelineLabel(row.Label)
                             </button>
                         }
                     </div>
@@ -124,7 +124,7 @@
                         @if (cell.Entries.Count > 0)
                         {
                             <button type="button" class="@cellClass" style="--tl-colour: @RowColour(row)"
-                                    title="@($"{group.Label} · {cell.Entries.Count} book{(cell.Entries.Count == 1 ? "" : "s")}")"
+                                    title="@($"{TimelineLabel(group.Label)} · {(cell.Entries.Count == 1 ? L[ShelfwardenStrings.Books.BookCount, cell.Entries.Count] : L[ShelfwardenStrings.Books.BookCountPlural, cell.Entries.Count])}")"
                                     @onclick="() => OpenCellCovers(row, group, cell)">
                                 <span class="universe-timeline-cell-bar"></span>
                             </button>
@@ -149,7 +149,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title"><i class="bi bi-collection me-1"></i> @coversModalTitle</h5>
-                        <button type="button" class="btn-close" @onclick="CloseCoversModal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" @onclick="CloseCoversModal" aria-label="@L[ShelfwardenStrings.Common.Close]"></button>
                     </div>
                     <div class="modal-body">
                         @if (coversModalEntries.Count == 0)

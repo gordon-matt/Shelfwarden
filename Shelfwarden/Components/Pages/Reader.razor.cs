@@ -147,17 +147,21 @@ public partial class Reader : ComponentBase
         await LoadBookmarksAsync();
     }
 
-    private static string DefaultBookmarkTitle(BookmarkDto bm)
-        => bm.PageNumber.HasValue ? $"Page {bm.PageNumber}" : "Saved spot";
+    private string DefaultBookmarkTitle(BookmarkDto bm)
+        => bm.PageNumber.HasValue
+            ? L[ShelfwardenStrings.BookDetail.Page, bm.PageNumber]
+            : L[ShelfwardenStrings.BookDetail.SavedSpot];
 
-    private static string FormatRelative(DateTime utc)
+    private string FormatRelative(DateTime utc)
     {
         var delta = DateTime.UtcNow - utc;
         return delta < TimeSpan.FromSeconds(5)
-            ? "just now"
+            ? L[ShelfwardenStrings.Shelves.JustNow]
             : delta < TimeSpan.FromMinutes(1)
-            ? $"{(int)delta.TotalSeconds}s ago"
-            : delta < TimeSpan.FromHours(1) ? $"{(int)delta.TotalMinutes}m ago" : utc.ToLocalTime().ToString("HH:mm");
+            ? L[ShelfwardenStrings.Shelves.SecondsAgo, (int)delta.TotalSeconds]
+            : delta < TimeSpan.FromHours(1)
+                ? L[ShelfwardenStrings.Shelves.MinutesAgo, (int)delta.TotalMinutes]
+                : utc.ToLocalTime().ToString("HH:mm");
     }
 
     /// <summary>JS interop failed because the connection ended or the call was canceled — not an app bug.</summary>

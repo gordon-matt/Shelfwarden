@@ -176,8 +176,10 @@ public partial class BookDetail : ComponentBase
         loading = false;
     }
 
-    private static string DefaultBookmarkTitle(BookmarkDto bm)
-        => bm.PageNumber.HasValue ? $"Page {bm.PageNumber}" : "Saved spot";
+    private string DefaultBookmarkTitle(BookmarkDto bm)
+        => bm.PageNumber.HasValue
+            ? L[ShelfwardenStrings.BookDetail.Page, bm.PageNumber]
+            : L[ShelfwardenStrings.BookDetail.SavedSpot];
 
     private static string FormatBytes(long bytes)
     {
@@ -202,12 +204,12 @@ public partial class BookDetail : ComponentBase
                 : $"{ts.Seconds}s";
     }
 
-    private static string FormatState(AudiobookState state) => state switch
+    private string FormatState(AudiobookState state) => state switch
     {
-        AudiobookState.Pending => "Queued",
-        AudiobookState.Running => "Generating",
-        AudiobookState.Completed => "Ready",
-        AudiobookState.Failed => "Failed",
+        AudiobookState.Pending => L[ShelfwardenStrings.BookDetail.Queued],
+        AudiobookState.Running => L[ShelfwardenStrings.BookDetail.Generating],
+        AudiobookState.Completed => L[ShelfwardenStrings.BookDetail.Ready],
+        AudiobookState.Failed => L[ShelfwardenStrings.BookDetail.Failed],
         _ => "—",
     };
 
@@ -256,9 +258,9 @@ public partial class BookDetail : ComponentBase
         }
 
         string msg = audiobook.State == AudiobookState.Failed
-            ? "Remove this failed attempt so you can try again? Partial files will be deleted."
-            : "Cancel audiobook generation? The job will stop and partial files will be removed.";
-        if (!await Dialogs.ConfirmAsync("Audiobook generation", msg, "Remove", isDestructive: true))
+            ? L[ShelfwardenStrings.BookDetail.ClearFailedConfirm]
+            : L[ShelfwardenStrings.BookDetail.CancelConfirm];
+        if (!await Dialogs.ConfirmAsync(L[ShelfwardenStrings.BookDetail.Audiobook], msg, L[ShelfwardenStrings.Common.Remove], isDestructive: true))
         {
             return;
         }
@@ -270,7 +272,7 @@ public partial class BookDetail : ComponentBase
             var result = await AudiobookService.CancelAsync(Id);
             if (!result.IsSuccess)
             {
-                generateError = result.Errors.FirstOrDefault() ?? "Could not cancel.";
+                generateError = result.Errors.FirstOrDefault() ?? L[ShelfwardenStrings.BookDetail.CouldNotCancel];
                 return;
             }
 
@@ -316,7 +318,7 @@ public partial class BookDetail : ComponentBase
 
             if (!result.IsSuccess)
             {
-                generateError = result.Errors.FirstOrDefault() ?? "Could not start generation.";
+                generateError = result.Errors.FirstOrDefault() ?? L[ShelfwardenStrings.BookDetail.CouldNotStart];
                 return;
             }
 
@@ -350,9 +352,9 @@ public partial class BookDetail : ComponentBase
         var chapter = audiobook.Chapters?.FirstOrDefault(c => c.Index == chapterIndex);
         string label = chapter is not null ? chapter.Title : $"chapter {chapterIndex + 1}";
         if (!await Dialogs.ConfirmAsync(
-                "Remove chapter",
-                $"Remove \"{label}\" from disk? The other chapters will be kept.",
-                "Remove",
+                L[ShelfwardenStrings.BookDetail.RemoveChapter],
+                L[ShelfwardenStrings.BookDetail.RemoveChapterConfirm, label],
+                L[ShelfwardenStrings.Common.Remove],
                 isDestructive: true))
         {
             return;
@@ -365,7 +367,7 @@ public partial class BookDetail : ComponentBase
             var result = await AudiobookService.DeleteChapterAsync(Id, chapterIndex);
             if (!result.IsSuccess)
             {
-                generateError = result.Errors.FirstOrDefault() ?? "Could not delete chapter.";
+                generateError = result.Errors.FirstOrDefault() ?? L[ShelfwardenStrings.BookDetail.CouldNotDeleteChapter];
                 return;
             }
 
@@ -392,9 +394,9 @@ public partial class BookDetail : ComponentBase
         }
 
         if (!await Dialogs.ConfirmAsync(
-                "Delete audiobook",
-                "Delete this audiobook file from disk? You can generate again with any voice.",
-                "Delete",
+                L[ShelfwardenStrings.BookDetail.DeleteAudiobook],
+                L[ShelfwardenStrings.BookDetail.DeleteAudiobookConfirm],
+                L[ShelfwardenStrings.Common.Delete],
                 isDestructive: true))
         {
             return;
@@ -407,7 +409,7 @@ public partial class BookDetail : ComponentBase
             var result = await AudiobookService.DeleteAsync(Id);
             if (!result.IsSuccess)
             {
-                generateError = result.Errors.FirstOrDefault() ?? "Could not delete audiobook.";
+                generateError = result.Errors.FirstOrDefault() ?? L[ShelfwardenStrings.BookDetail.CouldNotDeleteAudiobook];
                 return;
             }
 

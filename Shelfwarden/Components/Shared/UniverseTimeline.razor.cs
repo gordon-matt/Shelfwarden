@@ -75,6 +75,13 @@ public partial class UniverseTimeline : ComponentBase
     private List<UniverseTimelineGroupDto> NumericGroups =>
         Groups.Where(g => g.YearFrom.HasValue || g.YearTo.HasValue).ToList();
 
+    private string TimelineLabel(string label) => label switch
+    {
+        "Unscheduled" => L[ShelfwardenStrings.UniversesPage.UnscheduledLane],
+        "Standalone" => L[ShelfwardenStrings.UniversesPage.StandaloneLane],
+        _ => label,
+    };
+
     private int AxisMinYear => NumericGroups
         .Select(g => Math.Min(g.YearFrom ?? g.YearTo!.Value, g.YearTo ?? g.YearFrom!.Value))
         .DefaultIfEmpty(0)

@@ -7,22 +7,22 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        <i class="bi bi-list-columns-reverse"></i> Choose what to read
+                        <i class="bi bi-list-columns-reverse"></i> @L[ShelfwardenStrings.Audio.ChooseSections]
                     </h5>
-                    <button type="button" class="btn-close" aria-label="Close" @onclick="OnClose"></button>
+                    <button type="button" class="btn-close" aria-label="@L[ShelfwardenStrings.Common.Close]" @onclick="OnClose"></button>
                 </div>
                 <div class="modal-body">
                     @if (Busy)
                     {
                         <div class="text-center text-secondary py-4">
                             <div class="spinner-border" role="status"></div>
-                            <div class="mt-2 small">Analysing chapters…</div>
+                            <div class="mt-2 small">@L[ShelfwardenStrings.Audio.Analysing]</div>
                         </div>
                     }
                     else if (Sections is null || Sections.Count == 0)
                     {
                         <div class="alert alert-warning mb-0">
-                            We couldn't find any readable sections in this book.
+                            @L[ShelfwardenStrings.Audio.NoSections]
                         </div>
                     }
                     else
@@ -33,13 +33,13 @@
                                 <li class="nav-item">
                                     <button type="button" class="nav-link @(PageMarkerMode ? "" : "active")"
                                             @onclick="ShowListMode">
-                                        <i class="bi bi-list-ul"></i> Section list
+                                        <i class="bi bi-list-ul"></i> @L[ShelfwardenStrings.Audio.SectionList]
                                     </button>
                                 </li>
                                 <li class="nav-item">
                                     <button type="button" class="nav-link @(PageMarkerMode ? "active" : "")"
                                             @onclick="ShowPageMarkerMode">
-                                        <i class="bi bi-bookmarks"></i> Mark chapters on pages
+                                        <i class="bi bi-bookmarks"></i> @L[ShelfwardenStrings.Audio.MarkChapters]
                                     </button>
                                 </li>
                             </ul>
@@ -49,15 +49,13 @@
                         {
                             <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-1">
                                 <p class="small text-body-secondary mb-0">
-                                    Click the dashed line between two pages to mark where a chapter begins. Everything
-                                    before your first marker is treated as front matter and skipped — you can re-include
-                                    it from the <strong>Section list</strong> tab.
+                                    @L[ShelfwardenStrings.Audio.MarkChaptersHint]
                                 </p>
                                 <div class="form-check form-switch flex-shrink-0">
                                     <input class="form-check-input" type="checkbox" role="switch" id="cp-lowres"
                                            checked="@lowResMode" @onchange="OnLowResToggled" />
                                     <label class="form-check-label small text-body-secondary" for="cp-lowres">
-                                        Low-res (faster)
+                                        @L[ShelfwardenStrings.Audio.LowRes]
                                     </label>
                                 </div>
                             </div>
@@ -73,21 +71,20 @@
                             }
 
                             <p class="small text-body-secondary">
-                                Front matter (copyright, table of contents, dedications…) and back matter
-                                (index, about the author…) are unticked by default. Tick the parts you want read aloud.
+                                @L[ShelfwardenStrings.Audio.SectionHint]
                             </p>
 
                             <div class="d-flex flex-wrap gap-2 mb-3">
-                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="SelectAll">Select all</button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="DeselectAll">Deselect all</button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="SelectChaptersOnly">Chapters only</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="SelectAll">@L[ShelfwardenStrings.Books.SelectAll]</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="DeselectAll">@L[ShelfwardenStrings.Audio.DeselectAll]</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="SelectChaptersOnly">@L[ShelfwardenStrings.Audio.ChaptersOnly]</button>
                             </div>
 
                             <div class="form-check form-switch mb-3">
                                 <input class="form-check-input" type="checkbox" role="switch" id="split-toggle"
                                        checked="@SplitByChapter" @onchange="OnSplitToggled" />
                                 <label class="form-check-label" for="split-toggle">
-                                    Split into one audio file per chapter
+                                    @L[ShelfwardenStrings.Audio.SplitByChapter]
                                 </label>
                             </div>
 
@@ -111,11 +108,11 @@
                                         </div>
                                         @if (SplitByChapter && sec.IsIncluded)
                                         {
-                                            <div class="form-check form-switch mb-0" title="Start a new audio file at this section">
+                                            <div class="form-check form-switch mb-0" title="@L[ShelfwardenStrings.Audio.NewFileHint]">
                                                 <input class="form-check-input" type="checkbox" role="switch"
                                                        checked="@sec.IsChapterBoundary"
                                                        @onchange="e => SetBoundary(sec, e)" />
-                                                <label class="form-check-label small text-body-secondary">New file</label>
+                                                <label class="form-check-label small text-body-secondary">@L[ShelfwardenStrings.Audio.NewFile]</label>
                                             </div>
                                         }
                                     </li>
@@ -128,19 +125,19 @@
                     <span class="small text-body-secondary">
                         @if (Sections is { Count: > 0 })
                         {
-                            <text>@IncludedCount of @Sections.Count selected</text>
+                            <text>@L[ShelfwardenStrings.Audio.SelectedOf, IncludedCount, Sections.Count]</text>
                             @if (SplitByChapter && IncludedCount > 0)
                             {
-                                <text> · @FileCount file(s)</text>
+                                <text> · @L[ShelfwardenStrings.Audio.FileCount, FileCount]</text>
                             }
                         }
                     </span>
                     <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-outline-secondary" @onclick="OnClose">Cancel</button>
+                        <button type="button" class="btn btn-outline-secondary" @onclick="OnClose">@L[ShelfwardenStrings.Common.Cancel]</button>
                         <button type="button" class="btn btn-primary"
                                 disabled="@(Busy || IncludedCount == 0)"
                                 @onclick="OnContinue">
-                            <i class="bi bi-arrow-right"></i> Next: pick voice
+                            <i class="bi bi-arrow-right"></i> @L[ShelfwardenStrings.Audio.NextVoice]
                         </button>
                     </div>
                 </div>

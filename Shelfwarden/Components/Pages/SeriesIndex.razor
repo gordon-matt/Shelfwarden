@@ -10,13 +10,13 @@
     <h1 class="mb-0">@L[ShelfwardenStrings.Common.Series]</h1>
     @if (series is not null)
     {
-        <span class="text-secondary small">@series.Count series</span>
+        <span class="text-secondary small">@(series.Count == 1 ? L[ShelfwardenStrings.SeriesPage.One] : L[ShelfwardenStrings.SeriesPage.Count, series.Count])</span>
     }
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-md-6">
-        <SearchField Placeholder="Search series..." @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
+        <SearchField Placeholder="@L[ShelfwardenStrings.SeriesPage.Search]" @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
     </div>
 </div>
 
@@ -24,15 +24,15 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading series…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.SeriesPage.Loading]</div>
     </div>
 }
 else if (series.Count == 0)
 {
     <div class="empty-state">
         <i class="bi bi-collection empty-icon"></i>
-        <h3>No series yet</h3>
-        <p>When books are scanned and assigned to a series, they will appear here.</p>
+        <h3>@L[ShelfwardenStrings.SeriesPage.Empty]</h3>
+        <p>@L[ShelfwardenStrings.SeriesPage.EmptyHint]</p>
     </div>
 }
 else
@@ -53,7 +53,7 @@ else
                                     data-bs-toggle="dropdown"
                                     data-bs-config='{"popperConfig":{"strategy":"fixed"}}'
                                     aria-expanded="false"
-                                    aria-label="Series actions"
+                                    aria-label="@L[ShelfwardenStrings.SeriesPage.Actions]"
                                     @onclick:stopPropagation="true"
                                     @onclick:preventDefault="true">
                                 <i class="bi bi-three-dots-vertical"></i>
@@ -68,7 +68,7 @@ else
                                                     @onclick="() => OpenEditModal(s)"
                                                     @onclick:stopPropagation="true"
                                                     @onclick:preventDefault="true">
-                                                <i class="bi bi-pencil me-1"></i> Edit
+                                                <i class="bi bi-pencil me-1"></i> @L[ShelfwardenStrings.Common.Edit]
                                             </button>
                                         </li>
                                         <li>
@@ -76,7 +76,7 @@ else
                                                     @onclick="() => ConfirmDeleteSeriesAsync(s)"
                                                     @onclick:stopPropagation="true"
                                                     @onclick:preventDefault="true">
-                                                <i class="bi bi-trash me-1"></i> Delete
+                                                <i class="bi bi-trash me-1"></i> @L[ShelfwardenStrings.Common.Delete]
                                             </button>
                                         </li>
                                     </Authorized>
@@ -87,7 +87,7 @@ else
                     <div class="series-tile-body">
                         <div class="series-tile-name text-truncate">@s.Name</div>
                         <div class="series-tile-count text-secondary small">
-                            @s.BookCount book@(s.BookCount == 1 ? "" : "s")
+                            @(s.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, s.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, s.BookCount])
                         </div>
                         @if (!string.IsNullOrEmpty(s.UniverseName))
                         {
@@ -108,21 +108,21 @@ else
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Edit series</h5>
-                    <button type="button" class="btn-close" aria-label="Close" @onclick="CloseEditModal"></button>
+                    <h5 class="modal-title">@L[ShelfwardenStrings.SeriesPage.Edit]</h5>
+                    <button type="button" class="btn-close" aria-label="@L[ShelfwardenStrings.Common.Close]" @onclick="CloseEditModal"></button>
                 </div>
                 <div class="modal-body">
                     @if (editError is not null)
                     {
                         <div class="alert alert-danger py-2">@editError</div>
                     }
-                    <Field Label="Name" LabelClass="form-label">
+                    <Field Label="@L[ShelfwardenStrings.Common.Name]" LabelClass="form-label">
                         <input class="form-control" @bind="editSeriesName" maxlength="256" />
                     </Field>
 
-                    <Field Label="Universe" LabelClass="form-label mt-3">
+                    <Field Label="@L[ShelfwardenStrings.SeriesPage.Universe]" LabelClass="form-label mt-3">
                         <select class="form-select" @bind="editUniverseId">
-                            <option value="0">— None —</option>
+                            <option value="0">@L[ShelfwardenStrings.SeriesPage.NoneOption]</option>
                             @foreach (var u in universeOptions)
                             {
                                 <option value="@u.Id">@u.Name</option>
@@ -136,23 +136,22 @@ else
                             <input class="form-check-input" type="checkbox" id="addSeriesBooksToUniverse"
                                    @bind="addSeriesBooksToUniverse" />
                             <label class="form-check-label" for="addSeriesBooksToUniverse">
-                                Also add this series' books to the universe timeline
+                                @L[ShelfwardenStrings.SeriesPage.AlsoAddBooks]
                             </label>
                         </div>
                         <div class="form-text">
-                            Book membership stays explicit after this — later additions to the series won't
-                            join the universe automatically.
+                            @L[ShelfwardenStrings.SeriesPage.AlsoAddBooksHint]
                         </div>
                     }
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseEditModal">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="CloseEditModal">@L[ShelfwardenStrings.Common.Cancel]</button>
                     <button type="button" class="btn btn-primary" @onclick="SaveEditAsync" disabled="@editSaving">
                         @if (editSaving)
                         {
                             <span class="spinner-border spinner-border-sm me-1" role="status"></span>
                         }
-                        Save
+                        @L[ShelfwardenStrings.Common.Save]
                     </button>
                 </div>
             </div>

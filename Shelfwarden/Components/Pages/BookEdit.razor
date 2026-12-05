@@ -10,23 +10,23 @@
 @inject NavigationManager NavigationManager
 @inject ILogger<BookEdit> Logger
 
-<PageTitle>@(book?.Title is { } t ? $"Edit \"{t}\"" : "Edit book") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, book?.Title is { } t ? L[ShelfwardenStrings.BookEdit.EditTitle, t] : L[ShelfwardenStrings.BookEdit.Title]]</PageTitle>
 
 @if (loading)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading book…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.BookDetail.Loading]</div>
     </div>
 }
 else if (book is null || form is null)
 {
     <div class="empty-state">
         <i class="bi bi-question-circle empty-icon"></i>
-        <h3>Book not found</h3>
-        <p>It may have been deleted, or moved out of its shelf on disk.</p>
+        <h3>@L[ShelfwardenStrings.BookDetail.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.BookDetail.NotFoundHint]</p>
         <a class="btn btn-outline-secondary" href="books">
-            <i class="bi bi-arrow-left"></i> Back to books
+            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.BookDetail.Back]
         </a>
     </div>
 }
@@ -38,15 +38,15 @@ else
         <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
             <div>
                 <a href="@($"books/{book.Id}")" class="text-secondary text-decoration-none small">
-                    <i class="bi bi-arrow-left"></i> Back to @book.Title
+                    <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.BookEdit.BackTo, book.Title]
                 </a>
-                <h1 class="mb-0 mt-1">Edit book</h1>
+                <h1 class="mb-0 mt-1">@L[ShelfwardenStrings.BookEdit.Title]</h1>
             </div>
             <div class="d-flex gap-2">
                 <button type="button" class="btn btn-outline-primary" @onclick="OpenMetadataModal">
-                    <i class="bi bi-cloud-download me-1"></i> Fetch metadata
+                    <i class="bi bi-cloud-download me-1"></i> @L[ShelfwardenStrings.BookEdit.FetchMetadata]
                 </button>
-                <a class="btn btn-outline-secondary" href="@($"books/{book.Id}")">Cancel</a>
+                <a class="btn btn-outline-secondary" href="@($"books/{book.Id}")">@L[ShelfwardenStrings.Common.Cancel]</a>
                 <button type="submit" class="btn btn-primary" disabled="@saving">
                     @if (saving)
                     {
@@ -56,7 +56,7 @@ else
                     {
                         <i class="bi bi-check-lg me-1"></i>
                     }
-                    Save
+                    @L[ShelfwardenStrings.Common.Save]
                 </button>
             </div>
         </div>
@@ -73,11 +73,11 @@ else
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="card mb-4">
-                    <div class="card-header"><strong>General</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.BookEdit.General]</strong></div>
                     <div class="card-body">
                         <div class="mb-3">
                             <Field LabelClass="form-label">
-                                <LabelContent>Title <span class="text-danger">*</span></LabelContent>
+                                <LabelContent>@L[ShelfwardenStrings.Common.Title] <span class="text-danger">*</span></LabelContent>
                                 <ChildContent>
                                     <InputText class="form-control" @bind-Value="form.Title" />
                                 </ChildContent>
@@ -87,43 +87,43 @@ else
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <Field Label="Sort title" LabelClass="form-label">
+                                <Field Label="@L[ShelfwardenStrings.BookEdit.SortTitle]" LabelClass="form-label">
                                     <InputText class="form-control" @bind-Value="form.SortTitle" />
                                 </Field>
                             </div>
                             <div class="col-md-6">
-                                <Field Label="Subtitle" LabelClass="form-label">
+                                <Field Label="@L[ShelfwardenStrings.BookEdit.Subtitle]" LabelClass="form-label">
                                     <InputText class="form-control" @bind-Value="form.Subtitle" />
                                 </Field>
                             </div>
                         </div>
 
                         <div class="mt-3">
-                            <Field Label="Description" LabelClass="form-label">
+                            <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                                 <InputTextArea class="form-control" rows="6" @bind-Value="form.Description" />
                             </Field>
-                            <div class="form-text">HTML is rendered on the detail page.</div>
+                            <div class="form-text">@L[ShelfwardenStrings.BookEdit.HtmlHint]</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Publication</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.BookEdit.Publication]</strong></div>
                     <div class="card-body">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <Field Label="Publisher" LabelClass="form-label">
+                                <Field Label="@L[ShelfwardenStrings.Common.Publisher]" LabelClass="form-label">
                                     <InputText class="form-control" @bind-Value="form.Publisher" />
                                 </Field>
                             </div>
                             <div class="col-md-6">
-                                <Field Label="Published on" LabelClass="form-label">
+                                <Field Label="@L[ShelfwardenStrings.BookEdit.PublishedOn]" LabelClass="form-label">
                                     <InputDate class="form-control" @bind-Value="form.PublishedOn" />
                                 </Field>
                             </div>
                             <div class="col-md-6">
-                                <Field Label="Language" LabelClass="form-label">
-                                    <InputText class="form-control" @bind-Value="form.Language" placeholder="en, fr, de…" />
+                                <Field Label="@L[ShelfwardenStrings.Common.Language]" LabelClass="form-label">
+                                    <InputText class="form-control" @bind-Value="form.Language" placeholder="@L[ShelfwardenStrings.BookEdit.LanguagePlaceholder]" />
                                 </Field>
                             </div>
                             <div class="col-md-6">
@@ -138,7 +138,7 @@ else
 
             <div class="col-lg-4">
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Cover</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.BookEdit.Cover]</strong></div>
                     <div class="card-body">
                         <div class="book-edit-cover mb-2">
                             @if (revertCoverToFile)
@@ -150,16 +150,16 @@ else
                             }
                             else if (!string.IsNullOrWhiteSpace(pendingCoverUrl))
                             {
-                                <img src="@pendingCoverUrl" class="img-fluid rounded border" alt="New cover" referrerpolicy="no-referrer" />
+                                <img src="@pendingCoverUrl" class="img-fluid rounded border" alt="@L[ShelfwardenStrings.BookEdit.NewCoverAlt]" referrerpolicy="no-referrer" />
                                 <div class="text-secondary small mt-1">
-                                    <i class="bi bi-check-lg me-1"></i> New cover — applied when you save.
+                                    <i class="bi bi-check-lg me-1"></i> @L[ShelfwardenStrings.BookEdit.NewCoverHint]
                                 </div>
                             }
                             else
                             {
                                 <img src="@($"covers/{book.Id}")" class="img-fluid rounded border" alt="@book.Title"
                                      onerror="this.classList.add('d-none');this.nextElementSibling.classList.remove('d-none')" />
-                                <div class="text-secondary small d-none"><i class="bi bi-image me-1"></i> No cover on file.</div>
+                                <div class="text-secondary small d-none"><i class="bi bi-image me-1"></i> @L[ShelfwardenStrings.BookEdit.NoCover]</div>
                             }
                         </div>
                         @if (!string.IsNullOrWhiteSpace(pendingCoverUrl) || revertCoverToFile)
@@ -170,28 +170,28 @@ else
                         }
                         <div class="d-flex flex-wrap gap-2">
                             <button type="button" class="btn btn-sm btn-outline-primary" @onclick="OpenMetadataModal">
-                                <i class="bi bi-images me-1"></i> Choose online…
+                                <i class="bi bi-images me-1"></i> @L[ShelfwardenStrings.BookEdit.ChooseOnline]
                             </button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="StageRevertCover">
-                                <i class="bi bi-arrow-counterclockwise me-1"></i> Revert to file cover
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> @L[ShelfwardenStrings.BookEdit.RevertCover]
                             </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Series</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.Common.Series]</strong></div>
                     <div class="card-body">
-                        <label class="form-label">Series</label>
+                        <label class="form-label">@L[ShelfwardenStrings.Common.Series]</label>
                         <div class="position-relative mb-3">
                             <input class="form-control" type="text"
                                    value="@seriesInput" @oninput="OnSeriesInput"
                                    @onfocus="OnSeriesFocus" @onkeydown="OnSeriesKeyDown"
-                                   placeholder="Pick or create a series…" />
+                                   placeholder="@L[ShelfwardenStrings.BookEdit.SeriesPlaceholder]" />
                             @if (selectedSeries is not null)
                             {
                                 <button type="button" class="btn-close position-absolute top-50 end-0 translate-middle-y me-2"
-                                        title="Clear" aria-label="Clear" @onclick="ClearSeries"></button>
+                                        title="@L[ShelfwardenStrings.Common.Clear]" aria-label="@L[ShelfwardenStrings.Common.Clear]" @onclick="ClearSeries"></button>
                             }
                             @if (showSeriesSuggestions)
                             {
@@ -209,7 +209,7 @@ else
                                         <li><hr class="dropdown-divider" /></li>
                                         <li>
                                             <button type="button" class="dropdown-item" @onclick="() => SelectSeriesAsync(seriesInput!.Trim())">
-                                                <i class="bi bi-plus-lg"></i> Create "<strong>@seriesInput.Trim()</strong>"
+                                                <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.BookEdit.CreateSeries, seriesInput.Trim()]
                                             </button>
                                         </li>
                                     }
@@ -219,7 +219,7 @@ else
 
                         @if (selectedSeries is not null)
                         {
-                            <Field Label="Number in series" LabelClass="form-label">
+                            <Field Label="@L[ShelfwardenStrings.BookEdit.NumberInSeries]" LabelClass="form-label">
                                 <InputNumber class="form-control" @bind-Value="form.NumberInSeries" step="0.01" />
                             </Field>
                         }
@@ -227,11 +227,11 @@ else
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Universe</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.SeriesPage.Universe]</strong></div>
                     <div class="card-body">
-                        <Field Label="Universe" LabelClass="form-label">
+                        <Field Label="@L[ShelfwardenStrings.SeriesPage.Universe]" LabelClass="form-label">
                             <select class="form-select" @bind="selectedUniverseId" @bind:after="OnUniverseChangedAsync">
-                                <option value="0">— None —</option>
+                                <option value="0">@L[ShelfwardenStrings.SeriesPage.NoneOption]</option>
                                 @foreach (var u in universeOptions)
                                 {
                                     <option value="@u.Id">@u.Name</option>
@@ -245,9 +245,9 @@ else
 
                         @if (selectedUniverseId > 0)
                         {
-                            <Field Label="Timeline date" LabelClass="form-label mt-3">
+                            <Field Label="@L[ShelfwardenStrings.BookEdit.TimelineDate]" LabelClass="form-label mt-3">
                                 <select class="form-select" @bind="selectedTimelineDateId" disabled="@loadingDates">
-                                    <option value="0">— Unscheduled —</option>
+                                    <option value="0">@L[ShelfwardenStrings.UniversesPage.Unscheduled]</option>
                                     @foreach (var d in timelineDates)
                                     {
                                         <option value="@d.Id">@d.Label</option>
@@ -259,7 +259,7 @@ else
                                     The universe's dates, in timeline order. Reorder them from the universe page.
                                 </div>
                                 <button type="button" class="btn btn-link btn-sm px-0" @onclick="OpenDateModal">
-                                    <i class="bi bi-plus-lg"></i> New date&hellip;
+                                    <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.BookEdit.NewDate]
                                 </button>
                             </div>
                         }
@@ -267,10 +267,10 @@ else
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Authors</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.Common.Authors]</strong></div>
                     <div class="card-body">
                         <TagPicker TItem="AuthorDto"
-                                   Label="Authors"
+                                   Label="@L[ShelfwardenStrings.Common.Authors]"
                                    Selected="selectedAuthors"
                                    NameOf="@(a => a.Name)"
                                    SearchAsync="SearchAuthorsAsync"
@@ -279,10 +279,10 @@ else
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Genres</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.Common.Genres]</strong></div>
                     <div class="card-body">
                         <TagPicker TItem="GenreDto"
-                                   Label="Genres"
+                                   Label="@L[ShelfwardenStrings.Common.Genres]"
                                    Selected="selectedGenres"
                                    NameOf="@(g => g.Name)"
                                    SearchAsync="SearchGenresAsync"
@@ -291,16 +291,16 @@ else
                 </div>
 
                 <div class="card mb-4">
-                    <div class="card-header"><strong>Tags</strong></div>
+                    <div class="card-header"><strong>@L[ShelfwardenStrings.Common.Tags]</strong></div>
                     <div class="card-body">
                         <TagPicker TItem="string"
-                                   Label="Tags"
+                                   Label="@L[ShelfwardenStrings.Common.Tags]"
                                    Selected="selectedTags"
                                    ChipClass="chip-tag"
                                    NameOf="@(t => t)"
                                    SearchAsync="SearchTagsAsync"
                                    OnAddAsync="AddTagAsync" />
-                        <div class="form-text">Suggestions come from tags already used in your library; you can still create a new tag by typing its name.</div>
+                        <div class="form-text">@L[ShelfwardenStrings.BookEdit.TagHint]</div>
                     </div>
                 </div>
             </div>
@@ -322,47 +322,46 @@ else
             <div class="modal-dialog modal-dialog-centered" @onclick:stopPropagation="true">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-calendar-event me-1"></i> New timeline date</h5>
-                        <button type="button" class="btn-close" @onclick="CloseDateModal" aria-label="Close"></button>
+                        <h5 class="modal-title"><i class="bi bi-calendar-event me-1"></i> @L[ShelfwardenStrings.UniversesPage.NewTimelineDate]</h5>
+                        <button type="button" class="btn-close" @onclick="CloseDateModal" aria-label="@L[ShelfwardenStrings.Common.Close]"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="btn-group w-100 mb-3" role="group" aria-label="Timeline type">
+                        <div class="btn-group w-100 mb-3" role="group" aria-label="@L[ShelfwardenStrings.UniversesPage.TimelineType]">
                             <input type="radio" class="btn-check" name="book-timeline-date-type" id="book-timeline-date-type-named" autocomplete="off"
                                    checked="@(dateModalTimelineType == TimelineType.Named)"
                                    @onchange="() => dateModalTimelineType = TimelineType.Named" />
-                            <label class="btn btn-outline-secondary" for="book-timeline-date-type-named">Named</label>
+                            <label class="btn btn-outline-secondary" for="book-timeline-date-type-named">@L[ShelfwardenStrings.UniversesPage.Named]</label>
 
                             <input type="radio" class="btn-check" name="book-timeline-date-type" id="book-timeline-date-type-numeric" autocomplete="off"
                                    checked="@(dateModalTimelineType == TimelineType.Numeric)"
                                    @onchange="() => dateModalTimelineType = TimelineType.Numeric" />
-                            <label class="btn btn-outline-secondary" for="book-timeline-date-type-numeric">Numeric</label>
+                            <label class="btn btn-outline-secondary" for="book-timeline-date-type-numeric">@L[ShelfwardenStrings.UniversesPage.Numeric]</label>
                         </div>
 
                         @if (dateModalTimelineType == TimelineType.Named)
                         {
-                            <Field Label="Date" LabelClass="form-label" For="book-timeline-date-text">
+                            <Field Label="@L[ShelfwardenStrings.UniversesPage.Date]" LabelClass="form-label" For="book-timeline-date-text">
                                 <input id="book-timeline-date-text" class="form-control" maxlength="50" autofocus
-                                       placeholder="10,191 AG · Spring 1998 · Before the Fall"
+                                       placeholder="@L[ShelfwardenStrings.UniversesPage.DatePlaceholder]"
                                        @bind="dateModalText" @bind:event="oninput"
                                        @onkeydown="DateModalKeyDownAsync" />
                             </Field>
                             <div class="form-text">
-                                Added to the end of the universe's timeline and selected for this book. Reorder
-                                the universe's dates from its own page.
+                                @L[ShelfwardenStrings.BookEdit.DateAddedHint]
                             </div>
                         }
                         else
                         {
                             <div class="row g-3">
                                 <div class="col-6">
-                                    <Field Label="Year from" LabelClass="form-label" For="book-timeline-date-year-from">
+                                    <Field Label="@L[ShelfwardenStrings.UniversesPage.YearFrom]" LabelClass="form-label" For="book-timeline-date-year-from">
                                         <input id="book-timeline-date-year-from" type="number" class="form-control" autofocus
                                                @bind="dateModalYearFrom" @onkeydown="DateModalKeyDownAsync" />
                                     </Field>
                                 </div>
                                 <div class="col-6">
                                     <Field LabelClass="form-label" For="book-timeline-date-year-to">
-                                        <LabelContent>Year to <span class="text-body-secondary">(optional)</span></LabelContent>
+                                        <LabelContent>@L[ShelfwardenStrings.UniversesPage.YearTo] <span class="text-body-secondary">(@L[ShelfwardenStrings.Common.Optional])</span></LabelContent>
                                         <ChildContent>
                                             <input id="book-timeline-date-year-to" type="number" class="form-control"
                                                    @bind="dateModalYearTo" @onkeydown="DateModalKeyDownAsync" />
@@ -371,8 +370,7 @@ else
                                 </div>
                             </div>
                             <div class="form-text">
-                                The universe's timeline renders on a real proportional axis, so overlapping
-                                series ranges merge into one label.
+                                @L[ShelfwardenStrings.UniversesPage.YearHintBook]
                             </div>
                         }
 
@@ -383,7 +381,7 @@ else
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" @onclick="CloseDateModal" disabled="@dateModalBusy">
-                            Cancel
+                            @L[ShelfwardenStrings.Common.Cancel]
                         </button>
                         <button type="button" class="btn btn-primary" @onclick="CreateDateAsync"
                                 disabled="@(dateModalBusy || !DateModalCanSave)">
@@ -391,7 +389,7 @@ else
                             {
                                 <span class="spinner-border spinner-border-sm me-1"></span>
                             }
-                            Add
+                            @L[ShelfwardenStrings.Common.Add]
                         </button>
                     </div>
                 </div>

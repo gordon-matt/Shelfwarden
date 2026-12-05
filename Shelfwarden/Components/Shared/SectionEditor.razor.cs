@@ -105,11 +105,11 @@ public partial class SectionEditor : ComponentBase, IAsyncDisposable
         wasOpen = IsOpen;
     }
 
-    private static string KindLabel(SectionKind kind) => kind switch
+    private string KindLabel(SectionKind kind) => kind switch
     {
-        SectionKind.FrontMatter => "Front matter",
-        SectionKind.BackMatter => "Back matter",
-        _ => "Other",
+        SectionKind.FrontMatter => L[ShelfwardenStrings.Audio.FrontMatter],
+        SectionKind.BackMatter => L[ShelfwardenStrings.Audio.BackMatter],
+        _ => L[ShelfwardenStrings.Audio.Other],
     };
 
     /// <summary>

@@ -8,9 +8,9 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        <i class="bi bi-headphones"></i> Pick a voice
+                        <i class="bi bi-headphones"></i> @L[ShelfwardenStrings.Audio.PickVoice]
                     </h5>
-                    <button type="button" class="btn-close" aria-label="Close" @onclick="CloseAsync"></button>
+                    <button type="button" class="btn-close" aria-label="@L[ShelfwardenStrings.Common.Close]" @onclick="CloseAsync"></button>
                 </div>
                 <div class="modal-body">
                     @if (loadError is not null)
@@ -22,22 +22,20 @@
                     {
                         <div class="text-center text-secondary py-4">
                             <div class="spinner-border" role="status"></div>
-                            <div class="mt-2 small">Loading voices…</div>
+                            <div class="mt-2 small">@L[ShelfwardenStrings.Audio.LoadingVoices]</div>
                         </div>
                     }
                     else if (voices.Count == 0)
                     {
                         <div class="alert alert-warning py-2 mb-0">
-                            No Kokoro voices are loaded. Make sure the <code>KokoroSharp.CPU</code> package
-                            content has been restored — voices live next to the binary in a <code>voices</code>
-                            folder.
+                            @L[ShelfwardenStrings.Audio.NoVoices]
                         </div>
                     }
                     else
                     {
                         <div class="row g-2 mb-3 align-items-end">
                             <div class="col-md-5">
-                                <Field Label="Language" LabelClass="form-label small mb-1">
+                                <Field Label="@L[ShelfwardenStrings.Common.Language]" LabelClass="form-label small mb-1">
                                     <select class="form-select form-select-sm" @bind="selectedLanguageBucket">
                                         @foreach (var opt in languageDropdownOptions)
                                         {
@@ -47,17 +45,15 @@
                                 </Field>
                             </div>
                             <div class="col-md-7">
-                                <Field Label="Filter by name" LabelClass="form-label small mb-1">
-                                    <input type="text" class="form-control form-control-sm" placeholder="Optional…"
+                                <Field Label="@L[ShelfwardenStrings.Audio.FilterByName]" LabelClass="form-label small mb-1">
+                                    <input type="text" class="form-control form-control-sm" placeholder="@L[ShelfwardenStrings.Audio.Optional]"
                                            @bind="filterText" @bind:event="oninput" />
                                 </Field>
                             </div>
                         </div>
 
                         <p class="small text-body-secondary mb-2">
-                            Press the play button next to a voice to hear a preview reading
-                            <em>"The quick brown fox jumps over the lazy dog."</em> The first preview for
-                            each voice takes a couple of seconds while we synthesise it.
+                            @L[ShelfwardenStrings.Audio.PreviewHint]
                         </p>
 
                         <div class="list-group list-group-flush voice-picker-list">
@@ -82,7 +78,7 @@
                                     </div>
                                     <button type="button"
                                             class="btn btn-sm @(isSelected ? "btn-light" : "btn-outline-secondary")"
-                                            title="Play preview"
+                                            title="@L[ShelfwardenStrings.Audio.PlayPreview]"
                                             @onclick:stopPropagation="true"
                                             @onclick="() => PlayPreviewAsync(voice)">
                                         @if (string.Equals(playingVoiceName, voice.Name, StringComparison.OrdinalIgnoreCase))
@@ -98,7 +94,7 @@
                             }
                             @if (FilteredVoices.Count == 0)
                             {
-                                <div class="text-secondary small py-3 text-center">No voices match the current filter.</div>
+                                <div class="text-secondary small py-3 text-center">@L[ShelfwardenStrings.Audio.NoVoicesMatch]</div>
                             }
                         </div>
 
@@ -112,7 +108,7 @@
                     @if (OnBack.HasDelegate)
                     {
                         <button type="button" class="btn btn-outline-secondary" @onclick="BackAsync">
-                            <i class="bi bi-arrow-left"></i> Back
+                            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.Common.Back]
                         </button>
                     }
                     else
@@ -120,11 +116,11 @@
                         <span></span>
                     }
                     <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-outline-secondary" @onclick="CloseAsync">Cancel</button>
+                        <button type="button" class="btn btn-outline-secondary" @onclick="CloseAsync">@L[ShelfwardenStrings.Common.Cancel]</button>
                         <button type="button" class="btn btn-primary"
                                 disabled="@(string.IsNullOrEmpty(selectedVoiceName))"
                                 @onclick="ConfirmAsync">
-                            <i class="bi bi-check-lg"></i> Use this voice
+                            <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.Audio.UseVoice]
                         </button>
                     </div>
                 </div>

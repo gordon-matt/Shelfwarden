@@ -34,15 +34,22 @@ public partial class UniverseDetail : ComponentBase
     [Parameter]
     public int Id { get; set; }
 
+    private string TimelineLabel(string label) => label switch
+    {
+        "Unscheduled" => L[ShelfwardenStrings.UniversesPage.UnscheduledLane],
+        "Standalone" => L[ShelfwardenStrings.UniversesPage.StandaloneLane],
+        _ => label,
+    };
+
     private IEnumerable<TabDescriptor> Tabs => universe is null
         ? []
         :
         [
-            new(UniverseTab.Overview, "Overview", "bi-info-circle", 0),
-            new(UniverseTab.Series, "Series", "bi-collection-fill", universe.Series.Count),
-            new(UniverseTab.Books, "Books", "bi-book", universe.Timeline.Entries.Count),
-            new(UniverseTab.ReadingLists, "Reading orders", "bi-list-ol", universe.ReadingLists.Count),
-            new(UniverseTab.Timeline, "Timeline", "bi-clock-history", 0),
+            new(UniverseTab.Overview, L[ShelfwardenStrings.UniversesPage.Overview], "bi-info-circle", 0),
+            new(UniverseTab.Series, L[ShelfwardenStrings.Common.Series], "bi-collection-fill", universe.Series.Count),
+            new(UniverseTab.Books, L[ShelfwardenStrings.Common.Books], "bi-book", universe.Timeline.Entries.Count),
+            new(UniverseTab.ReadingLists, L[ShelfwardenStrings.UniversesPage.ReadingOrders], "bi-list-ol", universe.ReadingLists.Count),
+            new(UniverseTab.Timeline, L[ShelfwardenStrings.UniversesPage.Timeline], "bi-clock-history", 0),
         ];
 
     protected override async Task OnParametersSetAsync()
@@ -83,7 +90,7 @@ public partial class UniverseDetail : ComponentBase
             }
             else
             {
-                listErrorMessage = result.Errors.FirstOrDefault() ?? "Could not create the reading order.";
+                listErrorMessage = result.Errors.FirstOrDefault() ?? L[ShelfwardenStrings.UniversesPage.CouldNotCreateOrder];
             }
         }
         finally
@@ -95,10 +102,9 @@ public partial class UniverseDetail : ComponentBase
     private async Task DeleteAsync()
     {
         bool ok = await Dialogs.ConfirmAsync(
-            "Delete universe",
-            $"Delete universe \"{universe?.Name}\"? Its books and series stay in the library — only the "
-            + "universe, its timeline and its reading orders are removed.",
-            "Delete",
+            L[ShelfwardenStrings.UniversesPage.DeleteTitle],
+            L[ShelfwardenStrings.UniversesPage.DeleteConfirm, universe?.Name ?? string.Empty],
+            L[ShelfwardenStrings.Common.Delete],
             isDestructive: true);
         if (!ok)
         {
@@ -323,7 +329,7 @@ public partial class UniverseDetail : ComponentBase
             {
                 dateModalError = result.Errors.FirstOrDefault()
                     ?? result.ValidationErrors.FirstOrDefault()?.ErrorMessage
-                    ?? "Could not save the date.";
+                    ?? L[ShelfwardenStrings.UniversesPage.CouldNotSaveDate];
             }
         }
         finally
@@ -335,11 +341,12 @@ public partial class UniverseDetail : ComponentBase
     private async Task DeleteDateAsync(int timelineDateId, string label, int bookCount)
     {
         string question = bookCount == 0
-            ? $"Delete the timeline date \"{label}\"?"
-            : $"Delete the timeline date \"{label}\"? Its {bookCount} book{(bookCount == 1 ? "" : "s")} "
-              + "stay in the universe and go back to being unscheduled.";
+            ? L[ShelfwardenStrings.UniversesPage.DeleteDateEmpty, label]
+            : bookCount == 1
+                ? L[ShelfwardenStrings.UniversesPage.DeleteDateBook, label, bookCount]
+                : L[ShelfwardenStrings.UniversesPage.DeleteDateBooks, label, bookCount];
 
-        if (!await Dialogs.ConfirmAsync("Confirm", question))
+        if (!await Dialogs.ConfirmAsync(L[ShelfwardenStrings.Common.Delete], question))
         {
             return;
         }
@@ -404,10 +411,9 @@ public partial class UniverseDetail : ComponentBase
     private async Task RemoveSeriesAsync(UniverseSeriesDto series)
     {
         bool ok = await Dialogs.ConfirmAsync(
-            "Remove series",
-            $"Remove \"{series.Name}\" from this universe? Its books stay on the timeline unless you "
-            + "remove them too.",
-            "Remove",
+            L[ShelfwardenStrings.UniversesPage.RemoveSeriesTitle],
+            L[ShelfwardenStrings.UniversesPage.RemoveSeriesConfirm, series.Name],
+            L[ShelfwardenStrings.Common.Remove],
             isDestructive: true);
         if (!ok)
         {

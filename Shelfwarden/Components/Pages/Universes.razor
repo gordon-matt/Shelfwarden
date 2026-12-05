@@ -14,7 +14,7 @@
     <AuthorizeView Roles="@WellKnownRoles.Administrator">
         <Authorized>
             <button class="btn btn-primary" @onclick="ShowCreate">
-                <i class="bi bi-plus-lg"></i> New universe
+                <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.UniversesPage.New]
             </button>
         </Authorized>
     </AuthorizeView>
@@ -22,7 +22,7 @@
 
 <div class="row g-2 mb-3">
     <div class="col-md-6">
-        <SearchField Placeholder="Search universes..." @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
+        <SearchField Placeholder="@L[ShelfwardenStrings.UniversesPage.Search]" @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
     </div>
 </div>
 
@@ -30,13 +30,13 @@
 {
     <div class="card mb-4">
         <div class="card-body">
-            <h5 class="card-title">Create universe</h5>
+            <h5 class="card-title">@L[ShelfwardenStrings.UniversesPage.Create]</h5>
             <EditForm Model="newUniverse" OnValidSubmit="CreateAsync" FormName="new-universe">
                 <DataAnnotationsValidator />
                 <div class="row g-3">
                     <div class="col-md-6">
                         <Field LabelClass="form-label">
-                            <LabelContent>Name <span class="text-danger">*</span></LabelContent>
+                            <LabelContent>@L[ShelfwardenStrings.Common.Name] <span class="text-danger">*</span></LabelContent>
                             <ChildContent>
                                 <InputText class="form-control" @bind-Value="newUniverse.Name" />
                             </ChildContent>
@@ -44,7 +44,7 @@
                         <ValidationMessage For="() => newUniverse.Name" class="text-danger small" />
                     </div>
                     <div class="col-md-6">
-                        <Field Label="Description" LabelClass="form-label">
+                        <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                             <InputText class="form-control" @bind-Value="newUniverse.Description" />
                         </Field>
                     </div>
@@ -55,9 +55,9 @@
                 }
                 <div class="mt-3 d-flex gap-2">
                     <button type="submit" class="btn btn-primary" disabled="@busy">
-                        <i class="bi bi-check-lg"></i> Create
+                        <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.Common.Create]
                     </button>
-                    <button type="button" class="btn btn-outline-secondary" @onclick="CancelCreate">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="CancelCreate">@L[ShelfwardenStrings.Common.Cancel]</button>
                 </div>
             </EditForm>
         </div>
@@ -68,22 +68,19 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading universes…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.UniversesPage.Loading]</div>
     </div>
 }
 else if (universes.Count == 0)
 {
     <div class="empty-state">
         <i class="bi bi-stars empty-icon"></i>
-        <h3>No universes yet</h3>
-        <p>
-            A universe pulls together every series and book set in the same fictional world, and gives
-            you one timeline and as many reading orders as you like.
-        </p>
+        <h3>@L[ShelfwardenStrings.UniversesPage.Empty]</h3>
+        <p>@L[ShelfwardenStrings.UniversesPage.EmptyHint]</p>
         <AuthorizeView Roles="@WellKnownRoles.Administrator">
             <Authorized>
                 <button class="btn btn-primary" @onclick="ShowCreate">
-                    <i class="bi bi-plus-lg"></i> Create your first universe
+                    <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.UniversesPage.CreateFirst]
                 </button>
             </Authorized>
         </AuthorizeView>
@@ -102,7 +99,7 @@ else
                     <div class="series-tile-body">
                         <div class="series-tile-name text-truncate">@u.Name</div>
                         <div class="series-tile-count text-secondary small">
-                            @u.SeriesCount series · @u.BookCount book@(u.BookCount == 1 ? "" : "s")
+                            @(u.SeriesCount == 1 ? L[ShelfwardenStrings.SeriesPage.One] : L[ShelfwardenStrings.SeriesPage.Count, u.SeriesCount]) · @(u.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, u.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, u.BookCount])
                         </div>
                     </div>
                 </a>

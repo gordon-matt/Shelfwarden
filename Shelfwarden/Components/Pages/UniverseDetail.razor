@@ -6,23 +6,23 @@
 @inject NavigationManager NavigationManager
 @inject DialogService Dialogs
 
-<PageTitle>@(universe?.Name ?? "Universe") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, universe?.Name ?? L[ShelfwardenStrings.SeriesPage.Universe]]</PageTitle>
 
 @if (loading)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading universe…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.UniversesPage.LoadingOne]</div>
     </div>
 }
 else if (universe is null)
 {
     <div class="empty-state">
         <i class="bi bi-question-circle empty-icon"></i>
-        <h3>Universe not found</h3>
-        <p>It may have been deleted.</p>
+        <h3>@L[ShelfwardenStrings.UniversesPage.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.UniversesPage.NotFoundHint]</p>
         <a class="btn btn-outline-secondary" href="universes">
-            <i class="bi bi-arrow-left"></i> Back to universes
+            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.UniversesPage.Back]
         </a>
     </div>
 }
@@ -31,7 +31,7 @@ else
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>
             <a href="universes" class="text-secondary text-decoration-none small">
-                <i class="bi bi-arrow-left"></i> All universes
+                <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.UniversesPage.All]
             </a>
             <h1 class="mb-1 mt-1">@universe.Name</h1>
             @if (!string.IsNullOrEmpty(universe.Description))
@@ -43,10 +43,10 @@ else
             <Authorized>
                 <div class="d-flex gap-2">
                     <button class="btn btn-outline-secondary" @onclick="() => editing = !editing">
-                        <i class="bi bi-pencil"></i> @(editing ? "Cancel" : "Edit")
+                        <i class="bi bi-pencil"></i> @(editing ? L[ShelfwardenStrings.Common.Cancel] : L[ShelfwardenStrings.Common.Edit])
                     </button>
                     <button class="btn btn-outline-danger" @onclick="DeleteAsync">
-                        <i class="bi bi-trash"></i> Delete
+                        <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Delete]
                     </button>
                 </div>
             </Authorized>
@@ -62,7 +62,7 @@ else
                     <div class="row g-3">
                         <div class="col-md-6">
                             <Field LabelClass="form-label">
-                                <LabelContent>Name <span class="text-danger">*</span></LabelContent>
+                                <LabelContent>@L[ShelfwardenStrings.Common.Name] <span class="text-danger">*</span></LabelContent>
                                 <ChildContent>
                                     <InputText class="form-control" @bind-Value="editModel.Name" />
                                 </ChildContent>
@@ -70,7 +70,7 @@ else
                             <ValidationMessage For="() => editModel.Name" class="text-danger small" />
                         </div>
                         <div class="col-md-6">
-                            <Field Label="Description" LabelClass="form-label">
+                            <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                                 <InputText class="form-control" @bind-Value="editModel.Description" />
                             </Field>
                         </div>
@@ -81,7 +81,7 @@ else
                     }
                     <div class="mt-3">
                         <button type="submit" class="btn btn-primary" disabled="@savingEdit">
-                            <i class="bi bi-check-lg"></i> Save
+                            <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.Common.Save]
                         </button>
                     </div>
                 </EditForm>
@@ -113,27 +113,27 @@ else
                 <div class="col-md-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-collection-fill me-1"></i> Series</h5>
+                            <h5 class="card-title"><i class="bi bi-collection-fill me-1"></i> @L[ShelfwardenStrings.Common.Series]</h5>
                             <p class="display-6 mb-0">@universe.Series.Count</p>
-                            <p class="text-body-secondary small mb-0">Series set in this universe.</p>
+                            <p class="text-body-secondary small mb-0">@L[ShelfwardenStrings.UniversesPage.SeriesHint]</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-book me-1"></i> Books</h5>
+                            <h5 class="card-title"><i class="bi bi-book me-1"></i> @L[ShelfwardenStrings.Common.Books]</h5>
                             <p class="display-6 mb-0">@universe.Timeline.Entries.Count</p>
-                            <p class="text-body-secondary small mb-0">Books placed on the timeline.</p>
+                            <p class="text-body-secondary small mb-0">@L[ShelfwardenStrings.UniversesPage.BooksHint]</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-list-ol me-1"></i> Reading orders</h5>
+                            <h5 class="card-title"><i class="bi bi-list-ol me-1"></i> @L[ShelfwardenStrings.UniversesPage.ReadingOrders]</h5>
                             <p class="display-6 mb-0">@universe.ReadingLists.Count</p>
-                            <p class="text-body-secondary small mb-0">Publication, chronological, your own…</p>
+                            <p class="text-body-secondary small mb-0">@L[ShelfwardenStrings.UniversesPage.OrdersHint]</p>
                         </div>
                     </div>
                 </div>
@@ -145,9 +145,9 @@ else
             {
                 <div class="empty-state">
                     <i class="bi bi-collection-fill empty-icon"></i>
-                    <h3>No series in this universe</h3>
-                    <p>Assign a series to this universe from the series page, or from a series' Edit dialog.</p>
-                    <a class="btn btn-outline-secondary" href="series"><i class="bi bi-arrow-right"></i> Go to series</a>
+                    <h3>@L[ShelfwardenStrings.UniversesPage.NoSeries]</h3>
+                    <p>@L[ShelfwardenStrings.UniversesPage.NoSeriesHint]</p>
+                    <a class="btn btn-outline-secondary" href="series"><i class="bi bi-arrow-right"></i> @L[ShelfwardenStrings.UniversesPage.GoToSeries]</a>
                 </div>
             }
             else
@@ -165,7 +165,7 @@ else
                                                 data-bs-toggle="dropdown"
                                                 data-bs-config='{"popperConfig":{"strategy":"fixed"}}'
                                                 aria-expanded="false"
-                                                aria-label="Series actions"
+                                                aria-label="@L[ShelfwardenStrings.SeriesPage.Actions]"
                                                 @onclick:stopPropagation="true"
                                                 @onclick:preventDefault="true">
                                             <i class="bi bi-three-dots-vertical"></i>
@@ -180,7 +180,7 @@ else
                                                                 @onclick="() => RemoveSeriesAsync(s)"
                                                                 @onclick:stopPropagation="true"
                                                                 @onclick:preventDefault="true">
-                                                            <i class="bi bi-x-lg me-1"></i> Remove from universe
+                                                            <i class="bi bi-x-lg me-1"></i> @L[ShelfwardenStrings.UniversesPage.RemoveFromUniverse]
                                                         </button>
                                                     </li>
                                                 </Authorized>
@@ -191,7 +191,7 @@ else
                                 <div class="series-tile-body">
                                     <div class="series-tile-name text-truncate">@s.Name</div>
                                     <div class="series-tile-count text-secondary small">
-                                        @s.BookCount book@(s.BookCount == 1 ? "" : "s")
+                                        @(s.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, s.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, s.BookCount])
                                     </div>
                                 </div>
                             </a>
@@ -206,9 +206,9 @@ else
                 <Authorized>
                     <div class="card mb-4">
                         <div class="card-body">
-                            <h5 class="card-title">Add a book</h5>
+                            <h5 class="card-title">@L[ShelfwardenStrings.CollectionDetail.AddBook]</h5>
                             <div class="position-relative">
-                                <input class="form-control" type="text" placeholder="Search books to add…"
+                                <input class="form-control" type="text" placeholder="@L[ShelfwardenStrings.UniversesPage.SearchBooks]"
                                        value="@searchInput" @oninput="OnSearchInput" @onfocus="() => showSearch = true" />
                                 @if (showSearch && searchResults.Count > 0)
                                 {
@@ -242,8 +242,8 @@ else
             {
                 <div class="empty-state">
                     <i class="bi bi-book empty-icon"></i>
-                    <h3>No books in this universe</h3>
-                    <p>Search above to add the books that belong to this world.</p>
+                    <h3>@L[ShelfwardenStrings.UniversesPage.NoBooks]</h3>
+                    <p>@L[ShelfwardenStrings.UniversesPage.NoBooksHint]</p>
                 </div>
             }
             else
@@ -260,7 +260,7 @@ else
                                                     @onclick="() => RemoveBookAsync(entry.Book.Id)"
                                                     @onclick:stopPropagation="true"
                                                     @onclick:preventDefault="true">
-                                                <i class="bi bi-x-lg me-1"></i> Remove from universe
+                                                <i class="bi bi-x-lg me-1"></i> @L[ShelfwardenStrings.UniversesPage.RemoveFromUniverse]
                                             </button>
                                         </li>
                                     </Authorized>
@@ -277,28 +277,28 @@ else
                 <Authorized>
                     <div class="card mb-4">
                         <div class="card-body">
-                            <h5 class="card-title">New reading order</h5>
+                            <h5 class="card-title">@L[ShelfwardenStrings.UniversesPage.NewOrder]</h5>
                             <EditForm Model="newList" OnValidSubmit="CreateReadingListAsync" FormName="new-universe-list">
                                 <DataAnnotationsValidator />
                                 <div class="row g-3">
                                     <div class="col-md-5">
                                         <Field LabelClass="form-label">
-                                            <LabelContent>Name <span class="text-danger">*</span></LabelContent>
+                                            <LabelContent>@L[ShelfwardenStrings.Common.Name] <span class="text-danger">*</span></LabelContent>
                                             <ChildContent>
                                                 <InputText class="form-control" @bind-Value="newList.Name"
-                                                           placeholder="Chronological Order" />
+                                                           placeholder="@L[ShelfwardenStrings.UniversesPage.OrderPlaceholder]" />
                                             </ChildContent>
                                         </Field>
                                         <ValidationMessage For="() => newList.Name" class="text-danger small" />
                                     </div>
                                     <div class="col-md-5">
-                                        <Field Label="Description" LabelClass="form-label">
+                                        <Field Label="@L[ShelfwardenStrings.Common.Description]" LabelClass="form-label">
                                             <InputText class="form-control" @bind-Value="newList.Description" />
                                         </Field>
                                     </div>
                                     <div class="col-md-2 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary w-100" disabled="@busy">
-                                            <i class="bi bi-plus-lg"></i> Add
+                                            <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.Common.Add]
                                         </button>
                                     </div>
                                 </div>
@@ -308,9 +308,7 @@ else
                                 }
                             </EditForm>
                             <div class="form-text mt-2">
-                                A new order starts with every book in the universe, in timeline order — reorder
-                                or remove from there. Universe reading orders are shared with everyone and don't
-                                show up on the normal Reading lists page.
+                                @L[ShelfwardenStrings.UniversesPage.OrderStartsHint]
                             </div>
                         </div>
                     </div>
@@ -321,8 +319,8 @@ else
             {
                 <div class="empty-state">
                     <i class="bi bi-list-ol empty-icon"></i>
-                    <h3>No reading orders yet</h3>
-                    <p>Add one per way of reading the universe — publication order, chronological order, and so on.</p>
+                    <h3>@L[ShelfwardenStrings.UniversesPage.NoOrders]</h3>
+                    <p>@L[ShelfwardenStrings.UniversesPage.NoOrdersHint]</p>
                 </div>
             }
             else
@@ -339,7 +337,7 @@ else
                                     <span class="text-body-secondary small d-block">@l.Description</span>
                                 }
                             </span>
-                            <span class="chip"><i class="bi bi-book"></i> @l.BookCount book@(l.BookCount == 1 ? "" : "s")</span>
+                            <span class="chip"><i class="bi bi-book"></i> @(l.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, l.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, l.BookCount])</span>
                         </a>
                     }
                 </div>
@@ -351,46 +349,33 @@ else
                 <p class="text-body-secondary small mb-0">
                     @if (editingTimeline)
                     {
-                        <text>
-                            Use the arrows to move a date up or down the timeline.
-                            <i class="bi bi-grip-vertical"></i> Drag a book to reorder it within its date.
-                            A book's date is picked from the list — add the ones this universe needs and
-                            assign books to them.
-                        </text>
+                        @L[ShelfwardenStrings.UniversesPage.TimelineEditHint]
                     }
                     else if (universe.TimelineType == TimelineType.Numeric)
                     {
-                        <text>
-                            One lane per series (standalone books share a lane), positioned on a proportional
-                            axis from each date's numeric years — overlapping ranges line up for real.
-                            Click a lane's name for its series, or one of its bars for the books on it.
-                        </text>
+                        @L[ShelfwardenStrings.UniversesPage.TimelineNumericHint]
                     }
                     else
                     {
-                        <text>
-                            One column per in-universe date, one lane per series (standalone books share a
-                            lane). Dates are free text and are ordered by hand — they're never parsed.
-                            Click a lane's name for its series, or a cell for the books on it.
-                        </text>
+                        @L[ShelfwardenStrings.UniversesPage.TimelineNamedHint]
                     }
                 </p>
                 <AuthorizeView Roles="@WellKnownRoles.Administrator">
                     <Authorized>
                         <div class="d-flex gap-2">
                             <button class="btn btn-sm btn-outline-primary" @onclick="() => OpenDateModal(null)">
-                                <i class="bi bi-plus-lg"></i> New date
+                                <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.UniversesPage.NewDate]
                             </button>
                             @if (editingTimeline)
                             {
                                 <button class="btn btn-sm btn-primary" @onclick="() => editingTimeline = false">
-                                    <i class="bi bi-check-lg"></i> Done
+                                    <i class="bi bi-check-lg"></i> @L[ShelfwardenStrings.UniversesPage.Done]
                                 </button>
                             }
                             else
                             {
                                 <button class="btn btn-sm btn-outline-secondary" @onclick="() => editingTimeline = true">
-                                    <i class="bi bi-pencil"></i> Edit timeline
+                                    <i class="bi bi-pencil"></i> @L[ShelfwardenStrings.UniversesPage.EditTimeline]
                                 </button>
                             }
                         </div>
@@ -404,8 +389,8 @@ else
                 {
                     <div class="empty-state">
                         <i class="bi bi-clock-history empty-icon"></i>
-                        <h3>The timeline is empty</h3>
-                        <p>Add books to the universe, then edit the timeline to give it some dates.</p>
+                        <h3>@L[ShelfwardenStrings.UniversesPage.TimelineEmpty]</h3>
+                        <p>@L[ShelfwardenStrings.UniversesPage.TimelineEmptyHint]</p>
                     </div>
                 }
                 else
@@ -419,8 +404,8 @@ else
                 {
                     <div class="empty-state">
                         <i class="bi bi-calendar-event empty-icon"></i>
-                        <h3>No dates yet</h3>
-                        <p>Add the points in time this universe's story happens at, then assign books to them.</p>
+                        <h3>@L[ShelfwardenStrings.UniversesPage.NoDates]</h3>
+                        <p>@L[ShelfwardenStrings.UniversesPage.NoDatesHint]</p>
                     </div>
                 }
 
@@ -434,12 +419,12 @@ else
                         <div class="card-header d-flex align-items-center gap-2 flex-wrap">
                             @if (group.TimelineDateId is int)
                             {
-                                <span class="fw-semibold"><i class="bi bi-calendar-event me-1"></i> @group.Label</span>
+                                <span class="fw-semibold"><i class="bi bi-calendar-event me-1"></i> @TimelineLabel(group.Label)</span>
                             }
                             else
                             {
                                 <span class="fw-semibold text-body-secondary">
-                                    <i class="bi bi-inbox me-1"></i> @group.Label
+                                    <i class="bi bi-inbox me-1"></i> @TimelineLabel(group.Label)
                                 </span>
                             }
                             <span class="badge text-bg-secondary">@group.Entries.Count</span>
@@ -447,23 +432,23 @@ else
                             @if (group.TimelineDateId is int dateId)
                             {
                                 <div class="ms-auto d-flex gap-1">
-                                    <div class="btn-group btn-group-sm" role="group" aria-label="Move date">
-                                        <button class="btn btn-outline-secondary" title="Move up"
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="@L[ShelfwardenStrings.UniversesPage.MoveDate]">
+                                        <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.UniversesPage.MoveUp]"
                                                 disabled="@(dateIndex <= 0 || reordering)"
                                                 @onclick="() => MoveDateAsync(dateIndex, dateIndex - 1)">
                                             <i class="bi bi-chevron-up"></i>
                                         </button>
-                                        <button class="btn btn-outline-secondary" title="Move down"
+                                        <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.UniversesPage.MoveDown]"
                                                 disabled="@(dateIndex < 0 || dateIndex >= universe.Timeline.Dates.Count - 1 || reordering)"
                                                 @onclick="() => MoveDateAsync(dateIndex, dateIndex + 1)">
                                             <i class="bi bi-chevron-down"></i>
                                         </button>
                                     </div>
-                                    <button class="btn btn-sm btn-outline-secondary" title="Rename date"
+                                    <button class="btn btn-sm btn-outline-secondary" title="@L[ShelfwardenStrings.UniversesPage.RenameDate]"
                                             @onclick="() => OpenDateModal(dateId)">
                                         <i class="bi bi-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger" title="Delete date"
+                                    <button class="btn btn-sm btn-outline-danger" title="@L[ShelfwardenStrings.UniversesPage.DeleteDate]"
                                             @onclick="() => DeleteDateAsync(dateId, group.Label, group.Entries.Count)">
                                         <i class="bi bi-trash"></i>
                                     </button>
@@ -492,8 +477,8 @@ else
                                             @ondrop="() => DropBookAsync(groupIndex, group.TimelineDateId)"
                                             @ondrop:stopPropagation="true">
                                             <button type="button" class="reorder-handle" draggable="true"
-                                                    title="Drag to reorder within this date"
-                                                    aria-label="Drag to reorder within this date"
+                                                    title="@L[ShelfwardenStrings.UniversesPage.DragWithin]"
+                                                    aria-label="@L[ShelfwardenStrings.UniversesPage.DragWithin]"
                                                     @ondragstart="() => StartBookDrag(groupIndex, index)"
                                                     @ondragend="() => bookReorder.Cancel()">
                                                 <i class="bi bi-grip-vertical"></i>
@@ -527,7 +512,7 @@ else
                                                     <select class="form-select" disabled="@reordering"
                                                             value="@(entry.TimelineDateId?.ToString() ?? string.Empty)"
                                                             @onchange="e => MoveBookToDateAsync(entry.Book.Id, e.Value?.ToString())">
-                                                        <option value="">— Unscheduled —</option>
+                                                        <option value="">@L[ShelfwardenStrings.UniversesPage.Unscheduled]</option>
                                                         @foreach (var d in universe.Timeline.Dates)
                                                         {
                                                             <option value="@d.Id">@d.Label</option>
@@ -536,19 +521,19 @@ else
                                                 </div>
                                             </div>
                                             <div class="reading-list-actions d-flex flex-column gap-1">
-                                                <div class="btn-group btn-group-sm" role="group" aria-label="Reorder">
-                                                    <button class="btn btn-outline-secondary" title="Move to start of this date"
+                                                <div class="btn-group btn-group-sm" role="group" aria-label="@L[ShelfwardenStrings.UniversesPage.Reorder]">
+                                                    <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.UniversesPage.MoveStart]"
                                                             disabled="@(index == 0 || reordering)"
                                                             @onclick="() => MoveBookAsync(group, index, 0)">
                                                         <i class="bi bi-chevron-double-up"></i>
                                                     </button>
-                                                    <button class="btn btn-outline-secondary" title="Move to end of this date"
+                                                    <button class="btn btn-outline-secondary" title="@L[ShelfwardenStrings.UniversesPage.MoveEnd]"
                                                             disabled="@(index == group.Entries.Count - 1 || reordering)"
                                                             @onclick="() => MoveBookAsync(group, index, group.Entries.Count - 1)">
                                                         <i class="bi bi-chevron-double-down"></i>
                                                     </button>
                                                 </div>
-                                                <button class="btn btn-sm btn-outline-danger" title="Remove from universe"
+                                                <button class="btn btn-sm btn-outline-danger" title="@L[ShelfwardenStrings.UniversesPage.RemoveFromUniverse]"
                                                         @onclick="() => RemoveBookAsync(entry.Book.Id)">
                                                     <i class="bi bi-x-lg"></i>
                                                 </button>
@@ -573,48 +558,47 @@ else
                     <div class="modal-header">
                         <h5 class="modal-title">
                             <i class="bi bi-calendar-event me-1"></i>
-                            @(dateModalId is null ? "New timeline date" : "Rename timeline date")
+                            @(dateModalId is null ? L[ShelfwardenStrings.UniversesPage.NewTimelineDate] : L[ShelfwardenStrings.UniversesPage.RenameTimelineDate])
                         </h5>
-                        <button type="button" class="btn-close" @onclick="CloseDateModal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" @onclick="CloseDateModal" aria-label="@L[ShelfwardenStrings.Common.Close]"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="btn-group w-100 mb-3" role="group" aria-label="Timeline type">
+                        <div class="btn-group w-100 mb-3" role="group" aria-label="@L[ShelfwardenStrings.UniversesPage.TimelineType]">
                             <input type="radio" class="btn-check" name="timeline-date-type" id="timeline-date-type-named" autocomplete="off"
                                    checked="@(dateModalTimelineType == TimelineType.Named)"
                                    @onchange="() => dateModalTimelineType = TimelineType.Named" />
-                            <label class="btn btn-outline-secondary" for="timeline-date-type-named">Named</label>
+                            <label class="btn btn-outline-secondary" for="timeline-date-type-named">@L[ShelfwardenStrings.UniversesPage.Named]</label>
 
                             <input type="radio" class="btn-check" name="timeline-date-type" id="timeline-date-type-numeric" autocomplete="off"
                                    checked="@(dateModalTimelineType == TimelineType.Numeric)"
                                    @onchange="() => dateModalTimelineType = TimelineType.Numeric" />
-                            <label class="btn btn-outline-secondary" for="timeline-date-type-numeric">Numeric</label>
+                            <label class="btn btn-outline-secondary" for="timeline-date-type-numeric">@L[ShelfwardenStrings.UniversesPage.Numeric]</label>
                         </div>
 
                         @if (dateModalTimelineType == TimelineType.Named)
                         {
-                            <Field Label="Date" LabelClass="form-label" For="timeline-date-text">
+                            <Field Label="@L[ShelfwardenStrings.UniversesPage.Date]" LabelClass="form-label" For="timeline-date-text">
                                 <input id="timeline-date-text" class="form-control" maxlength="50" autofocus
-                                       placeholder="10,191 AG · Spring 1998 · Before the Fall"
+                                       placeholder="@L[ShelfwardenStrings.UniversesPage.DatePlaceholder]"
                                        @bind="dateModalText" @bind:event="oninput"
                                        @onkeydown="DateModalKeyDownAsync" />
                             </Field>
                             <div class="form-text">
-                                Free text — books are assigned to it from a list, and you decide where it sits
-                                on the timeline using the arrows.
+                                @L[ShelfwardenStrings.UniversesPage.DateHint]
                             </div>
                         }
                         else
                         {
                             <div class="row g-3">
                                 <div class="col-6">
-                                    <Field Label="Year from" LabelClass="form-label" For="timeline-date-year-from">
+                                    <Field Label="@L[ShelfwardenStrings.UniversesPage.YearFrom]" LabelClass="form-label" For="timeline-date-year-from">
                                         <input id="timeline-date-year-from" type="number" class="form-control" autofocus
                                                @bind="dateModalYearFrom" @onkeydown="DateModalKeyDownAsync" />
                                     </Field>
                                 </div>
                                 <div class="col-6">
                                     <Field LabelClass="form-label" For="timeline-date-year-to">
-                                        <LabelContent>Year to <span class="text-body-secondary">(optional)</span></LabelContent>
+                                        <LabelContent>@L[ShelfwardenStrings.UniversesPage.YearTo] <span class="text-body-secondary">(@L[ShelfwardenStrings.Common.Optional])</span></LabelContent>
                                         <ChildContent>
                                             <input id="timeline-date-year-to" type="number" class="form-control"
                                                    @bind="dateModalYearTo" @onkeydown="DateModalKeyDownAsync" />
@@ -623,8 +607,7 @@ else
                                 </div>
                             </div>
                             <div class="form-text">
-                                Negative years work for BCE-style eras. The timeline renders on a real
-                                proportional axis and overlapping series ranges merge into one label.
+                                @L[ShelfwardenStrings.UniversesPage.YearHint]
                             </div>
                         }
 
@@ -635,7 +618,7 @@ else
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" @onclick="CloseDateModal" disabled="@dateModalBusy">
-                            Cancel
+                            @L[ShelfwardenStrings.Common.Cancel]
                         </button>
                         <button type="button" class="btn btn-primary" @onclick="SaveDateAsync"
                                 disabled="@(dateModalBusy || !DateModalCanSave)">
@@ -643,7 +626,7 @@ else
                             {
                                 <span class="spinner-border spinner-border-sm me-1"></span>
                             }
-                            @(dateModalId is null ? "Add" : "Save")
+                            @(dateModalId is null ? L[ShelfwardenStrings.Common.Add] : L[ShelfwardenStrings.Common.Save])
                         </button>
                     </div>
                 </div>

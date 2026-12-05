@@ -10,28 +10,28 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading series…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.SeriesPage.Loading]</div>
     </div>
 }
 else if (series is null)
 {
-    <PageTitle>Series not found - Shelfwarden</PageTitle>
+    <PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.SeriesPage.NotFound]]</PageTitle>
     <div class="empty-state">
         <i class="bi bi-collection empty-icon"></i>
-        <h3>Series not found</h3>
-        <p>The series you were looking for couldn't be loaded.</p>
-        <a class="btn btn-outline-primary" href="series"><i class="bi bi-arrow-left"></i> Back to series</a>
+        <h3>@L[ShelfwardenStrings.SeriesPage.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.SeriesPage.NotFoundHint]</p>
+        <a class="btn btn-outline-primary" href="series"><i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.SeriesPage.Back]</a>
     </div>
 }
 else
 {
-    <PageTitle>@series.Name - Shelfwarden</PageTitle>
+    <PageTitle>@L[ShelfwardenStrings.Common.PageTitle, series.Name]</PageTitle>
 
     <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-2">
         <div>
             <h1 class="mb-1">@series.Name</h1>
             <div class="text-secondary small">
-                @series.BookCount book@(series.BookCount == 1 ? "" : "s")
+                @(series.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, series.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, series.BookCount])
                 @if (series.UniverseId is int universeId)
                 {
                     <span> · </span>
@@ -48,7 +48,7 @@ else
         <div class="d-flex gap-2 flex-wrap">
             <AddToActions SeriesId="series.Id" SubjectName="@series.Name" AsButtons="true" ShowLabels="true" />
             <a class="btn btn-sm btn-outline-secondary" href="@($"books?series={series.Id}")">
-                <i class="bi bi-funnel me-1"></i> Browse books
+                <i class="bi bi-funnel me-1"></i> @L[ShelfwardenStrings.SeriesPage.BrowseBooks]
             </a>
         </div>
     </div>
@@ -56,7 +56,7 @@ else
     @if (books is { Count: > 0 })
     {
         <section class="mb-5">
-            <h2 class="mb-3">Books in this series</h2>
+            <h2 class="mb-3">@L[ShelfwardenStrings.SeriesPage.BooksInSeries]</h2>
             <div class="book-grid">
                 @foreach (var b in books)
                 {
@@ -69,7 +69,7 @@ else
                                                 @onclick="() => OpenAssignContentBook(b.Id, b.Title)"
                                                 @onclick:stopPropagation="true"
                                                 @onclick:preventDefault="true">
-                                            <i class="bi bi-folder-plus me-1"></i> Assign Content
+                                            <i class="bi bi-folder-plus me-1"></i> @L[ShelfwardenStrings.Assign.Menu]
                                         </button>
                                     </li>
                                 </Authorized>
@@ -86,7 +86,7 @@ else
                         SourceSeriesId="@Id"
                         EntityType="book"
                         EntityId="@assignTargetBookId"
-                        EntityLabel="book"
+                        EntityLabel="@L[ShelfwardenStrings.Common.Book]"
                         EntityName="@assignTargetBookTitle"
                         OnClose="@CloseAssignModal"
                         OnAssociated="@OnContentAssociatedAsync" />
@@ -95,7 +95,7 @@ else
     @if (extraContent is { Count: > 0 })
     {
         <section class="mb-4">
-            <h2 class="mb-3">Extra Content</h2>
+            <h2 class="mb-3">@L[ShelfwardenStrings.Nav.ExtraContent]</h2>
             <AdditionalContentGrid Items="extraContent"
                                    OnItemDeleted="RefreshExtraContentAsync"
                                    OnItemRenamed="OnItemRenamed"
