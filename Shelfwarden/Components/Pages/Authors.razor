@@ -6,18 +6,18 @@
 @inject DialogService Dialogs
 @inject ToastService Toasts
 
-<PageTitle>Authors - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Authors]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <h1 class="mb-0">Authors</h1>
+    <h1 class="mb-0">@L[ShelfwardenStrings.Common.Authors]</h1>
     <div class="d-flex align-items-center gap-3 flex-wrap">
         @if (authors is not null)
         {
             <span class="text-secondary small">
-                @authors.Count author@(authors.Count == 1 ? "" : "s")
+                @(authors.Count == 1 ? L[ShelfwardenStrings.Authors.Count, authors.Count] : L[ShelfwardenStrings.Authors.CountPlural, authors.Count])
                 @if (unknownBookCount > 0)
                 {
-                    <span> · @unknownBookCount book@(unknownBookCount == 1 ? "" : "s") without an author</span>
+                    <span> · @(unknownBookCount == 1 ? L[ShelfwardenStrings.Authors.WithoutAuthor, unknownBookCount] : L[ShelfwardenStrings.Authors.WithoutAuthorPlural, unknownBookCount])</span>
                 }
             </span>
         }
@@ -25,16 +25,16 @@
             <Authorized>
                 <button type="button"
                         class="btn btn-sm @(selectMode ? "btn-primary" : "btn-outline-secondary")"
-                        title="Toggle select mode"
+                        title="@L[ShelfwardenStrings.Books.ToggleSelect]"
                         @onclick="ToggleSelectMode">
                     <i class="bi bi-check2-square"></i>
                     @if (selectMode)
                     {
-                        <span class="ms-1">@selectedAuthorIds.Count selected</span>
+                        <span class="ms-1">@L[ShelfwardenStrings.Books.Selected, selectedAuthorIds.Count]</span>
                     }
                     else
                     {
-                        <span class="ms-1">Select</span>
+                        <span class="ms-1">@L[ShelfwardenStrings.Common.Select]</span>
                     }
                 </button>
             </Authorized>
@@ -48,23 +48,23 @@
         <Authorized>
             <div class="selection-toolbar mb-3 d-flex flex-wrap align-items-center gap-2">
                 <span class="text-secondary small">
-                    <i class="bi bi-check2-square"></i> @selectedAuthorIds.Count selected
+                    <i class="bi bi-check2-square"></i> @L[ShelfwardenStrings.Books.Selected, selectedAuthorIds.Count]
                 </span>
                 <button class="btn btn-sm btn-outline-secondary" @onclick="SelectAllListed" disabled="@(authors is null || authors.Count == 0)">
-                    <i class="bi bi-ui-checks"></i> Select listed
+                    <i class="bi bi-ui-checks"></i> @L[ShelfwardenStrings.Authors.SelectListed]
                 </button>
                 <button class="btn btn-sm btn-outline-secondary" @onclick="ClearSelection" disabled="@(selectedAuthorIds.Count == 0)">
-                    <i class="bi bi-x-circle"></i> Clear
+                    <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Common.Clear]
                 </button>
                 <button class="btn btn-sm btn-outline-danger"
                         disabled="@(selectedAuthorIds.Count == 0)"
                         @onclick="DeleteSelectedAsync">
-                    <i class="bi bi-trash"></i> Delete
+                    <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Delete]
                 </button>
                 <button class="btn btn-sm btn-outline-primary"
                         disabled="@(selectedAuthorIds.Count < 2)"
                         @onclick="OpenMergeModalAsync">
-                    <i class="bi bi-intersect"></i> Merge
+                    <i class="bi bi-intersect"></i> @L[ShelfwardenStrings.Common.Merge]
                 </button>
             </div>
         </Authorized>
@@ -73,13 +73,13 @@
 
 <div class="row g-2 mb-3 align-items-end">
     <div class="col-md-6 col-lg-5">
-        <SearchField Label="Search" LabelClass="form-label small text-body-secondary mb-1"
-                     Placeholder="Search authors..." @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
+        <SearchField Label="@L[ShelfwardenStrings.Common.Search]" LabelClass="form-label small text-body-secondary mb-1"
+                     Placeholder="@L[ShelfwardenStrings.Authors.Search]" @bind-Value="query" OnKeyUp="OnQueryKeyUp" />
     </div>
     <div class="col-sm-6 col-lg-4">
-        <Field Label="Shelf" LabelClass="form-label small text-body-secondary mb-1">
+        <Field Label="@L[ShelfwardenStrings.Common.Shelf]" LabelClass="form-label small text-body-secondary mb-1">
             <select class="form-select" @bind="shelfId" @bind:after="OnShelfFilterChangedAsync">
-                <option value="">All shelves</option>
+                <option value="">@L[ShelfwardenStrings.Books.AllShelves]</option>
                 @foreach (var s in shelves)
                 {
                     <option value="@s.Id">@s.Name</option>
@@ -88,10 +88,10 @@
         </Field>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <Field Label="Sort" LabelClass="form-label small text-body-secondary mb-1">
+        <Field Label="@L[ShelfwardenStrings.Common.Sort]" LabelClass="form-label small text-body-secondary mb-1">
             <select class="form-select" @bind="authorSortBy" @bind:after="OnSortChangedAsync">
-                <option value="@AuthorSortBy.Name">Name</option>
-                <option value="@AuthorSortBy.BookCount">Book Count</option>
+                <option value="@AuthorSortBy.Name">@L[ShelfwardenStrings.Common.Name]</option>
+                <option value="@AuthorSortBy.BookCount">@L[ShelfwardenStrings.Authors.BookCount]</option>
             </select>
         </Field>
     </div>
@@ -101,23 +101,23 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading authors…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Authors.Loading]</div>
     </div>
 }
 else if (authors.Count == 0 && unknownBookCount == 0)
 {
     <div class="empty-state">
         <i class="bi bi-person-lines-fill empty-icon"></i>
-        <h3>No authors found</h3>
+        <h3>@L[ShelfwardenStrings.Authors.Empty]</h3>
         @if (string.IsNullOrEmpty(shelfId))
         {
-            <p>Once shelves have been scanned, the authors of those books will appear here.</p>
+            <p>@L[ShelfwardenStrings.Authors.EmptyHint]</p>
         }
         else
         {
-            <p>No authors have books on this shelf with the current search.</p>
+            <p>@L[ShelfwardenStrings.Authors.EmptyShelf]</p>
             <button type="button" class="btn btn-outline-secondary btn-sm mt-2" @onclick="ClearShelfFilterAsync">
-                Show all shelves
+                @L[ShelfwardenStrings.Authors.ShowAllShelves]
             </button>
         }
     </div>
@@ -126,13 +126,13 @@ else
 {
     <div class="author-grid">
         <div class="author-tile-shell">
-            <a class="author-tile" href="authors/unknown" title="Books with no linked authors">
+            <a class="author-tile" href="authors/unknown" title="@L[ShelfwardenStrings.Authors.UnknownTitle]">
                 <div class="author-avatar author-avatar-unknown no-photo">
                     <i class="bi bi-question-lg placeholder-icon"></i>
                 </div>
-                <div class="author-tile-name text-truncate">Unknown</div>
+                <div class="author-tile-name text-truncate">@L[ShelfwardenStrings.Authors.Unknown]</div>
                 <div class="author-tile-count text-secondary small">
-                    @unknownBookCount book@(unknownBookCount == 1 ? "" : "s")
+                    @(unknownBookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, unknownBookCount] : L[ShelfwardenStrings.Books.BookCountPlural, unknownBookCount])
                 </div>
             </a>
         </div>
@@ -163,7 +163,7 @@ else
                     </div>
                     <div class="author-tile-name text-truncate">@a.Name</div>
                     <div class="author-tile-count text-secondary small">
-                        @a.BookCount book@(a.BookCount == 1 ? "" : "s")
+                        @(a.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, a.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, a.BookCount])
                     </div>
                 </a>
                 <AuthorizeView Roles="@WellKnownRoles.Administrator">
@@ -172,7 +172,7 @@ else
                         {
                             <button type="button"
                                     class="btn btn-sm btn-outline-secondary author-tile-edit"
-                                    title="Edit author"
+                                    title="@L[ShelfwardenStrings.Authors.Edit]"
                                     @onclick="() => OpenAuthorMatchModalAsync(a)"
                                     @onclick:stopPropagation>
                                 <i class="bi bi-pencil-square"></i>

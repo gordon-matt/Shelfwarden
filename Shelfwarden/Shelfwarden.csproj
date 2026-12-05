@@ -17,8 +17,8 @@
 	<ItemGroup>
 		<PackageReference Include="Ardalis.Result" />
 		<PackageReference Include="Heroicsoft.NetForge.Authentication" />
-		<PackageReference Include="Heroicsoft.NetForge.Components" />
-		<PackageReference Include="Heroicsoft.NetForge.Components.Bootstrap" />
+		<PackageReference Include="Localize.Core" />
+		<ProjectReference Include="..\..\..\Libraries\Heroicsoft.NetForge\Heroicsoft.NetForge.Components.Bootstrap\Heroicsoft.NetForge.Components.Bootstrap.csproj" />
 		<PackageReference Include="Heroicsoft.NetForge.Hangfire" />
 		<ProjectReference Include="..\..\..\Libraries\LogVue\LogVue\LogVue.csproj" />
 		<PackageReference Include="Autofac" />

@@ -11,11 +11,21 @@ public sealed class ShelfwardenNavigation(
     ICollectionService collectionService,
     IReadingListService readingListService,
     IUniverseService universeService,
+    IStringLocalizer text,
     ILogger<ShelfwardenNavigation> logger) : IShellNavigation
 {
     private const int MAX_READING_NEXT = 5;
 
     public string? SearchUrlFormat => "/books?q={0}";
+
+    /// <inheritdoc />
+    public string? SearchPlaceholder => text[ShelfwardenStrings.Nav.Search];
+
+    /// <inheritdoc />
+    public IReadOnlyList<ForgeNavItem>? UserMenuItems =>
+    [
+        new() { Title = text[ShelfwardenStrings.Nav.Ereader], Href = "/settings/opds", Icon = "bi-tablet" },
+    ];
 
     public async Task<IReadOnlyList<ForgeNavSection>> GetSectionsAsync(CancellationToken cancellationToken = default)
     {
@@ -65,7 +75,7 @@ public sealed class ShelfwardenNavigation(
         return BuildSections(shelves, collections, readingLists, universes);
     }
 
-    private static List<ForgeNavSection> BuildSections(
+    private List<ForgeNavSection> BuildSections(
         IReadOnlyList<ShelfDto>? shelves,
         IReadOnlyList<CollectionDto>? collections,
         IReadOnlyList<ReadingListDto>? readingLists,
@@ -75,17 +85,17 @@ public sealed class ShelfwardenNavigation(
         {
             new()
             {
-                Heading = "Browse",
+                Heading = text[ShelfwardenStrings.Nav.Browse],
                 Items =
                 [
-                    new() { Title = "Home", Href = "/", Icon = "bi-house-door", MatchAll = true },
-                    new() { Title = "All books", Href = "/books", Icon = "bi-book" },
-                    new() { Title = "Shelves", Href = "/shelves", Icon = "bi-collection" },
-                    new() { Title = "Authors", Href = "/authors", Icon = "bi-person-lines-fill" },
-                    new() { Title = "Series", Href = "/series", Icon = "bi-collection-fill" },
-                    new() { Title = "Universes", Href = "/universes", Icon = "bi-stars", Badge = FormatCount(universes?.Count) },
-                    new() { Title = "Collections", Href = "/collections", Icon = "bi-bookshelf", Badge = FormatCount(collections?.Count) },
-                    new() { Title = "Reading lists", Href = "/reading-lists", Icon = "bi-list-ol", Badge = FormatCount(readingLists?.Count) },
+                    new() { Title = text[ShelfwardenStrings.Common.Home], Href = "/", Icon = "bi-house-door", MatchAll = true },
+                    new() { Title = text[ShelfwardenStrings.Nav.AllBooks], Href = "/books", Icon = "bi-book" },
+                    new() { Title = text[ShelfwardenStrings.Common.Shelves], Href = "/shelves", Icon = "bi-collection" },
+                    new() { Title = text[ShelfwardenStrings.Common.Authors], Href = "/authors", Icon = "bi-person-lines-fill" },
+                    new() { Title = text[ShelfwardenStrings.Common.Series], Href = "/series", Icon = "bi-collection-fill" },
+                    new() { Title = text[ShelfwardenStrings.Nav.Universes], Href = "/universes", Icon = "bi-stars", Badge = FormatCount(universes?.Count) },
+                    new() { Title = text[ShelfwardenStrings.Common.Collections], Href = "/collections", Icon = "bi-bookshelf", Badge = FormatCount(collections?.Count) },
+                    new() { Title = text[ShelfwardenStrings.Nav.ReadingLists], Href = "/reading-lists", Icon = "bi-list-ol", Badge = FormatCount(readingLists?.Count) },
                 ],
             },
         };
@@ -94,7 +104,7 @@ public sealed class ShelfwardenNavigation(
         {
             sections.Add(new ForgeNavSection
             {
-                Heading = "Reading next",
+                Heading = text[ShelfwardenStrings.Nav.ReadingNext],
                 Items =
                 [
                     .. readingLists.Take(MAX_READING_NEXT).Select(list => new ForgeNavItem
@@ -111,7 +121,7 @@ public sealed class ShelfwardenNavigation(
         {
             sections.Add(new ForgeNavSection
             {
-                Heading = "Your shelves",
+                Heading = text[ShelfwardenStrings.Nav.YourShelves],
                 Items =
                 [
                     .. shelves.Select(shelf => new ForgeNavItem
@@ -126,16 +136,16 @@ public sealed class ShelfwardenNavigation(
 
         sections.Add(new ForgeNavSection
         {
-            Heading = "Admin",
+            Heading = text[ShelfwardenStrings.Nav.Admin],
             Roles = WellKnownRoles.Administrator,
             Items =
             [
-                new() { Title = "Users", Href = "/users", Icon = "bi-people" },
-                new() { Title = "Metadata", Href = "/metadata", Icon = "bi-tags" },
-                new() { Title = "Extra Content", Href = "/extra-content", Icon = "bi-folder-plus" },
-                new() { Title = "Audiobooks", Href = "/audiobooks", Icon = "bi-headphones" },
-                new() { Title = "Logs", Href = "/logvue", Icon = "bi-journal-text" },
-                new() { Title = "Hangfire", Href = "/hangfire", Icon = "bi-speedometer2", External = true, Tooltip = "Background jobs" },
+                new() { Title = text[ShelfwardenStrings.Common.Users], Href = "/users", Icon = "bi-people" },
+                new() { Title = text[ShelfwardenStrings.Nav.Metadata], Href = "/metadata", Icon = "bi-tags" },
+                new() { Title = text[ShelfwardenStrings.Nav.ExtraContent], Href = "/extra-content", Icon = "bi-folder-plus" },
+                new() { Title = text[ShelfwardenStrings.Nav.Audiobooks], Href = "/audiobooks", Icon = "bi-headphones" },
+                new() { Title = text[ShelfwardenStrings.Nav.Logs], Href = "/logvue", Icon = "bi-journal-text" },
+                new() { Title = text[ShelfwardenStrings.Nav.Hangfire], Href = "/hangfire", Icon = "bi-speedometer2", External = true, Tooltip = text[ShelfwardenStrings.Nav.BackgroundJobs] },
             ],
         });
 

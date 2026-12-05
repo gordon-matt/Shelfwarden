@@ -1,12 +1,13 @@
-<div class="book-letter-rail" role="group" aria-label="Filter by first letter of title or sort title">
+<div class="book-letter-rail" role="group" aria-label="@L[ShelfwardenStrings.Books.LetterFilter]">
     @foreach (var filter in BookListLetterFilter.Options)
     {
         bool active = string.Equals(StartsWith ?? string.Empty, filter.Value, StringComparison.Ordinal);
+        string label = string.IsNullOrEmpty(filter.Value) ? L[ShelfwardenStrings.Common.All] : filter.Label;
         <button type="button"
                 class="book-letter-btn @(active ? "active" : null) @(filter.Value.Length == 0 ? "book-letter-btn-all" : null)"
-                title="@(string.IsNullOrEmpty(filter.Value) ? "Show all books" : $"Title or sort title: {filter.Label}")"
+                title="@(string.IsNullOrEmpty(filter.Value) ? L[ShelfwardenStrings.Books.ShowAll] : L[ShelfwardenStrings.Books.LetterTitle, filter.Label])"
                 @onclick="() => OnSelectAsync(filter.Value)">
-            @filter.Label
+            @label
         </button>
     }
 </div>

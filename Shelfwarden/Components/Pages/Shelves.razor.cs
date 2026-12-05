@@ -23,16 +23,18 @@ public partial class Shelves : ComponentBase
         _ = Task.Run(() => PollLoopAsync(pollCts.Token));
     }
 
-    private static string FormatRelative(DateTime utc)
+    private string FormatRelative(DateTime utc)
     {
         var delta = DateTime.UtcNow - utc;
         return delta < TimeSpan.FromMinutes(1)
-            ? "just now"
+            ? L[ShelfwardenStrings.Shelves.JustNow]
             : delta < TimeSpan.FromHours(1)
-                ? $"{(int)delta.TotalMinutes}m ago"
+                ? L[ShelfwardenStrings.Shelves.MinutesAgo, (int)delta.TotalMinutes]
                 : delta < TimeSpan.FromDays(1)
-                    ? $"{(int)delta.TotalHours}h ago"
-                    : delta < TimeSpan.FromDays(30) ? $"{(int)delta.TotalDays}d ago" : utc.ToLocalTime().ToString("yyyy-MM-dd");
+                    ? L[ShelfwardenStrings.Shelves.HoursAgo, (int)delta.TotalHours]
+                    : delta < TimeSpan.FromDays(30)
+                        ? L[ShelfwardenStrings.Shelves.DaysAgo, (int)delta.TotalDays]
+                        : utc.ToLocalTime().ToString("yyyy-MM-dd");
     }
 
     private static bool IsBusy(ScanStatusDto? status) =>

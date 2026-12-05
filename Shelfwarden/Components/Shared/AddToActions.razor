@@ -1,32 +1,32 @@
 @if (AsButtons)
 {
-    <button type="button" class="btn btn-sm btn-outline-secondary" title="Add to collection"
+    <button type="button" class="btn btn-sm btn-outline-secondary" title="@L[ShelfwardenStrings.AddTo.Collection]"
             @onclick="() => Open(AddToTarget.Collection)"
             @onclick:stopPropagation="true"
             @onclick:preventDefault="true">
         <i class="bi bi-bookshelf"></i>@if (ShowLabels)
         {
-            <span class="ms-1">Add to collection</span>
+            <span class="ms-1">@L[ShelfwardenStrings.AddTo.Collection]</span>
         }
     </button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" title="Add to reading list"
+    <button type="button" class="btn btn-sm btn-outline-secondary" title="@L[ShelfwardenStrings.AddTo.ReadingList]"
             @onclick="() => Open(AddToTarget.ReadingList)"
             @onclick:stopPropagation="true"
             @onclick:preventDefault="true">
         <i class="bi bi-list-ol"></i>@if (ShowLabels)
         {
-            <span class="ms-1">Add to reading list</span>
+            <span class="ms-1">@L[ShelfwardenStrings.AddTo.ReadingList]</span>
         }
     </button>
     <AuthorizeView Roles="@WellKnownRoles.Administrator">
         <Authorized>
-            <button type="button" class="btn btn-sm btn-outline-secondary" title="Add to universe"
+            <button type="button" class="btn btn-sm btn-outline-secondary" title="@L[ShelfwardenStrings.AddTo.Universe]"
                     @onclick="() => Open(AddToTarget.Universe)"
                     @onclick:stopPropagation="true"
                     @onclick:preventDefault="true">
                 <i class="bi bi-stars"></i>@if (ShowLabels)
                 {
-                    <span class="ms-1">Add to universe</span>
+                    <span class="ms-1">@L[ShelfwardenStrings.AddTo.Universe]</span>
                 }
             </button>
         </Authorized>
@@ -39,7 +39,7 @@ else
                 @onclick="() => Open(AddToTarget.Collection)"
                 @onclick:stopPropagation="true"
                 @onclick:preventDefault="true">
-            <i class="bi bi-bookshelf me-1"></i> Add to collection&hellip;
+            <i class="bi bi-bookshelf me-1"></i> @L[ShelfwardenStrings.AddTo.CollectionMenu]
         </button>
     </li>
     <li>
@@ -47,7 +47,7 @@ else
                 @onclick="() => Open(AddToTarget.ReadingList)"
                 @onclick:stopPropagation="true"
                 @onclick:preventDefault="true">
-            <i class="bi bi-list-ol me-1"></i> Add to reading list&hellip;
+            <i class="bi bi-list-ol me-1"></i> @L[ShelfwardenStrings.AddTo.ReadingListMenu]
         </button>
     </li>
     <AuthorizeView Roles="@WellKnownRoles.Administrator">
@@ -57,7 +57,7 @@ else
                         @onclick="() => Open(AddToTarget.Universe)"
                         @onclick:stopPropagation="true"
                         @onclick:preventDefault="true">
-                    <i class="bi bi-stars me-1"></i> Add to universe&hellip;
+                    <i class="bi bi-stars me-1"></i> @L[ShelfwardenStrings.AddTo.UniverseMenu]
                 </button>
             </li>
         </Authorized>

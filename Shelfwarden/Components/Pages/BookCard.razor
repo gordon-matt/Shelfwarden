@@ -18,7 +18,7 @@
 
             @if (IsFinished)
             {
-                <span class="book-finished-badge" title="Read">
+                <span class="book-finished-badge" title="@L[ShelfwardenStrings.Card.ReadBadge]">
                     <i class="bi bi-check-lg"></i>
                 </span>
             }
@@ -49,7 +49,7 @@
                         data-bs-toggle="dropdown"
                         data-bs-config='{"popperConfig":{"strategy":"fixed"}}'
                         aria-expanded="false"
-                        aria-label="Book actions"
+                        aria-label="@L[ShelfwardenStrings.Card.Actions]"
                         @onclick:stopPropagation="true"
                         @onclick:preventDefault="true">
                     <i class="bi bi-three-dots-vertical"></i>
@@ -58,7 +58,7 @@
                     <li>
                         <a class="dropdown-item" href="@($"read/{Book.Id}")"
                            @onclick:stopPropagation="true">
-                            <i class="bi bi-book-half me-1"></i> Read
+                            <i class="bi bi-book-half me-1"></i> @L[ShelfwardenStrings.Common.Read]
                         </a>
                     </li>
                     @if (UserContext.IsAdministrator())
@@ -66,7 +66,7 @@
                         <li>
                             <a class="dropdown-item" href="@($"books/{Book.Id}/edit")"
                                @onclick:stopPropagation="true">
-                                <i class="bi bi-pencil me-1"></i> Edit
+                                <i class="bi bi-pencil me-1"></i> @L[ShelfwardenStrings.Common.Edit]
                             </a>
                         </li>
                     }
@@ -80,12 +80,12 @@
                             @if (IsFinished)
                             {
                                 <i class="bi bi-bookmark-x me-1"></i>
-                                <span>Mark as Unread</span>
+                                <span>@L[ShelfwardenStrings.Card.MarkUnread]</span>
                             }
                             else
                             {
                                 <i class="bi bi-check2-circle me-1"></i>
-                                <span>Mark as Read</span>
+                                <span>@L[ShelfwardenStrings.Card.MarkRead]</span>
                             }
                         </button>
                     </li>

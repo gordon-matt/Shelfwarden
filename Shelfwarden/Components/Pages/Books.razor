@@ -12,21 +12,21 @@
 @inject ITagService TagService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Books - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Books]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Books</h1>
+    <h1 class="mb-0">@L[ShelfwardenStrings.Common.Books]</h1>
     <div class="d-flex align-items-center gap-3">
-        <span class="text-secondary small">@totalCount result@(totalCount == 1 ? "" : "s")</span>
-        <div class="btn-group btn-group-sm" role="group" aria-label="View mode">
+        <span class="text-secondary small">@(totalCount == 1 ? L[ShelfwardenStrings.Books.Results, totalCount] : L[ShelfwardenStrings.Books.ResultsPlural, totalCount])</span>
+        <div class="btn-group btn-group-sm" role="group" aria-label="@L[ShelfwardenStrings.Books.ViewMode]">
             <button type="button"
                     class="btn @(viewMode == ViewMode.Grid ? "btn-primary" : "btn-outline-secondary")"
-                    title="Grid view" @onclick="() => SetViewMode(ViewMode.Grid)">
+                    title="@L[ShelfwardenStrings.Books.GridView]" @onclick="() => SetViewMode(ViewMode.Grid)">
                 <i class="bi bi-grid-3x3-gap-fill"></i>
             </button>
             <button type="button"
                     class="btn @(viewMode == ViewMode.List ? "btn-primary" : "btn-outline-secondary")"
-                    title="List view" @onclick="() => SetViewMode(ViewMode.List)">
+                    title="@L[ShelfwardenStrings.Books.ListView]" @onclick="() => SetViewMode(ViewMode.List)">
                 <i class="bi bi-list-ul"></i>
             </button>
         </div>
@@ -34,16 +34,16 @@
             <Authorized>
                 <button type="button"
                         class="btn btn-sm @(selectMode ? "btn-primary" : "btn-outline-secondary")"
-                        title="Toggle select mode"
+                        title="@L[ShelfwardenStrings.Books.ToggleSelect]"
                         @onclick="ToggleSelectMode">
                     <i class="bi bi-check2-square"></i>
                     @if (selectMode)
                     {
-                        <span class="ms-1">@selectedBookIds.Count selected</span>
+                        <span class="ms-1">@L[ShelfwardenStrings.Books.Selected, selectedBookIds.Count]</span>
                     }
                     else
                     {
-                        <span class="ms-1">Select</span>
+                        <span class="ms-1">@L[ShelfwardenStrings.Common.Select]</span>
                     }
                 </button>
             </Authorized>
@@ -57,10 +57,10 @@
         <Authorized>
             <div class="selection-toolbar mb-3">
                 <span class="text-secondary small">
-                    <i class="bi bi-check2-square"></i> @selectedBookIds.Count selected
+                    <i class="bi bi-check2-square"></i> @L[ShelfwardenStrings.Books.Selected, selectedBookIds.Count]
                 </span>
                 <button class="btn btn-sm btn-outline-secondary" @onclick="SelectAllVisible" disabled="@(results.Count == 0)">
-                    <i class="bi bi-ui-checks"></i> Select visible
+                    <i class="bi bi-ui-checks"></i> @L[ShelfwardenStrings.Books.SelectVisible]
                 </button>
                 @if (CanSelectAllMatching)
                 {
@@ -75,15 +75,15 @@
                         {
                             <i class="bi bi-check2-all"></i>
                         }
-                        Select all@(totalCount > 0 ? $" ({totalCount})" : "")
+                        @(totalCount > 0 ? L[ShelfwardenStrings.Books.SelectAllCount, totalCount] : L[ShelfwardenStrings.Books.SelectAll])
                     </button>
                 }
                 <button class="btn btn-sm btn-outline-secondary" @onclick="ClearSelection" disabled="@(selectedBookIds.Count == 0)">
-                    <i class="bi bi-x-circle"></i> Clear
+                    <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Common.Clear]
                 </button>
                 <BulkBookActions SelectedBookIds="selectedBookIds" />
                 <button class="btn btn-sm btn-primary ms-auto" @onclick="GoToBatchEdit" disabled="@(selectedBookIds.Count == 0)">
-                    <i class="bi bi-pencil-square"></i> Batch edit
+                    <i class="bi bi-pencil-square"></i> @L[ShelfwardenStrings.Books.BatchEdit]
                 </button>
             </div>
         </Authorized>
@@ -94,37 +94,37 @@
     <div class="card-body">
         <div class="row g-3 align-items-end">
             <div class="col-12 col-lg-5">
-                <SearchField Label="Search" LabelClass="form-label small text-body-secondary mb-1"
-                             Placeholder="Search by title..." @bind-Value="query" @bind-Value:after="OnSearchQueryChangedAsync" />
+                <SearchField Label="@L[ShelfwardenStrings.Common.Search]" LabelClass="form-label small text-body-secondary mb-1"
+                             Placeholder="@L[ShelfwardenStrings.Books.SearchByTitle]" @bind-Value="query" @bind-Value:after="OnSearchQueryChangedAsync" />
             </div>
             <div class="col-6 col-lg-3">
-                <Field Label="Sort" LabelClass="form-label small text-body-secondary mb-1">
+                <Field Label="@L[ShelfwardenStrings.Common.Sort]" LabelClass="form-label small text-body-secondary mb-1">
                     <select class="form-select"
                             @bind="sortBy"
                             @bind:after="OnFilterChangedAsync">
-                        <option value="@BookSortBy.Title">Title</option>
-                        <option value="@BookSortBy.AddedAt">Date added</option>
-                        <option value="@BookSortBy.UpdatedAt">Date updated</option>
-                        <option value="@BookSortBy.PublishedOn">Published date</option>
+                        <option value="@BookSortBy.Title">@L[ShelfwardenStrings.Common.Title]</option>
+                        <option value="@BookSortBy.AddedAt">@L[ShelfwardenStrings.Books.DateAdded]</option>
+                        <option value="@BookSortBy.UpdatedAt">@L[ShelfwardenStrings.Books.DateUpdated]</option>
+                        <option value="@BookSortBy.PublishedOn">@L[ShelfwardenStrings.Books.PublishedDate]</option>
                     </select>
                 </Field>
             </div>
             <div class="col-6 col-lg-2">
-                <label class="form-label small text-body-secondary mb-1" for="sortDesc">Order</label>
+                <label class="form-label small text-body-secondary mb-1" for="sortDesc">@L[ShelfwardenStrings.Common.Order]</label>
                 <div class="form-check form-switch">
                     <input class="form-check-input"
                            type="checkbox"
                            id="sortDesc"
                            @bind="sortDescending"
                            @bind:after="OnFilterChangedAsync" />
-                    <label class="form-check-label" for="sortDesc">Descending</label>
+                    <label class="form-check-label" for="sortDesc">@L[ShelfwardenStrings.Common.Descending]</label>
                 </div>
             </div>
             <div class="col-12 col-lg-2 d-flex justify-content-lg-end">
                 @if (HasActiveFilters)
                 {
                     <button class="btn btn-outline-secondary" @onclick="ClearFiltersAsync">
-                        <i class="bi bi-x-circle"></i> Clear filters
+                        <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Books.ClearFilters]
                     </button>
                 }
             </div>
@@ -132,7 +132,7 @@
 
         <div class="mt-1">
             <button type="button" class="btn btn-link btn-sm px-0" @onclick="ToggleAdvancedFilters">
-                @(showAdvancedFilters ? "Hide Advanced Filters" : "Show Advanced Filters")
+                @(showAdvancedFilters ? L[ShelfwardenStrings.Books.HideAdvanced] : L[ShelfwardenStrings.Books.ShowAdvanced])
             </button>
         </div>
 
@@ -142,11 +142,11 @@
 
             <div class="row g-3 align-items-end">
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Shelf" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Shelf]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="shelfId"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">All shelves</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AllShelves]</option>
                             @foreach (var lib in shelves)
                             {
                                 <option value="@lib.Id">@lib.Name</option>
@@ -155,12 +155,12 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Collection" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Collection]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="collectionId"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">Any collection</option>
-                            <option value="-1">None</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AnyCollection]</option>
+                            <option value="-1">@L[ShelfwardenStrings.Common.None]</option>
                             @foreach (var c in collections)
                             {
                                 <option value="@c.Id">@(c.IsGlobal ? $"[Global] {c.Name}" : c.Name)</option>
@@ -169,12 +169,12 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Author" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Author]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="authorId"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">Any author</option>
-                            <option value="-1">None</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AnyAuthor]</option>
+                            <option value="-1">@L[ShelfwardenStrings.Common.None]</option>
                             @foreach (var a in authors)
                             {
                                 <option value="@a.Id">@a.Name</option>
@@ -183,12 +183,12 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Series" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Series]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="seriesId"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">Any series</option>
-                            <option value="-1">None</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AnySeries]</option>
+                            <option value="-1">@L[ShelfwardenStrings.Common.None]</option>
                             @foreach (var s in series)
                             {
                                 <option value="@s.Id">@s.Name</option>
@@ -197,22 +197,22 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Read status" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Books.ReadStatus]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="readStatus"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="@BookReadStatusFilter.Any">Any</option>
-                            <option value="@BookReadStatusFilter.Read">Read</option>
-                            <option value="@BookReadStatusFilter.Unread">Unread</option>
+                            <option value="@BookReadStatusFilter.Any">@L[ShelfwardenStrings.Common.Any]</option>
+                            <option value="@BookReadStatusFilter.Read">@L[ShelfwardenStrings.Common.Read]</option>
+                            <option value="@BookReadStatusFilter.Unread">@L[ShelfwardenStrings.Common.Unread]</option>
                         </select>
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="My rating" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Books.MyRating]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="minRating"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">Any rating</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AnyRating]</option>
                             <option value="5">★★★★★ 5</option>
                             <option value="4">★★★★☆ 4 &amp; up</option>
                             <option value="3">★★★☆☆ 3 &amp; up</option>
@@ -222,12 +222,12 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Genre" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Genre]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="genreId"
                                 @bind:after="OnFilterChangedAsync">
-                            <option value="">Any genre</option>
-                            <option value="-1">None</option>
+                            <option value="">@L[ShelfwardenStrings.Books.AnyGenre]</option>
+                            <option value="-1">@L[ShelfwardenStrings.Common.None]</option>
                             @foreach (var g in genres)
                             {
                                 <option value="@g.Id">@g.Name</option>
@@ -236,22 +236,22 @@
                     </Field>
                 </div>
                 <div class="col-sm-6 col-lg-3">
-                    <Field Label="Tag" LabelClass="form-label small text-body-secondary mb-1">
+                    <Field Label="@L[ShelfwardenStrings.Common.Tags]" LabelClass="form-label small text-body-secondary mb-1">
                         <select class="form-select form-select-sm"
                                 @bind="tagFilterMode"
                                 @bind:after="OnTagModeChangedAsync">
-                            <option value="@TagFilterMode.Any">Any</option>
-                            <option value="@TagFilterMode.None">None</option>
-                            <option value="@TagFilterMode.Selected">Selected</option>
+                            <option value="@TagFilterMode.Any">@L[ShelfwardenStrings.Common.Any]</option>
+                            <option value="@TagFilterMode.None">@L[ShelfwardenStrings.Common.None]</option>
+                            <option value="@TagFilterMode.Selected">@L[ShelfwardenStrings.Common.Select]</option>
                         </select>
                     </Field>
                 </div>
                 @if (tagFilterMode == TagFilterMode.Selected)
                 {
                     <div class="col-sm-6 col-lg-3">
-                        <label class="form-label small text-body-secondary mb-1">Selected tags (must match all)</label>
+                        <label class="form-label small text-body-secondary mb-1">@L[ShelfwardenStrings.Books.SelectedTags]</label>
                         <TagPicker TItem="TagDto"
-                                   Label="Tags"
+                                   Label="@L[ShelfwardenStrings.Common.Tags]"
                                    Selected="selectedTagFilters"
                                    ChipClass="chip-tag"
                                    NameOf="(t => t.Name)"
@@ -268,7 +268,7 @@
                                id="awaitingReview"
                                @bind="awaitingReview"
                                @bind:after="OnFilterChangedAsync" />
-                        <label class="form-check-label" for="awaitingReview">Awaiting Review</label>
+                        <label class="form-check-label" for="awaitingReview">@L[ShelfwardenStrings.Books.AwaitingReview]</label>
                     </div>
                 </div>
             </div>
@@ -282,28 +282,28 @@
         {
             <div class="text-center text-secondary py-5">
                 <div class="spinner-border" role="status"></div>
-                <div class="mt-2">Loading books…</div>
+                <div class="mt-2">@L[ShelfwardenStrings.Books.Loading]</div>
             </div>
         }
         else if (results.Count == 0)
         {
             <div class="empty-state">
                 <i class="bi bi-search empty-icon"></i>
-                <h3>No matching books</h3>
+                <h3>@L[ShelfwardenStrings.Books.NoMatching]</h3>
                 <p>
                     @if (HasActiveFilters)
                     {
-                        <span>Try clearing some filters or running a shelf scan to import more books.</span>
+                        <span>@L[ShelfwardenStrings.Books.NoMatchingHint]</span>
                     }
                     else
                     {
-                        <span>You don't have any books yet. <a href="shelves">Add a shelf</a> to get started.</span>
+                        <span>@L[ShelfwardenStrings.Books.EmptyHint] <a href="shelves">@L[ShelfwardenStrings.Home.AddShelf]</a></span>
                     }
                 </p>
                 @if (HasActiveFilters)
                 {
                     <button class="btn btn-outline-secondary" @onclick="ClearFiltersAsync">
-                        <i class="bi bi-x-circle"></i> Clear filters
+                        <i class="bi bi-x-circle"></i> @L[ShelfwardenStrings.Books.ClearFilters]
                     </button>
                 }
             </div>
@@ -356,7 +356,7 @@
             </small>
             @if (isLoadingMore)
             {
-                <span class="text-secondary small"><span class="spinner-border spinner-border-sm me-1"></span>Loading more...</span>
+                <span class="text-secondary small"><span class="spinner-border spinner-border-sm me-1"></span>@L[ShelfwardenStrings.Books.LoadingMore]</span>
             }
         </div>
         @if (hasMorePages || isLoadingMore)

@@ -4,10 +4,10 @@
 @inject IUniverseService UniverseService
 @inject DialogService Dialogs
 
-<PageTitle>Series - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Series]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Series</h1>
+    <h1 class="mb-0">@L[ShelfwardenStrings.Common.Series]</h1>
     @if (series is not null)
     {
         <span class="text-secondary small">@series.Count series</span>

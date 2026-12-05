@@ -19,5 +19,7 @@ global using Shelfwarden.Data;
 global using Shelfwarden.Data.Entities;
 global using Shelfwarden.Enums;
 global using Shelfwarden.Models;
+global using Microsoft.Extensions.Localization;
+global using Shelfwarden.Localization;
 global using Shelfwarden.Services;
 global using Shelfwarden.Services.Auth;

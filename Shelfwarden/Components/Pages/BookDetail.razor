@@ -10,23 +10,23 @@
 @inject NavigationManager NavigationManager
 @inject DialogService Dialogs
 
-<PageTitle>@(book?.Title ?? "Book") - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, book?.Title ?? L[ShelfwardenStrings.Common.Book]]</PageTitle>
 
 @if (loading)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading book…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.BookDetail.Loading]</div>
     </div>
 }
 else if (book is null)
 {
     <div class="empty-state">
         <i class="bi bi-question-circle empty-icon"></i>
-        <h3>Book not found</h3>
-        <p>It may have been deleted, or moved out of its shelf on disk.</p>
+        <h3>@L[ShelfwardenStrings.BookDetail.NotFound]</h3>
+        <p>@L[ShelfwardenStrings.BookDetail.NotFoundHint]</p>
         <a class="btn btn-outline-secondary" href="books">
-            <i class="bi bi-arrow-left"></i> Back to books
+            <i class="bi bi-arrow-left"></i> @L[ShelfwardenStrings.BookDetail.Back]
         </a>
     </div>
 }
@@ -56,7 +56,7 @@ else
                 @if (book.Authors.Count > 0)
                 {
                     <span>
-                        by
+                        @L[ShelfwardenStrings.BookDetail.By]
                         @for (int i = 0; i < book.Authors.Count; i++)
                         {
                             var author = book.Authors[i];
@@ -71,7 +71,7 @@ else
                 @if (book.Series is not null)
                 {
                     <span class="ms-2">
-                        in <a href="@($"series/{book.Series.Id}")">@book.Series.Name</a>
+                        @L[ShelfwardenStrings.BookDetail.In] <a href="@($"series/{book.Series.Id}")">@book.Series.Name</a>
                         @if (book.NumberInSeries.HasValue)
                         {
                             <text> #@book.NumberInSeries</text>
@@ -81,31 +81,31 @@ else
             </p>
 
             <div class="d-flex align-items-center gap-2 mb-2">
-                <StarRating Value="book.Rating ?? 0" ValueChanged="SaveRatingAsync" AriaLabel="Your rating" />
+                <StarRating Value="book.Rating ?? 0" ValueChanged="SaveRatingAsync" AriaLabel="@L[ShelfwardenStrings.BookDetail.YourRating]" />
                 @if (book.Rating is > 0)
                 {
                     <span class="text-secondary small">@book.Rating / 5</span>
                 }
                 else
                 {
-                    <span class="text-secondary small">Rate this book</span>
+                    <span class="text-secondary small">@L[ShelfwardenStrings.BookDetail.Rate]</span>
                 }
             </div>
 
             <dl class="row small">
                 @if (!string.IsNullOrEmpty(book.Publisher))
                 {
-                    <dt class="col-sm-3">Publisher</dt>
+                    <dt class="col-sm-3">@L[ShelfwardenStrings.Common.Publisher]</dt>
                     <dd class="col-sm-9">@book.Publisher</dd>
                 }
                 @if (book.PublishedOn.HasValue)
                 {
-                    <dt class="col-sm-3">Published</dt>
+                    <dt class="col-sm-3">@L[ShelfwardenStrings.Common.Published]</dt>
                     <dd class="col-sm-9">@book.PublishedOn.Value.ToString("yyyy-MM-dd")</dd>
                 }
                 @if (!string.IsNullOrEmpty(book.Language))
                 {
-                    <dt class="col-sm-3">Language</dt>
+                    <dt class="col-sm-3">@L[ShelfwardenStrings.Common.Language]</dt>
                     <dd class="col-sm-9">@book.Language</dd>
                 }
                 @if (!string.IsNullOrEmpty(book.Isbn))
@@ -115,12 +115,12 @@ else
                 }
                 @if (book.PageCount.HasValue)
                 {
-                    <dt class="col-sm-3">Pages</dt>
+                    <dt class="col-sm-3">@L[ShelfwardenStrings.Common.Pages]</dt>
                     <dd class="col-sm-9">@book.PageCount</dd>
                 }
-                <dt class="col-sm-3">Format</dt>
+                <dt class="col-sm-3">@L[ShelfwardenStrings.Common.Format]</dt>
                 <dd class="col-sm-9">@book.FileFormat</dd>
-                <dt class="col-sm-3">File size</dt>
+                <dt class="col-sm-3">@L[ShelfwardenStrings.Common.FileSize]</dt>
                 <dd class="col-sm-9">@FormatBytes(book.FileSizeBytes)</dd>
             </dl>
 
@@ -152,13 +152,13 @@ else
                 <li class="nav-item" role="presentation">
                     <button class="nav-link @(activeTab == DetailTab.Description ? "active" : null)" type="button"
                             @onclick="() => activeTab = DetailTab.Description">
-                        <i class="bi bi-card-text"></i> Description
+                        <i class="bi bi-card-text"></i> @L[ShelfwardenStrings.Common.Description]
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link @(activeTab == DetailTab.Bookmarks ? "active" : null)" type="button"
                             @onclick="() => activeTab = DetailTab.Bookmarks">
-                        <i class="bi bi-bookmarks"></i> Bookmarks
+                        <i class="bi bi-bookmarks"></i> @L[ShelfwardenStrings.Common.Bookmarks]
                         @if (bookmarks.Count > 0)
                         {
                             <span class="badge text-bg-secondary ms-1">@bookmarks.Count</span>
@@ -168,7 +168,7 @@ else
                 <li class="nav-item" role="presentation">
                     <button class="nav-link @(activeTab == DetailTab.Notes ? "active" : null)" type="button"
                             @onclick="() => activeTab = DetailTab.Notes">
-                        <i class="bi bi-journal-text"></i> Notes
+                        <i class="bi bi-journal-text"></i> @L[ShelfwardenStrings.Common.Notes]
                     </button>
                 </li>
             </ul>

@@ -6,10 +6,10 @@
 @inject ISeriesService SeriesService
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Extra Content - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Nav.ExtraContent]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <h1 class="mb-0">Extra Content</h1>
+    <h1 class="mb-0">@L[ShelfwardenStrings.Nav.ExtraContent]</h1>
     <div class="d-flex gap-2">
         <button type="button" class="btn btn-sm btn-outline-primary" @onclick="OpenAddContentPicker"
                 disabled="@(scanning || addContentBusy)" title="Register files already on disk (paths are not moved)">

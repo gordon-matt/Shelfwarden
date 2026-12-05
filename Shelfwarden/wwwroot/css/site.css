@@ -2812,3 +2812,96 @@ ol.reading-list {
     .author-match-photo.no-photo .placeholder-icon {
         display: block;
     }
+
+/* Language switch and any other top-bar menu that still uses the non-Bootstrap nf-menu markup.
+   The Bootstrap shell does not load nf.css. Remove this block once Heroicsoft.NetForge.Components.Bootstrap
+   ships the same rules in forge.css. */
+.bf-topbar .nf-menu { position: relative; }
+
+.bf-topbar .nf-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--bs-border-radius);
+    background: transparent;
+    color: var(--bs-body-color);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.bf-topbar .nf-icon-button:hover,
+.bf-topbar .nf-icon-button:focus-visible {
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-emphasis-color);
+}
+
+/* The published switch still draws a stroke icon. Paint the Bootstrap translate glyph until that
+   package includes <i class="bi bi-translate">, which then replaces this stand-in. */
+.bf-topbar .nf-icon-button .nf-icon { display: none; }
+
+.bf-topbar .nf-icon-button::before {
+    font-family: "bootstrap-icons";
+    content: "\f658";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.bf-topbar .nf-icon-button:has(.bi)::before { content: none; }
+.bf-topbar .nf-icon-button .bi { font-size: 1.25rem; line-height: 1; }
+
+.bf-topbar .nf-menu-scrim { position: fixed; inset: 0; z-index: 1000; }
+
+.bf-topbar .nf-menu-list {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    min-width: 12rem;
+    max-height: min(70vh, 22rem);
+    margin: 0;
+    padding: 0.3rem;
+    overflow: auto;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    box-shadow: var(--bs-box-shadow);
+}
+
+.bf-topbar .nf-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    border-radius: var(--bs-border-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.bf-topbar .nf-menu-item:hover {
+    background: var(--bs-tertiary-bg);
+    color: inherit;
+    text-decoration: none;
+}
+
+.bf-topbar .nf-menu-item.is-active,
+.bf-topbar .nf-menu-item.is-active:hover {
+    background: var(--bs-dropdown-link-active-bg, var(--bs-primary));
+    color: var(--bs-dropdown-link-active-color, var(--bs-white));
+    font-weight: 600;
+}

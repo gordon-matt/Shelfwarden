@@ -4,12 +4,12 @@
 @inject SidebarRefresh SidebarRefresh
 @inject NavigationManager NavigationManager
 
-<PageTitle>Universes - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Nav.Universes]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="mb-0">Universes</h1>
-        <p class="text-secondary mb-0">Fictional worlds spanning several series, with their own timeline and reading orders.</p>
+        <h1 class="mb-0">@L[ShelfwardenStrings.Nav.Universes]</h1>
+        <p class="text-secondary mb-0">@L[ShelfwardenStrings.UniversesPage.Intro]</p>
     </div>
     <AuthorizeView Roles="@WellKnownRoles.Administrator">
         <Authorized>

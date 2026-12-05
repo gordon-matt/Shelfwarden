@@ -5,12 +5,12 @@
 @inject SidebarRefresh SidebarRefresh
 @inject NavigationManager NavigationManager
 
-<PageTitle>Reading lists - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Nav.ReadingLists]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="mb-0">Reading lists</h1>
-        <p class="text-secondary mb-0">Ordered queues of books to read next.</p>
+        <h1 class="mb-0">@L[ShelfwardenStrings.Nav.ReadingLists]</h1>
+        <p class="text-secondary mb-0">@L[ShelfwardenStrings.Lists.Intro]</p>
     </div>
     <button class="btn btn-primary" @onclick="ShowCreate">
         <i class="bi bi-plus-lg"></i> New list

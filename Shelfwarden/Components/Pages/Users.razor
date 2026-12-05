@@ -7,11 +7,11 @@
 @inject IServiceProvider Services
 @inject DialogService Dialogs
 
-<PageTitle>Users - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Users]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="mb-0">Users</h1>
+        <h1 class="mb-0">@L[ShelfwardenStrings.Common.Users]</h1>
         <p class="text-secondary mb-0">
             @switch (AuthProvider.Provider)
             {

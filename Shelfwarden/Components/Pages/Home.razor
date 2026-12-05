@@ -2,15 +2,15 @@
 @attribute [Authorize]
 @inject IDashboardService DashboardService
 
-<PageTitle>Home - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Home]]</PageTitle>
 
-<h1 class="visually-hidden">Home</h1>
+<h1 class="visually-hidden">@L[ShelfwardenStrings.Common.Home]</h1>
 
 @if (dashboard is null)
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading dashboard…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Home.Loading]</div>
     </div>
 }
 else
@@ -22,7 +22,7 @@ else
                     <div class="stat-icon"><i class="bi bi-collection"></i></div>
                     <div>
                         <p class="stat-value">@dashboard.Stats.ShelfCount</p>
-                        <p class="stat-label">Shelves</p>
+                        <p class="stat-label">@L[ShelfwardenStrings.Common.Shelves]</p>
                     </div>
                 </a>
             </div>
@@ -31,7 +31,7 @@ else
                     <div class="stat-icon"><i class="bi bi-book"></i></div>
                     <div>
                         <p class="stat-value">@dashboard.Stats.BookCount</p>
-                        <p class="stat-label">Books</p>
+                        <p class="stat-label">@L[ShelfwardenStrings.Common.Books]</p>
                     </div>
                 </a>
             </div>
@@ -40,7 +40,7 @@ else
                     <div class="stat-icon"><i class="bi bi-person"></i></div>
                     <div>
                         <p class="stat-value">@dashboard.Stats.AuthorCount</p>
-                        <p class="stat-label">Authors</p>
+                        <p class="stat-label">@L[ShelfwardenStrings.Common.Authors]</p>
                     </div>
                 </a>
             </div>
@@ -49,7 +49,7 @@ else
                     <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
                     <div>
                         <p class="stat-value">@dashboard.Stats.FinishedCount</p>
-                        <p class="stat-label">Finished</p>
+                        <p class="stat-label">@L[ShelfwardenStrings.Common.Finished]</p>
                     </div>
                 </div>
             </div>
@@ -60,7 +60,7 @@ else
     {
         <section class="mb-5">
             <div class="section-header">
-                <h2><i class="bi bi-bookmark-check me-1"></i> Continue Reading</h2>
+                <h2><i class="bi bi-bookmark-check me-1"></i> @L[ShelfwardenStrings.Home.ContinueReading]</h2>
             </div>
             <div class="book-grid">
                 @foreach (var book in dashboard.ContinueReading)
@@ -73,9 +73,9 @@ else
 
     <section class="mb-5">
         <div class="section-header">
-            <h2><i class="bi bi-stars me-1"></i> Recently Added</h2>
+            <h2><i class="bi bi-stars me-1"></i> @L[ShelfwardenStrings.Home.RecentlyAdded]</h2>
             <div class="section-actions">
-                <a class="btn btn-sm btn-outline-secondary" href="books">View all</a>
+                <a class="btn btn-sm btn-outline-secondary" href="books">@L[ShelfwardenStrings.Home.ViewAll]</a>
             </div>
         </div>
 
@@ -83,11 +83,11 @@ else
         {
             <div class="empty-state">
                 <i class="bi bi-bookshelf empty-icon"></i>
-                <h3>No books yet</h3>
-                <p>Create a shelf and run a scan to import your first books.</p>
+                <h3>@L[ShelfwardenStrings.Home.NoBooksYet]</h3>
+                <p>@L[ShelfwardenStrings.Home.NoBooksHint]</p>
                 <AuthorizeView Roles="@WellKnownRoles.Administrator">
                     <Authorized>
-                        <a class="btn btn-primary" href="shelves/new"><i class="bi bi-plus-lg"></i> Add a shelf</a>
+                        <a class="btn btn-primary" href="shelves/new"><i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.Home.AddShelf]</a>
                     </Authorized>
                 </AuthorizeView>
             </div>

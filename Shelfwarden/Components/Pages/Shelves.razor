@@ -7,14 +7,14 @@
 @inject NavigationManager NavigationManager
 @inject ILogger<Shelves> ShelvesLogger
 
-<PageTitle>Shelves - Shelfwarden</PageTitle>
+<PageTitle>@L[ShelfwardenStrings.Common.PageTitle, L[ShelfwardenStrings.Common.Shelves]]</PageTitle>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Shelves</h1>
+    <h1 class="mb-0">@L[ShelfwardenStrings.Common.Shelves]</h1>
     <AuthorizeView Roles="@WellKnownRoles.Administrator">
         <Authorized>
             <a class="btn btn-primary" href="shelves/new">
-                <i class="bi bi-plus-lg"></i> New shelf
+                <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.Shelves.New]
             </a>
         </Authorized>
     </AuthorizeView>
@@ -24,19 +24,19 @@
 {
     <div class="text-center text-secondary py-5">
         <div class="spinner-border" role="status"></div>
-        <div class="mt-2">Loading shelves…</div>
+        <div class="mt-2">@L[ShelfwardenStrings.Shelves.Loading]</div>
     </div>
 }
 else if (shelves.Count == 0)
 {
     <div class="empty-state">
         <i class="bi bi-collection empty-icon"></i>
-        <h3>No shelves yet</h3>
-        <p>Administrators can create a shelf pointed at one or more folders to start indexing books.</p>
+        <h3>@L[ShelfwardenStrings.Shelves.Empty]</h3>
+        <p>@L[ShelfwardenStrings.Shelves.EmptyHint]</p>
         <AuthorizeView Roles="@WellKnownRoles.Administrator">
             <Authorized>
                 <a class="btn btn-primary" href="shelves/new">
-                    <i class="bi bi-plus-lg"></i> Create a shelf
+                    <i class="bi bi-plus-lg"></i> @L[ShelfwardenStrings.Shelves.Create]
                 </a>
             </Authorized>
         </AuthorizeView>
@@ -64,7 +64,7 @@ else
                             <p class="card-text small text-body-secondary mb-2">@lib.Description</p>
                         }
                         <p class="card-text small mb-2">
-                            <span class="chip"><i class="bi bi-book"></i> @lib.BookCount book@(lib.BookCount == 1 ? "" : "s")</span>
+                            <span class="chip"><i class="bi bi-book"></i> @(lib.BookCount == 1 ? L[ShelfwardenStrings.Books.BookCount, lib.BookCount] : L[ShelfwardenStrings.Books.BookCountPlural, lib.BookCount])</span>
                             @if (lib.LastScannedAt.HasValue)
                             {
                                 <span class="chip ms-1"
@@ -76,25 +76,25 @@ else
                         @if (status?.Progress is { } prog || showBusy)
                         {
                             <div class="scan-progress mb-2">
-                                <div class="progress" role="progressbar" aria-label="Scanning" style="height: 4px;">
+                                <div class="progress" role="progressbar" aria-label="@L[ShelfwardenStrings.Shelves.Scanning]" style="height: 4px;">
                                     <div class="progress-bar progress-bar-striped progress-bar-animated bg-info"
                                          style="width: 100%"></div>
                                 </div>
                                 @if (status?.Progress is { } progress)
                                 {
                                     <div class="d-flex flex-wrap gap-2 small mt-1 text-body-secondary">
-                                        <span><i class="bi bi-files"></i> @progress.FilesScanned scanned</span>
+                                        <span><i class="bi bi-files"></i> @L[ShelfwardenStrings.Shelves.FilesScanned, progress.FilesScanned]</span>
                                         @if (progress.BooksAdded > 0)
                                         {
-                                            <span class="text-success">+@progress.BooksAdded added</span>
+                                            <span class="text-success">+@progress.BooksAdded @L[ShelfwardenStrings.Shelves.Added]</span>
                                         }
                                         @if (progress.BooksUpdated > 0)
                                         {
-                                            <span class="text-info">~@progress.BooksUpdated updated</span>
+                                            <span class="text-info">~@progress.BooksUpdated @L[ShelfwardenStrings.Shelves.Updated]</span>
                                         }
                                         @if (progress.Errors > 0)
                                         {
-                                            <span class="text-danger">@progress.Errors error@(progress.Errors == 1 ? "" : "s")</span>
+                                            <span class="text-danger">@(progress.Errors == 1 ? L[ShelfwardenStrings.Shelves.Errors, progress.Errors] : L[ShelfwardenStrings.Shelves.ErrorsPlural, progress.Errors])</span>
                                         }
                                     </div>
                                     @if (!string.IsNullOrEmpty(progress.CurrentFile))
@@ -107,7 +107,7 @@ else
                                 else
                                 {
                                     <div class="small text-body-secondary mt-1">
-                                        <i class="bi bi-hourglass-split"></i> Scan queued — waiting for status...
+                                        <i class="bi bi-hourglass-split"></i> @L[ShelfwardenStrings.Shelves.Queued]
                                     </div>
                                 }
                             </div>
@@ -129,10 +129,10 @@ else
                                         @onclick="() => ScanAsync(lib.Id)"
                                         disabled="@showBusy">
                                     <i class="bi bi-arrow-clockwise"></i>
-                                    @(showBusy ? "Scanning..." : "Scan")
+                                    @(showBusy ? L[ShelfwardenStrings.Shelves.ScanningNow] : L[ShelfwardenStrings.Shelves.Scan])
                                 </button>
                                 <a class="btn btn-sm btn-outline-secondary ms-1" href="@($"shelves/{lib.Id}/edit")">
-                                    <i class="bi bi-pencil"></i> Edit
+                                    <i class="bi bi-pencil"></i> @L[ShelfwardenStrings.Common.Edit]
                                 </a>
                             </div>
                         </Authorized>
