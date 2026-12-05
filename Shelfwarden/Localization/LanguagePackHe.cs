@@ -565,7 +565,7 @@ public sealed class LanguagePackHe : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "תוכן, סימניות וקטעים",
         [ShelfwardenStrings.Reader.Contents] = "תוכן",
         [ShelfwardenStrings.Reader.Passages] = "קטעים",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "קריאה",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "הגדרות",
         [ShelfwardenStrings.Reader.TypeSize] = "גודל טקסט",
         [ShelfwardenStrings.Reader.PageColor] = "צבע העמוד",
         [ShelfwardenStrings.Reader.ThemePaper] = "נייר",

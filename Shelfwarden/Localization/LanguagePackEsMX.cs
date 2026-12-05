@@ -565,7 +565,7 @@ public sealed class LanguagePackEsMX : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Contenido, marcadores y pasajes",
         [ShelfwardenStrings.Reader.Contents] = "Contenido",
         [ShelfwardenStrings.Reader.Passages] = "Pasajes",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Lectura",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Ajustes",
         [ShelfwardenStrings.Reader.TypeSize] = "Tamaño del texto",
         [ShelfwardenStrings.Reader.PageColor] = "Color de página",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papel",

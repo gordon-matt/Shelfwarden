@@ -13,33 +13,51 @@
 @* Full-viewport reading room. Chrome floats over the desk; only the page (epub.js or pdf.js) scrolls. *@
 <div class="reader-shell @(book?.FileFormat == EbookFormat.Pdf ? "reader-pdf" : null)" @key="Id" @onkeydown="HandleShellKeyDown">
     <header class="reader-topbar">
-        <a class="reader-back" href="@($"books/{Id}")" title="@L[ShelfwardenStrings.Common.Back]">
-            <i class="bi bi-chevron-left"></i>
-            <span>@L[ShelfwardenStrings.Common.Back]</span>
+        <a class="btn btn-sm btn-outline-secondary border-0" href="@($"books/{Id}")" title="@L[ShelfwardenStrings.Common.Back]">
+            <i class="bi bi-arrow-left"></i>
         </a>
-        <div class="reader-title">@(book?.Title ?? L[ShelfwardenStrings.Common.Loading])</div>
+        <div class="reader-title">
+            @(book?.Title ?? L[ShelfwardenStrings.Common.Loading])
+            @if (book is not null && book.Authors.Count > 0)
+            {
+                <span class="text-secondary small ms-2">@book.Authors[0].Name</span>
+            }
+        </div>
         @if (book is not null && book.FileFormat is EbookFormat.Epub or EbookFormat.Pdf)
         {
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="GoToFirstPageAsync" title="@L[ShelfwardenStrings.Reader.FirstPage]">
+                <i class="bi bi-house"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="PrevPage" title="@L[ShelfwardenStrings.Reader.PrevPage]">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="NextPage" title="@L[ShelfwardenStrings.Reader.NextPage]">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary reader-dark-toggle" @onclick="ToggleReaderDarkModeAsync" title="@L[ShelfwardenStrings.Reader.DarkMode]">
+                <i class="bi bi-moon-stars reader-dark-toggle-icon-off"></i>
+                <i class="bi bi-sun reader-dark-toggle-icon-on"></i>
+            </button>
             <button type="button"
-                    class="reader-iconbtn @(visibleBookmarkId > 0 ? "is-on" : null)"
+                    class="btn btn-sm btn-outline-secondary @(visibleBookmarkId > 0 ? "active" : null)"
                     @onclick="ToggleBookmarkAsync"
                     aria-pressed="@(visibleBookmarkId > 0)"
                     title="@(visibleBookmarkId > 0 ? L[ShelfwardenStrings.Reader.RemoveBookmark] : L[ShelfwardenStrings.Reader.BookmarkPage])">
                 <i class="bi @(visibleBookmarkId > 0 ? "bi-bookmark-fill" : "bi-bookmark")"></i>
             </button>
             <button type="button"
-                    class="reader-iconbtn @(panelOpen ? "is-on" : null)"
+                    class="btn btn-sm btn-outline-secondary @(panelOpen ? "active" : null)"
                     @onclick="TogglePanel"
                     aria-pressed="@panelOpen"
                     title="@L[ShelfwardenStrings.Reader.Panel]">
                 <i class="bi bi-list"></i>
             </button>
             <button type="button"
-                    class="reader-iconbtn reader-aa @(showSettings ? "is-on" : null)"
+                    class="btn btn-sm btn-outline-secondary @(showSettings ? "active" : null)"
                     @onclick="ToggleSettingsAsync"
                     aria-pressed="@showSettings"
                     title="@L[ShelfwardenStrings.Reader.ReadingSettings]">
-                Aa
+                <i class="bi bi-gear"></i>
             </button>
         }
     </header>
@@ -188,11 +206,21 @@
                                     <p class="reader-meta">@bm.Chapter</p>
                                 }
                                 <div class="reader-entry-actions">
-                                    <button type="button" @onclick="() => GotoBookmarkAsync(bm)">@L[ShelfwardenStrings.Reader.GoTo]</button>
-                                    <button type="button" @onclick="() => ExportBookmarkAsync(bm)">@L[ShelfwardenStrings.Common.Download]</button>
-                                    <button type="button" @onclick="() => CopyTextAsync(bm.Excerpt ?? bm.Title ?? bm.Note)">@L[ShelfwardenStrings.Common.Copy]</button>
-                                    <button type="button" @onclick="() => BeginBookmarkNote(bm)">@L[ShelfwardenStrings.Reader.EditNote]</button>
-                                    <button type="button" @onclick="() => DeleteBookmarkAsync(bm)">@L[ShelfwardenStrings.Common.Delete]</button>
+                                    <button type="button" title="@L[ShelfwardenStrings.Reader.GoTo]" aria-label="@L[ShelfwardenStrings.Reader.GoTo]" @onclick="() => GotoBookmarkAsync(bm)">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                    <button type="button" title="@L[ShelfwardenStrings.Common.Download]" aria-label="@L[ShelfwardenStrings.Common.Download]" @onclick="() => ExportBookmarkAsync(bm)">
+                                        <i class="bi bi-download"></i>
+                                    </button>
+                                    <button type="button" title="@L[ShelfwardenStrings.Common.Copy]" aria-label="@L[ShelfwardenStrings.Common.Copy]" @onclick="() => CopyTextAsync(bm.Excerpt ?? bm.Title ?? bm.Note)">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                    <button type="button" title="@L[ShelfwardenStrings.Reader.EditNote]" aria-label="@L[ShelfwardenStrings.Reader.EditNote]" @onclick="() => BeginBookmarkNote(bm)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button type="button" title="@L[ShelfwardenStrings.Common.Delete]" aria-label="@L[ShelfwardenStrings.Common.Delete]" @onclick="() => DeleteBookmarkAsync(bm)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </div>
                             </article>
                         }
@@ -217,11 +245,21 @@
                                 <p class="reader-meta">@passage.Chapter</p>
                             }
                             <div class="reader-entry-actions">
-                                <button type="button" @onclick="() => GotoHighlightAsync(passage)">@L[ShelfwardenStrings.Reader.GoTo]</button>
-                                <button type="button" @onclick="() => ExportHighlightAsync(passage)">@L[ShelfwardenStrings.Common.Download]</button>
-                                <button type="button" @onclick="() => CopyTextAsync(PassageCopyText(passage))">@L[ShelfwardenStrings.Common.Copy]</button>
-                                <button type="button" @onclick="() => BeginHighlightNote(passage)">@L[ShelfwardenStrings.Reader.EditNote]</button>
-                                <button type="button" @onclick="() => DeleteHighlightAsync(passage)">@L[ShelfwardenStrings.Common.Delete]</button>
+                                <button type="button" title="@L[ShelfwardenStrings.Reader.GoTo]" aria-label="@L[ShelfwardenStrings.Reader.GoTo]" @onclick="() => GotoHighlightAsync(passage)">
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                                <button type="button" title="@L[ShelfwardenStrings.Common.Download]" aria-label="@L[ShelfwardenStrings.Common.Download]" @onclick="() => ExportHighlightAsync(passage)">
+                                    <i class="bi bi-download"></i>
+                                </button>
+                                <button type="button" title="@L[ShelfwardenStrings.Common.Copy]" aria-label="@L[ShelfwardenStrings.Common.Copy]" @onclick="() => CopyTextAsync(PassageCopyText(passage))">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                                <button type="button" title="@L[ShelfwardenStrings.Reader.EditNote]" aria-label="@L[ShelfwardenStrings.Reader.EditNote]" @onclick="() => BeginHighlightNote(passage)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button type="button" title="@L[ShelfwardenStrings.Common.Delete]" aria-label="@L[ShelfwardenStrings.Common.Delete]" @onclick="() => DeleteHighlightAsync(passage)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
                             </div>
                         </article>
                     }
@@ -232,17 +270,17 @@
 
     @if (showSettings)
     {
-        <div class="reader-settings" role="dialog" aria-label="@L[ShelfwardenStrings.Reader.ReadingSettings]">
+        <aside class="reader-panel reader-settings-drawer" role="dialog" aria-label="@L[ShelfwardenStrings.Reader.ReadingSettings]">
             <header class="reader-panel-head">
                 <h2>@L[ShelfwardenStrings.Reader.ReadingSettings]</h2>
-                <button type="button" class="reader-iconbtn" @onclick="CloseOverlays" aria-label="@L[ShelfwardenStrings.Common.Close]">
+                <button type="button" class="btn btn-sm btn-outline-secondary border-0" @onclick="CloseOverlays" aria-label="@L[ShelfwardenStrings.Common.Close]">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </header>
             <div class="reader-settings-body">
                 <div class="reader-setting">
                     <div class="reader-setting-label">
-                        <span>@L[ShelfwardenStrings.Reader.TypeSize]</span>
+                        <span>@(book?.FileFormat == EbookFormat.Pdf ? L[ShelfwardenStrings.Reader.Zoom] : L[ShelfwardenStrings.Reader.TypeSize])</span>
                         <span>@typeSize.ToString("0")%</span>
                     </div>
                     <div class="reader-stepper">
@@ -251,63 +289,59 @@
                         <button type="button" @onclick="() => StepTypeSize(5)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
                     </div>
                 </div>
-                <div class="reader-setting">
-                    <div class="reader-setting-label"><span>@L[ShelfwardenStrings.Reader.PageColor]</span></div>
-                    <div class="reader-swatches">
-                        <button type="button" class="swatch-paper" aria-pressed="@(pageTheme == "light")" title="@L[ShelfwardenStrings.Reader.ThemePaper]" aria-label="@L[ShelfwardenStrings.Reader.ThemePaper]" @onclick='() => SetThemeAsync("light")'></button>
-                        <button type="button" class="swatch-sepia" aria-pressed="@(pageTheme == "sepia")" title="@L[ShelfwardenStrings.Reader.ThemeSepia]" aria-label="@L[ShelfwardenStrings.Reader.ThemeSepia]" @onclick='() => SetThemeAsync("sepia")'></button>
-                        <button type="button" class="swatch-dark" aria-pressed="@(pageTheme == "dark")" title="@L[ShelfwardenStrings.Reader.ThemeDark]" aria-label="@L[ShelfwardenStrings.Reader.ThemeDark]" @onclick='() => SetThemeAsync("dark")'></button>
-                    </div>
-                </div>
-                <div class="reader-setting">
-                    <div class="reader-setting-label">
-                        <span>@L[ShelfwardenStrings.Reader.Margins]</span>
-                        <span>@marginPx px</span>
-                    </div>
-                    <div class="reader-stepper">
-                        <button type="button" @onclick="() => StepMargin(-6)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
-                        <input type="range" min="8" max="110" step="6" value="@marginPx" @oninput="OnMargin" />
-                        <button type="button" @onclick="() => StepMargin(6)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
-                    </div>
-                </div>
-                <button type="button" class="reader-more" aria-expanded="@showMoreSettings" @onclick="() => showMoreSettings = !showMoreSettings">
-                    <span>@L[ShelfwardenStrings.Reader.More]</span>
-                    <i class="bi @(showMoreSettings ? "bi-chevron-up" : "bi-chevron-down")"></i>
-                </button>
-                @if (showMoreSettings)
+                @if (book?.FileFormat == EbookFormat.Epub)
                 {
                     <div class="reader-setting">
                         <div class="reader-setting-label">
-                            <span>@L[ShelfwardenStrings.Reader.LineSpacing]</span>
-                            <span>@lineHeight.ToString("0.00")</span>
+                            <span>@L[ShelfwardenStrings.Reader.Margins]</span>
+                            <span>@marginPx px</span>
                         </div>
                         <div class="reader-stepper">
-                            <button type="button" @onclick="() => StepLine(-0.05)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
-                            <input type="range" min="1.2" max="2.2" step="0.05" value="@lineHeight.ToString(System.Globalization.CultureInfo.InvariantCulture)" @oninput="OnLineHeight" />
-                            <button type="button" @onclick="() => StepLine(0.05)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
+                            <button type="button" @onclick="() => StepMargin(-6)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
+                            <input type="range" min="8" max="110" step="6" value="@marginPx" @oninput="OnMargin" />
+                            <button type="button" @onclick="() => StepMargin(6)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
                         </div>
                     </div>
-                    <div class="reader-setting">
-                        <div class="reader-setting-label">
-                            <span>@L[ShelfwardenStrings.Reader.PageSize]</span>
-                            <span>@pageFill%</span>
-                        </div>
-                        <div class="reader-stepper">
-                            <button type="button" @onclick="() => StepFill(-5)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
-                            <input type="range" min="55" max="100" step="5" value="@pageFill" @oninput="OnFill" />
-                            <button type="button" @onclick="() => StepFill(5)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
-                        </div>
-                    </div>
-                    @if (book?.FileFormat == EbookFormat.Epub)
+                    <button type="button" class="reader-more" aria-expanded="@showMoreSettings" @onclick="() => showMoreSettings = !showMoreSettings">
+                        <span>@L[ShelfwardenStrings.Reader.More]</span>
+                        <i class="bi @(showMoreSettings ? "bi-chevron-up" : "bi-chevron-down")"></i>
+                    </button>
+                    @if (showMoreSettings)
                     {
+                        <div class="reader-setting">
+                            <div class="reader-setting-label">
+                                <span>@L[ShelfwardenStrings.Reader.LineSpacing]</span>
+                                <span>@lineHeight.ToString("0.00")</span>
+                            </div>
+                            <div class="reader-stepper">
+                                <button type="button" @onclick="() => StepLine(-0.05)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
+                                <input type="range" min="1.2" max="2.2" step="0.05" value="@lineHeight.ToString(System.Globalization.CultureInfo.InvariantCulture)" @oninput="OnLineHeight" />
+                                <button type="button" @onclick="() => StepLine(0.05)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
+                            </div>
+                        </div>
+                        <div class="reader-setting">
+                            <div class="reader-setting-label">
+                                <span>@L[ShelfwardenStrings.Reader.PageSize]</span>
+                                <span>@pageFill%</span>
+                            </div>
+                            <div class="reader-stepper">
+                                <button type="button" @onclick="() => StepFill(-5)" aria-label="@L[ShelfwardenStrings.Reader.ZoomOut]">−</button>
+                                <input type="range" min="55" max="100" step="5" value="@pageFill" @oninput="OnFill" />
+                                <button type="button" @onclick="() => StepFill(5)" aria-label="@L[ShelfwardenStrings.Reader.ZoomIn]">+</button>
+                            </div>
+                        </div>
                         <label class="reader-check"><span>@L[ShelfwardenStrings.Reader.TwoPages]</span><input type="checkbox" checked="@twoPages" @onchange="OnTwoPages" /></label>
                         <label class="reader-check"><span>@L[ShelfwardenStrings.Reader.Scroll]</span><input type="checkbox" checked="@scrollMode" @onchange="OnScroll" /></label>
                         <label class="reader-check"><span>@L[ShelfwardenStrings.Reader.Justify]</span><input type="checkbox" checked="@justify" @onchange="OnJustify" /></label>
                         <label class="reader-check"><span>@L[ShelfwardenStrings.Reader.Hyphenate]</span><input type="checkbox" checked="@hyphenate" @onchange="OnHyphenate" /></label>
                     }
                 }
+                else if (book?.FileFormat == EbookFormat.Pdf)
+                {
+                    <label class="reader-check"><span>@L[ShelfwardenStrings.Reader.TwoPages]</span><input type="checkbox" checked="@twoPages" @onchange="OnTwoPages" /></label>
+                }
             </div>
-        </div>
+        </aside>
     }
 
     @if (noteKind != NoteTarget.None)

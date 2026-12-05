@@ -565,7 +565,7 @@ public sealed class LanguagePackZhHans : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "目录、书签与摘录",
         [ShelfwardenStrings.Reader.Contents] = "目录",
         [ShelfwardenStrings.Reader.Passages] = "摘录",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "阅读",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "设置",
         [ShelfwardenStrings.Reader.TypeSize] = "字号",
         [ShelfwardenStrings.Reader.PageColor] = "页面颜色",
         [ShelfwardenStrings.Reader.ThemePaper] = "纸色",

@@ -580,46 +580,65 @@ a.stat-card-link {
 
 .reader-topbar,
 .reader-bottombar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 20;
+    position: relative;
+    z-index: 5;
     display: flex;
     align-items: center;
-    gap: 2px;
-    color: var(--reader-dim);
+    gap: 0.4rem;
+    flex-shrink: 0;
+    padding: 0.45rem 0.75rem;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-bottom: 1px solid var(--bs-border-color);
     touch-action: manipulation;
-    pointer-events: none;
-}
-
-.reader-topbar {
-    top: 0;
-    padding: 6px 8px 10px;
-    background: linear-gradient(var(--reader-desk) 70%, transparent);
 }
 
 .reader-bottombar {
-    bottom: 0;
     align-items: baseline;
-    gap: 12px;
-    padding: 16px 18px 12px;
-    font-size: 13.5px;
-    background: linear-gradient(transparent, var(--reader-desk) 46%);
+    gap: 0.75rem;
+    border-bottom: 0;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
 }
 
-.reader-topbar > *,
-.reader-bottombar > * {
-    pointer-events: auto;
+.reader-dark .reader-topbar,
+.reader-dark .reader-bottombar,
+.reader-theme-sepia .reader-topbar,
+.reader-theme-sepia .reader-bottombar {
+    background: var(--reader-paper);
+    color: var(--reader-ink);
+    border-color: var(--reader-rule);
 }
 
-.reader-back,
+.reader-zoom-group {
+    flex-shrink: 0;
+}
+
+.reader-dark-toggle-icon-on {
+    display: none;
+}
+
+.reader-dark .reader-dark-toggle-icon-off {
+    display: none;
+}
+
+.reader-dark .reader-dark-toggle-icon-on {
+    display: inline;
+}
+
+.reader-dark .reader-dark-toggle {
+    color: var(--bs-btn-hover-color, #fff);
+    background-color: var(--bs-btn-active-bg, #6c757d);
+    border-color: var(--bs-btn-active-border-color, #6c757d);
+}
+
 .reader-iconbtn,
 .reader-textbtn,
 .reader-save,
 .reader-more,
 .reader-toc-item,
 .reader-entry-actions button,
-.reader-swatches button,
 .reader-stepper button {
     font: inherit;
     color: inherit;
@@ -684,15 +703,11 @@ a.stat-card-link {
 .reader-title {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 0 8px;
+    padding: 0 0.35rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    text-align: center;
-    font-family: Georgia, "Palatino Linotype", Palatino, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 15px;
+    font-weight: 600;
 }
 
 .reader-chapter {
@@ -701,8 +716,6 @@ a.stat-card-link {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: Georgia, "Palatino Linotype", Palatino, serif;
-    font-style: italic;
 }
 
 .reader-progress {
@@ -733,7 +746,7 @@ a.stat-card-link {
     inset: 0;
     display: grid;
     place-items: center;
-    padding: 52px clamp(14px, 4vw, 60px) 46px;
+    padding: 0.75rem clamp(12px, 3vw, 40px);
     overflow: hidden;
 }
 
@@ -800,6 +813,33 @@ a.stat-card-link {
     width: 100%;
 }
 
+.reader-shell.reader-pdf-spread .pdf-pages-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    column-gap: 16px;
+    row-gap: 12px;
+}
+
+.reader-shell.reader-pdf-spread #pdf-viewer .pdf-page:not(.pdf-spread-solo) {
+    flex: 0 0 calc(50% - 8px);
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.reader-shell.reader-pdf-spread #pdf-viewer .pdf-page.pdf-spread-solo {
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
 #pdf-viewer .pdf-page {
     margin: 0 auto 1rem auto;
     background-color: var(--reader-paper);
@@ -862,21 +902,27 @@ a.stat-card-link {
 .reader-ribbon {
     position: absolute;
     top: 0;
-    right: clamp(18px, 8%, 72px);
-    width: 22px;
+    right: clamp(28px, 12%, 96px);
+    width: 18px;
     height: 0;
-    z-index: 16;
+    z-index: 8;
     padding: 0;
     border: 0;
     cursor: pointer;
-    background: linear-gradient(96deg, #7d6222, var(--reader-gilt) 38%, #7d6222);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
-    transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--bs-primary, #0d6efd);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: height 0.18s ease;
 }
 
 .reader-ribbon.on {
     height: 62px;
+}
+
+@media (max-width: 768px) {
+    .reader-ribbon {
+        display: none;
+    }
 }
 
 .reader-scrim {
@@ -902,23 +948,11 @@ a.stat-card-link {
 }
 
 .reader-panel {
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(400px, 100%);
-    border-left: 1px solid var(--reader-rule);
-}
-
-.reader-settings,
-.reader-note-dialog {
-    z-index: 50;
-    top: 58px;
-    right: 16px;
-    width: min(380px, calc(100% - 32px));
-    max-height: min(84vh, 720px);
-    border: 1px solid var(--reader-rule);
-    border-radius: 8px;
-    overflow: hidden;
+    top: 3rem;
+    inset-inline-end: 0;
+    bottom: 2.4rem;
+    width: min(380px, 100%);
+    border-inline-start: 1px solid var(--reader-rule);
 }
 
 .reader-note-dialog {
@@ -926,8 +960,12 @@ a.stat-card-link {
     top: 50%;
     left: 50%;
     right: auto;
-    transform: translate(-50%, -50%);
     width: min(440px, calc(100% - 32px));
+    max-height: min(84vh, 720px);
+    border: 1px solid var(--reader-rule);
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
 }
 
 .reader-panel-head {
@@ -980,7 +1018,7 @@ a.stat-card-link {
 
 .reader-tabs button.is-on {
     color: var(--reader-ink);
-    border-bottom-color: var(--reader-accent);
+    border-bottom-color: var(--bs-primary);
 }
 
 .reader-tab-count {
@@ -1087,9 +1125,18 @@ a.stat-card-link {
 }
 
 .reader-entry-actions button {
-    padding: 2px 0;
-    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    font-size: 1rem;
     color: var(--reader-dim);
+}
+
+[dir="rtl"] .reader-entry-actions .bi-arrow-right {
+    transform: scaleX(-1);
 }
 
 .reader-setting {
@@ -1128,27 +1175,6 @@ a.stat-card-link {
     flex: 1;
     accent-color: var(--reader-gilt);
 }
-
-.reader-swatches {
-    display: flex;
-    gap: 14px;
-}
-
-.reader-swatches button {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.28);
-}
-
-.reader-swatches button[aria-pressed="true"] {
-    outline: 2px solid var(--reader-accent);
-    outline-offset: 3px;
-}
-
-.swatch-paper { background: #f7f6f3; }
-.swatch-sepia { background: #efe3cc; }
-.swatch-dark { background: #191412; }
 
 .reader-more {
     display: flex;
@@ -1267,7 +1293,7 @@ a.stat-card-link {
     border-left: 3px solid #8a2b27;
 }
 
-@media (max-width: 760px), (max-height: 520px) {
+@media (max-width: 768px) {
     .reader-document-content {
         padding: 0;
     }
@@ -1275,10 +1301,19 @@ a.stat-card-link {
     #epub-viewer,
     .reader-shell.reader-scroll #epub-viewer,
     .reader-shell.reader-spread #epub-viewer {
-        width: 100%;
-        height: 100%;
-        max-width: none;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
         border-radius: 0;
+        box-shadow: none;
+    }
+
+    #pdf-viewer {
+        padding: 0;
+    }
+
+    #pdf-viewer .pdf-page {
+        margin: 0 auto;
         box-shadow: none;
     }
 
@@ -1290,28 +1325,20 @@ a.stat-card-link {
         display: none;
     }
 
+    .reader-shell.reader-pdf-spread .pdf-pages-wrapper {
+        display: block;
+    }
+
     .reader-panel {
         top: auto;
-        left: 0;
+        inset-inline: 0;
         width: 100%;
         height: 86vh;
-        border-left: 0;
+        border-inline-start: 0;
         border-top: 1px solid var(--reader-rule);
         border-radius: 10px 10px 0 0;
     }
 
-    .reader-settings {
-        top: auto;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        max-height: 90vh;
-        border-radius: 10px 10px 0 0;
-        border-left: 0;
-        border-right: 0;
-        border-bottom: 0;
-    }
 }
 
 /* Star rating widget (Components/Shared/StarRating.razor). Amber uses the theme's warning colour so

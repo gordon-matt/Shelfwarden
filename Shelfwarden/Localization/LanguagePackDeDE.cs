@@ -565,7 +565,7 @@ public sealed class LanguagePackDeDE : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Inhalt, Lesezeichen und Passagen",
         [ShelfwardenStrings.Reader.Contents] = "Inhalt",
         [ShelfwardenStrings.Reader.Passages] = "Passagen",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Lesen",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Einstellungen",
         [ShelfwardenStrings.Reader.TypeSize] = "Schriftgröße",
         [ShelfwardenStrings.Reader.PageColor] = "Seitenfarbe",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papier",

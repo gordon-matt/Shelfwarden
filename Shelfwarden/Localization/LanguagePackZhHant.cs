@@ -565,7 +565,7 @@ public sealed class LanguagePackZhHant : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "目錄、書籤與摘錄",
         [ShelfwardenStrings.Reader.Contents] = "目錄",
         [ShelfwardenStrings.Reader.Passages] = "摘錄",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "閱讀",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "設定",
         [ShelfwardenStrings.Reader.TypeSize] = "字級",
         [ShelfwardenStrings.Reader.PageColor] = "頁面顏色",
         [ShelfwardenStrings.Reader.ThemePaper] = "紙色",

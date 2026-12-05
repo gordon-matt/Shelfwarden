@@ -565,7 +565,7 @@ public sealed class LanguagePackEn : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Contents, bookmarks and passages",
         [ShelfwardenStrings.Reader.Contents] = "Contents",
         [ShelfwardenStrings.Reader.Passages] = "Passages",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Reading",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Settings",
         [ShelfwardenStrings.Reader.TypeSize] = "Type size",
         [ShelfwardenStrings.Reader.PageColor] = "Page color",
         [ShelfwardenStrings.Reader.ThemePaper] = "Paper",

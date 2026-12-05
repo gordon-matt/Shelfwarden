@@ -565,7 +565,7 @@ public sealed class LanguagePackFrCA : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Sommaire, signets et passages",
         [ShelfwardenStrings.Reader.Contents] = "Sommaire",
         [ShelfwardenStrings.Reader.Passages] = "Passages",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Lecture",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Réglages",
         [ShelfwardenStrings.Reader.TypeSize] = "Taille du texte",
         [ShelfwardenStrings.Reader.PageColor] = "Couleur de la page",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papier",

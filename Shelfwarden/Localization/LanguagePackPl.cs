@@ -565,7 +565,7 @@ public sealed class LanguagePackPl : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Spis treści, zakładki i fragmenty",
         [ShelfwardenStrings.Reader.Contents] = "Spis treści",
         [ShelfwardenStrings.Reader.Passages] = "Fragmenty",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Czytanie",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Ustawienia",
         [ShelfwardenStrings.Reader.TypeSize] = "Rozmiar tekstu",
         [ShelfwardenStrings.Reader.PageColor] = "Kolor strony",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papier",

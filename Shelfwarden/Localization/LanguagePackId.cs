@@ -565,7 +565,7 @@ public sealed class LanguagePackId : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Daftar isi, markah, dan kutipan",
         [ShelfwardenStrings.Reader.Contents] = "Daftar isi",
         [ShelfwardenStrings.Reader.Passages] = "Kutipan",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Membaca",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Pengaturan",
         [ShelfwardenStrings.Reader.TypeSize] = "Ukuran teks",
         [ShelfwardenStrings.Reader.PageColor] = "Warna halaman",
         [ShelfwardenStrings.Reader.ThemePaper] = "Kertas",

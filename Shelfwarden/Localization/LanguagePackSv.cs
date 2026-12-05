@@ -565,7 +565,7 @@ public sealed class LanguagePackSv : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Innehåll, bokmärken och stycken",
         [ShelfwardenStrings.Reader.Contents] = "Innehåll",
         [ShelfwardenStrings.Reader.Passages] = "Stycken",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Läsning",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Inställningar",
         [ShelfwardenStrings.Reader.TypeSize] = "Textstorlek",
         [ShelfwardenStrings.Reader.PageColor] = "Sidfärg",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papper",

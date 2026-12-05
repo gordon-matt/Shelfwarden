@@ -145,7 +145,7 @@
         prefs.scroll = !!prefs.scroll;
         prefs.justify = !!prefs.justify;
         prefs.hyphenate = !!prefs.hyphenate;
-        if (prefs.theme !== 'sepia' && prefs.theme !== 'dark') prefs.theme = 'light';
+        if (prefs.theme !== 'dark') prefs.theme = 'light';
         return prefs;
     }
 
@@ -164,14 +164,14 @@
         var root = document.documentElement;
         root.classList.toggle('reader-dark', theme === 'dark');
         root.classList.toggle('reader-theme-dark', theme === 'dark');
-        root.classList.toggle('reader-theme-sepia', theme === 'sepia');
-        root.setAttribute('data-reader-theme', theme);
+        root.classList.remove('reader-theme-sepia');
+        root.setAttribute('data-reader-theme', theme === 'dark' ? 'dark' : 'light');
     }
 
     function applyReaderLayoutPrefs(prefs) {
         var shell = document.querySelector('.reader-shell');
         if (!shell) return;
-        shell.style.setProperty('--reader-fill', prefs.fill + '%');
+        shell.style.setProperty('--reader-fill', readerIsNarrow() ? '100%' : (prefs.fill + '%'));
         shell.classList.toggle('reader-scroll', !!prefs.scroll);
         shell.classList.toggle('reader-spread', !!prefs.twoUp && !prefs.scroll);
     }
@@ -667,8 +667,40 @@
         }, 40);
     }
 
+    function pdfUsesSpread() {
+        return !!readPrefs().twoUp && !readerIsNarrow();
+    }
+
+    function pdfNextPageNumber(page) {
+        page = page || 1;
+        if (!pdfUsesSpread()) return page + 1;
+        if (page <= 1) return 2;
+        var start = page % 2 === 0 ? page : page - 1;
+        return start + 2;
+    }
+
+    function pdfPrevPageNumber(page) {
+        page = page || 1;
+        if (!pdfUsesSpread()) return page - 1;
+        if (page <= 2) return 1;
+        var start = page % 2 === 0 ? page : page - 1;
+        return start - 2;
+    }
+
+    function applyPdfSpreadClass() {
+        var shell = document.querySelector('.reader-shell');
+        if (!shell) return;
+        var on = !!(state.pdfDoc && pdfUsesSpread());
+        shell.classList.toggle('reader-pdf-spread', on);
+        if (!state.pdfPageElements) return;
+        state.pdfPageElements.forEach(function (el, pageNum) {
+            el.classList.toggle('pdf-spread-solo', on && pageNum === 1);
+        });
+    }
+
     function refreshPdfZoom() {
         if (!state.pdfDoc || !state.pdfContainer) return;
+        applyPdfSpreadClass();
         var el = state.pdfContainer;
 
         syncPdfCurrentPageFromViewport();
@@ -922,9 +954,12 @@
 
                 // Fit entire page in the scroll viewport (min of width / height), then apply user zoom.
                 var dpr = window.devicePixelRatio || 1;
-                var padX = 32;
-                var padY = 28;
-                var availableWidth = Math.max(32, state.pdfContainer.clientWidth - padX);
+                var pad = pdfPagePadding();
+                var padX = pad.x;
+                var padY = pad.y;
+                var columns = pdfUsesSpread() ? 2 : 1;
+                var gap = columns === 2 ? 16 : 0;
+                var availableWidth = Math.max(32, (state.pdfContainer.clientWidth - padX - gap) / columns);
                 var availableHeight = Math.max(48, state.pdfContainer.clientHeight - padY);
                 var unscaledViewport = page.getViewport({ scale: 1 });
                 var scaleW = availableWidth / unscaledViewport.width;
@@ -971,8 +1006,11 @@
         try {
             var firstPage = await state.pdfDoc.getPage(1);
             var vp = firstPage.getViewport({ scale: 1 });
-            var availableWidth = Math.max(32, state.pdfContainer.clientWidth - 32);
-            var availableHeight = Math.max(48, state.pdfContainer.clientHeight - 28);
+            var pad = pdfPagePadding();
+            var columns = pdfUsesSpread() ? 2 : 1;
+            var gap = columns === 2 ? 16 : 0;
+            var availableWidth = Math.max(32, (state.pdfContainer.clientWidth - pad.x - gap) / columns);
+            var availableHeight = Math.max(48, state.pdfContainer.clientHeight - pad.y);
             var fitScale = Math.max(0.06, Math.min(availableWidth / vp.width, availableHeight / vp.height));
             var estimated = Math.round(vp.height * fitScale * state.pdfUserScale);
             if (estimated <= 0) return;
@@ -1049,6 +1087,7 @@
             pagesWrapper.appendChild(pageWrapper);
             state.pdfPageElements.set(i, pageWrapper);
         }
+        applyPdfSpreadClass();
     }
 
     function setupPdfObserver() {
@@ -1217,16 +1256,109 @@
         return state.toc || [];
     }
 
-    function cfiInCurrentSpread(cfi) {
-        var loc = state.rendition && state.rendition.location;
-        if (!loc || !loc.start || !cfi || !state.epub || !state.epub.cfi) return false;
+    function compareCfi(a, b) {
         try {
-            var start = loc.start.cfi;
-            var end = loc.end && loc.end.cfi ? loc.end.cfi : start;
-            return state.epub.cfi.compare(cfi, start) >= 0 && state.epub.cfi.compare(cfi, end) <= 0;
+            var Ctor = window.ePub && window.ePub.CFI;
+            if (!Ctor) return null;
+            if (!state.cfiHelper) state.cfiHelper = new Ctor();
+            return state.cfiHelper.compare(a, b);
         } catch (e) {
-            return false;
+            return null;
         }
+    }
+
+    function cfiAnchor(cfi) {
+        if (!cfi) return '';
+        return String(cfi).replace(/\[[^\]]*\]/g, '').replace(/:\d+/g, '');
+    }
+
+    function cfiInCurrentSpread(cfi) {
+        if (!cfi) return false;
+        if (state.currentCfi && (cfi === state.currentCfi || cfiAnchor(cfi) === cfiAnchor(state.currentCfi))) return true;
+        var loc = state.rendition && state.rendition.location;
+        var start = loc && loc.start && loc.start.cfi;
+        var end = loc && loc.end && loc.end.cfi ? loc.end.cfi : start;
+        if (start && (cfi === start || cfiAnchor(cfi) === cfiAnchor(start))) return true;
+        if (end && (cfi === end || cfiAnchor(cfi) === cfiAnchor(end))) return true;
+        if (!start) return false;
+        var afterStart = compareCfi(cfi, start);
+        var beforeEnd = end ? compareCfi(cfi, end) : 0;
+        if (afterStart == null || beforeEnd == null) return false;
+        return afterStart >= 0 && beforeEnd <= 0;
+    }
+
+    function readerIsNarrow() {
+        return window.matchMedia('(max-width: 768px)').matches;
+    }
+
+    function pdfPagePadding() {
+        return readerIsNarrow() ? { x: 0, y: 0 } : { x: 32, y: 28 };
+    }
+
+    function asList(items, args) {
+        if (Array.isArray(items)) return items;
+        if (args && args.length > 1) return Array.prototype.slice.call(args);
+        if (items && typeof items === 'object') return [items];
+        return [];
+    }
+
+    function routeReaderKey(ev) {
+        if (!ev || ev.shiftKey || ev.altKey || ev.ctrlKey || ev.metaKey) return false;
+        if (!document.querySelector('.reader-shell')) return false;
+        var target = ev.target;
+        var tag = target && target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable)) return false;
+        var prev = ev.key === 'ArrowLeft' || ev.key === 'PageUp';
+        var next = ev.key === 'ArrowRight' || ev.key === 'PageDown';
+        var home = ev.key === 'Home';
+        if (!prev && !next && !home) return false;
+        if (state.rendition) {
+            if (prev) shelfwardenReader.prevPage();
+            else if (next) shelfwardenReader.nextPage();
+            else shelfwardenReader.firstEpubPage();
+            return true;
+        }
+        if (state.pdfDoc) {
+            if (prev) shelfwardenReader.prevPdfPage();
+            else if (next) shelfwardenReader.nextPdfPage();
+            else shelfwardenReader.gotoPdfPage(1);
+            return true;
+        }
+        return false;
+    }
+
+    function focusReadingSurface() {
+        [40, 200].forEach(function (delayMs) {
+            setTimeout(function () {
+                var active = document.activeElement;
+                var tag = active && active.tagName;
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) return;
+                if (active && active.closest && active.closest('.reader-panel, .reader-note-dialog')) return;
+                try {
+                    if (state.rendition && typeof state.rendition.getContents === 'function') {
+                        var list = state.rendition.getContents() || [];
+                        for (var i = 0; i < list.length; i++) {
+                            var doc = list[i] && list[i].document;
+                            if (!doc || !doc.body) continue;
+                            if (!doc.body.hasAttribute('tabindex')) doc.body.setAttribute('tabindex', '-1');
+                            doc.body.focus({ preventScroll: true });
+                            return;
+                        }
+                    }
+                    var host = document.getElementById('pdf-viewer') || document.getElementById('epub-viewer');
+                    if (host) host.focus({ preventScroll: true });
+                } catch (e) { /* the surface may already be gone */ }
+            }, delayMs);
+        });
+    }
+
+    function installReaderKeyRouter() {
+        if (state.keyRouterInstalled) return;
+        state.keyRouterInstalled = true;
+        window.addEventListener('keydown', function (ev) {
+            if (!routeReaderKey(ev)) return;
+            ev.preventDefault();
+        });
     }
 
     function visibleBookmarkId() {
@@ -1239,7 +1371,7 @@
         }
         if (state.pdfDoc) {
             for (var j = 0; j < marks.length; j++) {
-                if (marks[j].page === state.pdfCurrentPage) return marks[j].id;
+                if (Number(marks[j].page) === Number(state.pdfCurrentPage)) return marks[j].id;
             }
         }
         return 0;
@@ -1429,19 +1561,9 @@
             setTimeout(function () { captureEpubSelection(contents, sessionId); }, 10);
         });
         contents.document.addEventListener('keydown', function (ev) {
-            if (ev.shiftKey || ev.altKey || ev.ctrlKey || ev.metaKey) return;
-            if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
-                ev.preventDefault();
-                shelfwardenReader.prevPage();
-            } else if (ev.key === 'ArrowRight' || ev.key === 'PageDown') {
-                ev.preventDefault();
-                shelfwardenReader.nextPage();
-            } else if (ev.key === 'Home') {
-                ev.preventDefault();
-                shelfwardenReader.firstEpubPage();
-            } else if (ev.key === 'Escape') {
-                hideSelbar();
-            }
+            if (ev.key === 'Escape') hideSelbar();
+            if (!routeReaderKey(ev)) return;
+            ev.preventDefault();
         });
         contents.document.addEventListener('click', function (ev) {
             var sel = contents.window.getSelection();
@@ -1796,6 +1918,7 @@
                     console.warn('EPUB next', e);
                 }
                 await settled;
+                focusReadingSurface();
             });
         },
         prevPage: function () {
@@ -1810,6 +1933,7 @@
                     console.warn('EPUB prev', e);
                 }
                 await settled;
+                focusReadingSurface();
             });
         },
 
@@ -1867,6 +1991,7 @@
                     console.warn('EPUB first page', e);
                 }
                 await settled;
+                focusReadingSurface();
             });
         },
 
@@ -2004,11 +2129,11 @@
         },
 
         nextPdfPage: function () {
-            return this.gotoPdfPage((state.pdfCurrentPage || 1) + 1);
+            return this.gotoPdfPage(pdfNextPageNumber(state.pdfCurrentPage || 1));
         },
 
         prevPdfPage: function () {
-            return this.gotoPdfPage((state.pdfCurrentPage || 1) - 1);
+            return this.gotoPdfPage(pdfPrevPageNumber(state.pdfCurrentPage || 1));
         },
 
         zoomIn: function () {
@@ -2087,12 +2212,12 @@
         },
 
         setBookmarks: function (items) {
-            state.bookmarkSpots = Array.isArray(items) ? items : [];
+            state.bookmarkSpots = asList(items, arguments);
             notifyPlace(true);
         },
 
         setHighlights: function (items) {
-            state.highlights = Array.isArray(items) ? items : [];
+            state.highlights = asList(items, arguments);
             paintEpubHighlights();
             paintPdfHighlights();
         },
@@ -2165,4 +2290,6 @@
             state.pendingPdfGoto = null;
         },
     };
+
+    installReaderKeyRouter();
 })();

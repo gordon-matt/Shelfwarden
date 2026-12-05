@@ -565,7 +565,7 @@ public sealed class LanguagePackVi : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Mục lục, dấu trang và đoạn trích",
         [ShelfwardenStrings.Reader.Contents] = "Mục lục",
         [ShelfwardenStrings.Reader.Passages] = "Đoạn trích",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Đọc",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Cài đặt",
         [ShelfwardenStrings.Reader.TypeSize] = "Cỡ chữ",
         [ShelfwardenStrings.Reader.PageColor] = "Màu trang",
         [ShelfwardenStrings.Reader.ThemePaper] = "Giấy",

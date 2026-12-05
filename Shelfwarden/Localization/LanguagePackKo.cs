@@ -565,7 +565,7 @@ public sealed class LanguagePackKo : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "목차, 책갈피, 구절",
         [ShelfwardenStrings.Reader.Contents] = "목차",
         [ShelfwardenStrings.Reader.Passages] = "구절",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "읽기",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "설정",
         [ShelfwardenStrings.Reader.TypeSize] = "글자 크기",
         [ShelfwardenStrings.Reader.PageColor] = "페이지 색",
         [ShelfwardenStrings.Reader.ThemePaper] = "종이",

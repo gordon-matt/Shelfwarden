@@ -565,7 +565,7 @@ public sealed class LanguagePackHi : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "विषय-सूची, बुकमार्क और अंश",
         [ShelfwardenStrings.Reader.Contents] = "विषय-सूची",
         [ShelfwardenStrings.Reader.Passages] = "अंश",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "पठन",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "सेटिंग्स",
         [ShelfwardenStrings.Reader.TypeSize] = "अक्षर आकार",
         [ShelfwardenStrings.Reader.PageColor] = "पृष्ठ का रंग",
         [ShelfwardenStrings.Reader.ThemePaper] = "कागज़",

@@ -565,7 +565,7 @@ public sealed class LanguagePackRu : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Содержание, закладки и отрывки",
         [ShelfwardenStrings.Reader.Contents] = "Содержание",
         [ShelfwardenStrings.Reader.Passages] = "Отрывки",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Чтение",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Настройки",
         [ShelfwardenStrings.Reader.TypeSize] = "Размер текста",
         [ShelfwardenStrings.Reader.PageColor] = "Цвет страницы",
         [ShelfwardenStrings.Reader.ThemePaper] = "Бумага",

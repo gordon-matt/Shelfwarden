@@ -565,7 +565,7 @@ public sealed class LanguagePackAr : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "المحتويات والإشارات والمقتطفات",
         [ShelfwardenStrings.Reader.Contents] = "المحتويات",
         [ShelfwardenStrings.Reader.Passages] = "المقتطفات",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "القراءة",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "الإعدادات",
         [ShelfwardenStrings.Reader.TypeSize] = "حجم النص",
         [ShelfwardenStrings.Reader.PageColor] = "لون الصفحة",
         [ShelfwardenStrings.Reader.ThemePaper] = "ورقي",

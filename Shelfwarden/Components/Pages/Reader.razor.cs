@@ -328,8 +328,48 @@ public partial class Reader : ComponentBase
         if (result.IsSuccess)
         {
             bookmarks.Add(result.Value);
+            visibleBookmarkId = result.Value.Id;
             await SyncBookmarksAsync();
         }
+    }
+
+    private Task GoToFirstPageAsync() =>
+        book?.FileFormat == EbookFormat.Pdf
+            ? InvokeReaderAsync("gotoPdfPage", 1)
+            : InvokeReaderAsync("firstEpubPage");
+
+    private Task NextPage() =>
+        book?.FileFormat == EbookFormat.Pdf
+            ? InvokeReaderAsync("nextPdfPage")
+            : InvokeReaderAsync("nextPage");
+
+    private Task PrevPage() =>
+        book?.FileFormat == EbookFormat.Pdf
+            ? InvokeReaderAsync("prevPdfPage")
+            : InvokeReaderAsync("prevPage");
+
+    private async Task ZoomInAsync()
+    {
+        typeSize = Math.Clamp(typeSize + 10, 70, 220);
+        await PushPrefsAsync();
+    }
+
+    private async Task ZoomOutAsync()
+    {
+        typeSize = Math.Clamp(typeSize - 10, 70, 220);
+        await PushPrefsAsync();
+    }
+
+    private async Task ResetZoomAsync()
+    {
+        typeSize = 100;
+        await PushPrefsAsync();
+    }
+
+    private Task ToggleReaderDarkModeAsync()
+    {
+        pageTheme = pageTheme == "dark" ? "light" : "dark";
+        return PushPrefsAsync();
     }
 
     private async Task DeleteBookmarkAsync(BookmarkDto bm)
@@ -522,58 +562,11 @@ public partial class Reader : ComponentBase
         CancelNote();
     }
 
-    private async Task HandleShellKeyDown(KeyboardEventArgs e)
+    private void HandleShellKeyDown(KeyboardEventArgs e)
     {
         if (e.Key == "Escape")
         {
             CloseOverlays();
-            return;
-        }
-
-        if (showSettings || noteKind != NoteTarget.None)
-        {
-            return;
-        }
-
-        if (book?.FileFormat == EbookFormat.Epub)
-        {
-            await HandleEpubKeyDown(e);
-        }
-        else if (book?.FileFormat == EbookFormat.Pdf)
-        {
-            await HandlePdfKeyDown(e);
-        }
-    }
-
-    private async Task HandleEpubKeyDown(KeyboardEventArgs e)
-    {
-        if (e.Key == "Home")
-        {
-            await InvokeReaderAsync("firstEpubPage");
-        }
-        else if (e.Key == "ArrowLeft")
-        {
-            await InvokeReaderAsync("prevPage");
-        }
-        else if (e.Key == "ArrowRight")
-        {
-            await InvokeReaderAsync("nextPage");
-        }
-    }
-
-    private async Task HandlePdfKeyDown(KeyboardEventArgs e)
-    {
-        if (e.Key == "Home")
-        {
-            await InvokeReaderAsync("gotoPdfPage", 1);
-        }
-        else if (e.Key is "ArrowLeft" or "PageUp")
-        {
-            await InvokeReaderAsync("prevPdfPage");
-        }
-        else if (e.Key is "ArrowRight" or "PageDown")
-        {
-            await InvokeReaderAsync("nextPdfPage");
         }
     }
 
@@ -694,9 +687,10 @@ public partial class Reader : ComponentBase
     {
         try
         {
-            await JS.InvokeVoidAsync(
-                "shelfwardenReader.setBookmarks",
-                bookmarks.Select(b => new { id = b.Id, location = b.Location, page = b.PageNumber }).ToArray());
+            // Cast so the array is one argument. A bare array matches InvokeVoidAsync's params
+            // object[] and would be expanded into one argument per bookmark.
+            object spots = bookmarks.Select(b => new { id = b.Id, location = b.Location, page = b.PageNumber }).ToArray();
+            await JS.InvokeVoidAsync("shelfwardenReader.setBookmarks", spots);
         }
         catch (JSDisconnectedException) { }
     }
@@ -705,9 +699,8 @@ public partial class Reader : ComponentBase
     {
         try
         {
-            await JS.InvokeVoidAsync(
-                "shelfwardenReader.setHighlights",
-                highlights.Select(h => new { id = h.Id, location = h.Location, page = h.PageNumber, text = h.Text }).ToArray());
+            object marks = highlights.Select(h => new { id = h.Id, location = h.Location, page = h.PageNumber, text = h.Text }).ToArray();
+            await JS.InvokeVoidAsync("shelfwardenReader.setHighlights", marks);
         }
         catch (JSDisconnectedException) { }
     }
@@ -722,7 +715,7 @@ public partial class Reader : ComponentBase
                 return;
             }
 
-            pageTheme = prefs.Theme is "sepia" or "dark" ? prefs.Theme : "light";
+            pageTheme = prefs.Theme == "dark" ? "dark" : "light";
             typeSize = Math.Clamp(prefs.FontScale * 100, 70, 220);
             marginPx = Math.Clamp(prefs.Margin, 8, 110);
             lineHeight = Math.Clamp(prefs.LineHeight, 1.2, 2.2);
@@ -805,12 +798,6 @@ public partial class Reader : ComponentBase
     private async Task StepFill(int delta)
     {
         pageFill = Math.Clamp(pageFill + delta, 55, 100);
-        await PushPrefsAsync();
-    }
-
-    private async Task SetThemeAsync(string theme)
-    {
-        pageTheme = theme;
         await PushPrefsAsync();
     }
 

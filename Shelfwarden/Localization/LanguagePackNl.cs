@@ -565,7 +565,7 @@ public sealed class LanguagePackNl : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Inhoud, bladwijzers en passages",
         [ShelfwardenStrings.Reader.Contents] = "Inhoud",
         [ShelfwardenStrings.Reader.Passages] = "Passages",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Lezen",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Instellingen",
         [ShelfwardenStrings.Reader.TypeSize] = "Lettergrootte",
         [ShelfwardenStrings.Reader.PageColor] = "Paginakleur",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papier",

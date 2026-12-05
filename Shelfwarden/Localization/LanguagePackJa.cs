@@ -565,7 +565,7 @@ public sealed class LanguagePackJa : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "目次、しおり、引用",
         [ShelfwardenStrings.Reader.Contents] = "目次",
         [ShelfwardenStrings.Reader.Passages] = "引用",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "読書",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "設定",
         [ShelfwardenStrings.Reader.TypeSize] = "文字サイズ",
         [ShelfwardenStrings.Reader.PageColor] = "ページの色",
         [ShelfwardenStrings.Reader.ThemePaper] = "紙",

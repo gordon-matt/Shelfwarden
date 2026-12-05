@@ -565,7 +565,7 @@ public sealed class LanguagePackIt : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Indice, segnalibri e passi",
         [ShelfwardenStrings.Reader.Contents] = "Indice",
         [ShelfwardenStrings.Reader.Passages] = "Passi",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Lettura",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Impostazioni",
         [ShelfwardenStrings.Reader.TypeSize] = "Corpo del testo",
         [ShelfwardenStrings.Reader.PageColor] = "Colore della pagina",
         [ShelfwardenStrings.Reader.ThemePaper] = "Carta",

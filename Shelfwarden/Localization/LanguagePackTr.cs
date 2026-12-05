@@ -565,7 +565,7 @@ public sealed class LanguagePackTr : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "İçindekiler, yer imleri ve pasajlar",
         [ShelfwardenStrings.Reader.Contents] = "İçindekiler",
         [ShelfwardenStrings.Reader.Passages] = "Pasajlar",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Okuma",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Ayarlar",
         [ShelfwardenStrings.Reader.TypeSize] = "Yazı boyutu",
         [ShelfwardenStrings.Reader.PageColor] = "Sayfa rengi",
         [ShelfwardenStrings.Reader.ThemePaper] = "Kâğıt",

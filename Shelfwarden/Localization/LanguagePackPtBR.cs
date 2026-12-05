@@ -565,7 +565,7 @@ public sealed class LanguagePackPtBR : ILanguagePack
         [ShelfwardenStrings.Reader.Panel] = "Sumário, marcadores e trechos",
         [ShelfwardenStrings.Reader.Contents] = "Sumário",
         [ShelfwardenStrings.Reader.Passages] = "Trechos",
-        [ShelfwardenStrings.Reader.ReadingSettings] = "Leitura",
+        [ShelfwardenStrings.Reader.ReadingSettings] = "Configurações",
         [ShelfwardenStrings.Reader.TypeSize] = "Tamanho do texto",
         [ShelfwardenStrings.Reader.PageColor] = "Cor da página",
         [ShelfwardenStrings.Reader.ThemePaper] = "Papel",
