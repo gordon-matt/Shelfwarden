@@ -1781,6 +1781,99 @@ public static class ShelfwardenStrings
         /// <summary>Catalog key <c>Shelfwarden/Reader.Saved</c>.</summary>
         public const string Saved = Prefix + "Reader.Saved";
 
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Library</c>.</summary>
+        public const string Library = Prefix + "Reader.Library";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Panel</c>.</summary>
+        public const string Panel = Prefix + "Reader.Panel";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Contents</c>.</summary>
+        public const string Contents = Prefix + "Reader.Contents";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Passages</c>.</summary>
+        public const string Passages = Prefix + "Reader.Passages";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ReadingSettings</c>.</summary>
+        public const string ReadingSettings = Prefix + "Reader.ReadingSettings";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.TypeSize</c>.</summary>
+        public const string TypeSize = Prefix + "Reader.TypeSize";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.PageColor</c>.</summary>
+        public const string PageColor = Prefix + "Reader.PageColor";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ThemePaper</c>.</summary>
+        public const string ThemePaper = Prefix + "Reader.ThemePaper";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ThemeSepia</c>.</summary>
+        public const string ThemeSepia = Prefix + "Reader.ThemeSepia";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ThemeDark</c>.</summary>
+        public const string ThemeDark = Prefix + "Reader.ThemeDark";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Margins</c>.</summary>
+        public const string Margins = Prefix + "Reader.Margins";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.More</c>.</summary>
+        public const string More = Prefix + "Reader.More";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.LineSpacing</c>.</summary>
+        public const string LineSpacing = Prefix + "Reader.LineSpacing";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.PageSize</c>.</summary>
+        public const string PageSize = Prefix + "Reader.PageSize";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.TwoPages</c>.</summary>
+        public const string TwoPages = Prefix + "Reader.TwoPages";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Scroll</c>.</summary>
+        public const string Scroll = Prefix + "Reader.Scroll";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Justify</c>.</summary>
+        public const string Justify = Prefix + "Reader.Justify";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Hyphenate</c>.</summary>
+        public const string Hyphenate = Prefix + "Reader.Hyphenate";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.NoContents</c>.</summary>
+        public const string NoContents = Prefix + "Reader.NoContents";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.NoPassages</c>.</summary>
+        public const string NoPassages = Prefix + "Reader.NoPassages";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Highlight</c>.</summary>
+        public const string Highlight = Prefix + "Reader.Highlight";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.DeleteHighlight</c>.</summary>
+        public const string DeleteHighlight = Prefix + "Reader.DeleteHighlight";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.GoTo</c>.</summary>
+        public const string GoTo = Prefix + "Reader.GoTo";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportAll</c>.</summary>
+        public const string ExportAll = Prefix + "Reader.ExportAll";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.EditNote</c>.</summary>
+        public const string EditNote = Prefix + "Reader.EditNote";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.PassageNote</c>.</summary>
+        public const string PassageNote = Prefix + "Reader.PassageNote";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.BookmarkPage</c>.</summary>
+        public const string BookmarkPage = Prefix + "Reader.BookmarkPage";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.RemoveBookmark</c>.</summary>
+        public const string RemoveBookmark = Prefix + "Reader.RemoveBookmark";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.CouldNotHighlight</c>.</summary>
+        public const string CouldNotHighlight = Prefix + "Reader.CouldNotHighlight";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Copied</c>.</summary>
+        public const string Copied = Prefix + "Reader.Copied";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportHeading</c>.</summary>
+        public const string ExportHeading = Prefix + "Reader.ExportHeading";
+
     }
 
     /// <summary>Keys for BookEdit text.</summary>

@@ -16,7 +16,7 @@ namespace Shelfwarden.Data.MySql.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.7")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("ApplicationRoleApplicationUser", b =>
@@ -708,8 +708,18 @@ namespace Shelfwarden.Data.MySql.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("varchar(512)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Excerpt")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("varchar(512)");
 
                     b.Property<string>("Location")
                         .HasMaxLength(1024)
@@ -831,6 +841,55 @@ namespace Shelfwarden.Data.MySql.Migrations
                         .IsUnique();
 
                     b.ToTable("Genres", (string)null);
+                });
+
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("varchar(512)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(2048)
+                        .HasColumnType("varchar(2048)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(2048)
+                        .IsUnicode(true)
+                        .HasColumnType("varchar(2048)");
+
+                    b.Property<int?>("PageNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .IsUnicode(true)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("varchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId");
+
+                    b.HasIndex("UserId", "BookId");
+
+                    b.ToTable("Highlights", (string)null);
                 });
 
             modelBuilder.Entity("Shelfwarden.Data.Entities.OpdsCredential", b =>
@@ -1566,6 +1625,17 @@ namespace Shelfwarden.Data.MySql.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.HasOne("Shelfwarden.Data.Entities.Book", "Book")
+                        .WithMany("Highlights")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("Shelfwarden.Data.Entities.ReadingList", b =>
                 {
                     b.HasOne("Shelfwarden.Data.Entities.Universe", "Universe")
@@ -1734,6 +1804,8 @@ namespace Shelfwarden.Data.MySql.Migrations
                     b.Navigation("Bookmarks");
 
                     b.Navigation("CollectionBooks");
+
+                    b.Navigation("Highlights");
 
                     b.Navigation("ReadingListItems");
 

@@ -18,7 +18,7 @@ namespace Shelfwarden.Data.Npgsql.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("app")
-                .HasAnnotation("ProductVersion", "10.0.7")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -740,8 +740,18 @@ namespace Shelfwarden.Data.Npgsql.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("character varying(512)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Excerpt")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("character varying(512)");
 
                     b.Property<string>("Location")
                         .HasMaxLength(1024)
@@ -869,6 +879,57 @@ namespace Shelfwarden.Data.Npgsql.Migrations
                         .IsUnique();
 
                     b.ToTable("Genres", "app");
+                });
+
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(2048)
+                        .IsUnicode(true)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<int?>("PageNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .IsUnicode(true)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId");
+
+                    b.HasIndex("UserId", "BookId");
+
+                    b.ToTable("Highlights", "app");
                 });
 
             modelBuilder.Entity("Shelfwarden.Data.Entities.OpdsCredential", b =>
@@ -1632,6 +1693,17 @@ namespace Shelfwarden.Data.Npgsql.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.HasOne("Shelfwarden.Data.Entities.Book", "Book")
+                        .WithMany("Highlights")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("Shelfwarden.Data.Entities.ReadingList", b =>
                 {
                     b.HasOne("Shelfwarden.Data.Entities.Universe", "Universe")
@@ -1800,6 +1872,8 @@ namespace Shelfwarden.Data.Npgsql.Migrations
                     b.Navigation("Bookmarks");
 
                     b.Navigation("CollectionBooks");
+
+                    b.Navigation("Highlights");
 
                     b.Navigation("ReadingListItems");
 

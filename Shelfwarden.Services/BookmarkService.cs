@@ -59,6 +59,8 @@ public class BookmarkService(
             PageNumber = request.PageNumber,
             Location = string.IsNullOrWhiteSpace(request.Location) ? null : request.Location,
             Note = string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim(),
+            Excerpt = Clean(request.Excerpt, 512),
+            Chapter = Clean(request.Chapter, 512),
             CreatedAt = DateTime.UtcNow,
         });
 
@@ -122,5 +124,16 @@ public class BookmarkService(
     }
 
     private static BookmarkDto Map(Bookmark b) => new(
-        b.Id, b.BookId, b.Title, b.PageNumber, b.Location, b.Note, b.CreatedAt);
+        b.Id, b.BookId, b.Title, b.PageNumber, b.Location, b.Note, b.CreatedAt, b.Excerpt, b.Chapter);
+
+    private static string? Clean(string? value, int max)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        string trimmed = value.Trim();
+        return trimmed.Length <= max ? trimmed : trimmed[..max];
+    }
 }

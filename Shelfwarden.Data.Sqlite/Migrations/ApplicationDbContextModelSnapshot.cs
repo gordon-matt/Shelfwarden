@@ -17,7 +17,7 @@ namespace Shelfwarden.Data.Sqlite.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("app")
-                .HasAnnotation("ProductVersion", "10.0.7");
+                .HasAnnotation("ProductVersion", "10.0.14");
 
             modelBuilder.Entity("ApplicationRoleApplicationUser", b =>
                 {
@@ -708,7 +708,17 @@ namespace Shelfwarden.Data.Sqlite.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Excerpt")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Location")
@@ -831,6 +841,55 @@ namespace Shelfwarden.Data.Sqlite.Migrations
                         .IsUnique();
 
                     b.ToTable("Genres", "app");
+                });
+
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Chapter")
+                        .HasMaxLength(512)
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(2048)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(2048)
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PageNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .IsUnicode(true)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId");
+
+                    b.HasIndex("UserId", "BookId");
+
+                    b.ToTable("Highlights", "app");
                 });
 
             modelBuilder.Entity("Shelfwarden.Data.Entities.OpdsCredential", b =>
@@ -1566,6 +1625,17 @@ namespace Shelfwarden.Data.Sqlite.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("Shelfwarden.Data.Entities.Highlight", b =>
+                {
+                    b.HasOne("Shelfwarden.Data.Entities.Book", "Book")
+                        .WithMany("Highlights")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("Shelfwarden.Data.Entities.ReadingList", b =>
                 {
                     b.HasOne("Shelfwarden.Data.Entities.Universe", "Universe")
@@ -1734,6 +1804,8 @@ namespace Shelfwarden.Data.Sqlite.Migrations
                     b.Navigation("Bookmarks");
 
                     b.Navigation("CollectionBooks");
+
+                    b.Navigation("Highlights");
 
                     b.Navigation("ReadingListItems");
 

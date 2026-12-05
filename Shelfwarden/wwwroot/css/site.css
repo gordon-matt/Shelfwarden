@@ -529,70 +529,194 @@ a.stat-card-link {
 
 /* ──────────────────────────────────────────────────────────────────────────
    Reader (epub.js / pdf.js host)
+   The desk, paper, and quiet chrome follow the same idea as a dedicated
+   reading room: the book sits on a coloured ground, and contents, bookmarks,
+   and passages share one drawer.
    ────────────────────────────────────────────────────────────────────────── */
 
 .reader-shell {
+    --reader-desk: #e6e0d4;
+    --reader-paper: #f7f6f3;
+    --reader-ink: #1c1917;
+    --reader-dim: #6f675e;
+    --reader-rule: rgba(58, 46, 31, 0.14);
+    --reader-accent: #8a2b27;
+    --reader-gilt: #96762a;
+    --reader-raise: #fffdf9;
+    --reader-fill: 94%;
+    --reader-margin: 48px;
     position: fixed;
     inset: 0;
     height: 100dvh;
-    background-color: var(--bs-body-bg);
+    background-color: var(--reader-desk);
+    color: var(--reader-ink);
     display: flex;
     flex-direction: column;
     z-index: 1050;
     overflow: hidden;
+    font-size: 16px;
+}
+
+.reader-theme-sepia .reader-shell {
+    --reader-desk: #d4c4a8;
+    --reader-paper: #f3ead7;
+    --reader-ink: #3a2e1f;
+    --reader-dim: #7a6a56;
+    --reader-rule: rgba(58, 46, 31, 0.16);
+    --reader-raise: #f8f1e4;
+}
+
+.reader-dark .reader-shell,
+.reader-theme-dark .reader-shell {
+    --reader-desk: #0d0a09;
+    --reader-paper: #191412;
+    --reader-ink: #ded5c8;
+    --reader-dim: #948a7c;
+    --reader-rule: rgba(222, 213, 200, 0.14);
+    --reader-accent: #e07a74;
+    --reader-gilt: #c0a057;
+    --reader-raise: #221c19;
 }
 
 .reader-topbar,
-.reader-toolbar {
+.reader-bottombar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    flex-shrink: 0;
-    padding: 0.6rem 1rem;
-    background-color: var(--bs-tertiary-bg);
-    border-bottom: 1px solid var(--bs-border-color);
-    position: relative;
-    z-index: 3;
+    gap: 2px;
+    color: var(--reader-dim);
     touch-action: manipulation;
+    pointer-events: none;
 }
 
-    .reader-topbar .reader-title {
-        flex: 1 1 auto;
-        min-width: 0;
-        font-weight: 600;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-.reader-zoom-group {
-    flex-shrink: 0;
+.reader-topbar {
+    top: 0;
+    padding: 6px 8px 10px;
+    background: linear-gradient(var(--reader-desk) 70%, transparent);
 }
 
-/* Toolbar + optional bookmarks sidebar + document viewport (only the inner format host scales). */
+.reader-bottombar {
+    bottom: 0;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 18px 12px;
+    font-size: 13.5px;
+    background: linear-gradient(transparent, var(--reader-desk) 46%);
+}
+
+.reader-topbar > *,
+.reader-bottombar > * {
+    pointer-events: auto;
+}
+
+.reader-back,
+.reader-iconbtn,
+.reader-textbtn,
+.reader-save,
+.reader-more,
+.reader-toc-item,
+.reader-entry-actions button,
+.reader-swatches button,
+.reader-stepper button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.reader-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    padding: 0 10px 0 4px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--reader-ink);
+    flex: none;
+}
+
+.reader-back span {
+    font-size: 15.5px;
+}
+
+.reader-iconbtn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    color: var(--reader-ink);
+    flex: none;
+}
+
+.reader-back:hover,
+.reader-iconbtn:hover,
+.reader-textbtn:hover,
+.reader-entry-actions button:hover,
+.reader-toc-item:hover {
+    background: rgba(58, 46, 31, 0.06);
+}
+
+.reader-dark .reader-back:hover,
+.reader-dark .reader-iconbtn:hover,
+.reader-dark .reader-textbtn:hover,
+.reader-dark .reader-entry-actions button:hover,
+.reader-dark .reader-toc-item:hover {
+    background: rgba(222, 213, 200, 0.08);
+}
+
+.reader-iconbtn.is-on {
+    color: var(--reader-gilt);
+}
+
+.reader-aa {
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.reader-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+.reader-chapter {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-style: italic;
+}
+
+.reader-progress {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
 .reader-main {
     flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
     position: relative;
     z-index: 1;
-}
-
-.reader-sidebar {
-    flex: 0 0 340px;
-    width: 340px;
-    max-width: min(340px, 42vw);
-    min-width: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 0.75rem;
-    background-color: var(--bs-body-bg);
-    border-right: 1px solid var(--bs-border-color);
-    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
-    touch-action: manipulation;
 }
 
 .reader-document-viewport {
@@ -601,14 +725,15 @@ a.stat-card-link {
     min-height: 0;
     position: relative;
     overflow: hidden;
-    background-color: var(--bs-tertiary-bg);
-    touch-action: pan-x pan-y;
+    background: var(--reader-desk);
 }
 
-/* Single non-chrome layer; scrolling happens inside the PDF pane or EPUB iframe — not here. */
 .reader-document-content {
     position: absolute;
     inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 52px clamp(14px, 4vw, 60px) 46px;
     overflow: hidden;
 }
 
@@ -616,145 +741,577 @@ a.stat-card-link {
     height: 100%;
     overflow: auto;
     padding: 1rem;
-}
-
-.reader-format-host {
-    position: absolute;
-    inset: 0;
+    background: var(--reader-paper);
 }
 
 #epub-viewer {
+    position: relative;
+    width: var(--reader-fill);
+    height: var(--reader-fill);
+    max-width: 72rem;
+    background: var(--reader-paper);
+    border-radius: 2px;
+    box-shadow: 0 1px 1px rgba(58, 46, 31, 0.16), 0 18px 40px -16px rgba(58, 46, 31, 0.28);
+    overflow: hidden;
     outline: none;
-    touch-action: pan-x pan-y;
+}
+
+.reader-shell.reader-spread #epub-viewer {
+    max-width: 88rem;
+}
+
+.reader-shell.reader-spread #epub-viewer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(90deg, transparent, rgba(58, 46, 31, 0.12) 46%, rgba(58, 46, 31, 0.12) 54%, transparent);
+}
+
+.reader-shell.reader-scroll #epub-viewer {
+    width: min(46rem, var(--reader-fill));
+    height: 100%;
+    max-width: none;
+}
+
+.reader-shell.reader-scroll #epub-viewer::after {
+    display: none;
 }
 
 #pdf-viewer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: var(--bs-tertiary-bg);
-    padding: 1rem 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 3.2rem 0 2.4rem;
     outline: none;
     touch-action: pan-x pan-y;
-    /* pinch-zoom is handled entirely by JS (attachDocumentZoomInteraction).
-       Leaving it out prevents the browser's native viewport zoom from fighting
-       our custom scale logic and causing double-zoom or scroll interference. */
 }
 
-    /* Inner wrapper scaled via CSS transform during pinch for a flicker-free preview.
-       transform-origin is set via JS so the scale appears to originate from the top. */
-    #pdf-viewer .pdf-pages-wrapper {
-        width: 100%;
-    }
+#pdf-viewer .pdf-pages-wrapper {
+    width: 100%;
+}
 
-    #pdf-viewer .pdf-page {
-        margin: 0 auto 1rem auto;
-        background-color: var(--bs-body-bg);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-        display: block;
-        width: fit-content;
-        position: relative;
-    }
+#pdf-viewer .pdf-page {
+    margin: 0 auto 1rem auto;
+    background-color: var(--reader-paper);
+    box-shadow: 0 1px 1px rgba(58, 46, 31, 0.16), 0 14px 32px -16px rgba(58, 46, 31, 0.28);
+    display: block;
+    width: fit-content;
+    position: relative;
+}
 
-    /* Sharp rendering: display size matches the bitmap written by pdf.js (no CSS downscale). */
-    #pdf-viewer .pdf-page canvas {
-        display: block;
-        height: auto;
-        background-color: white;
-    }
+#pdf-viewer .pdf-page canvas {
+    display: block;
+    height: auto;
+    background-color: white;
+}
 
-    #pdf-viewer .pdf-page-label {
-        position: absolute;
-        bottom: 0.25rem;
-        right: 0.5rem;
-        background-color: rgba(0, 0, 0, 0.55);
-        color: white;
-        font-size: 0.75rem;
-        padding: 0.1rem 0.4rem;
-        border-radius: var(--bs-border-radius-sm);
-        opacity: 0;
-        transition: opacity 150ms ease;
-        pointer-events: none;
-    }
+#pdf-viewer .pdf-text-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    line-height: 1;
+    z-index: 2;
+}
 
-    #pdf-viewer .pdf-page:hover .pdf-page-label {
-        opacity: 1;
-    }
+#pdf-viewer .pdf-text-layer span {
+    position: absolute;
+    color: transparent;
+    white-space: pre;
+    transform-origin: 0 0;
+    cursor: text;
+}
 
-.reader-bottombar {
+#pdf-viewer .pdf-text-layer ::selection {
+    background: rgba(168, 134, 47, 0.35);
+}
+
+#pdf-viewer .pdf-text-layer mark {
+    background: rgba(196, 154, 42, 0.45);
+    color: transparent;
+}
+
+#pdf-viewer .pdf-page-label {
+    position: absolute;
+    bottom: 0.25rem;
+    right: 0.5rem;
+    z-index: 3;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 150ms ease;
+    pointer-events: none;
+}
+
+#pdf-viewer .pdf-page:hover .pdf-page-label {
+    opacity: 1;
+}
+
+.reader-ribbon {
+    position: absolute;
+    top: 0;
+    right: clamp(18px, 8%, 72px);
+    width: 22px;
+    height: 0;
+    z-index: 16;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: linear-gradient(96deg, #7d6222, var(--reader-gilt) 38%, #7d6222);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reader-ribbon.on {
+    height: 62px;
+}
+
+.reader-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border: 0;
+    padding: 0;
+    background: rgba(18, 13, 11, 0.42);
+    cursor: default;
+}
+
+.reader-panel,
+.reader-settings,
+.reader-note-dialog {
+    position: absolute;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    background: var(--reader-paper);
+    color: var(--reader-ink);
+    box-shadow: 0 1px 2px rgba(58, 46, 31, 0.12), 0 12px 36px rgba(58, 46, 31, 0.18);
+}
+
+.reader-panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(400px, 100%);
+    border-left: 1px solid var(--reader-rule);
+}
+
+.reader-settings,
+.reader-note-dialog {
+    z-index: 50;
+    top: 58px;
+    right: 16px;
+    width: min(380px, calc(100% - 32px));
+    max-height: min(84vh, 720px);
+    border: 1px solid var(--reader-rule);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.reader-note-dialog {
+    z-index: 60;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(440px, calc(100% - 32px));
+}
+
+.reader-panel-head {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-    padding: 0.5rem 1rem;
-    background-color: var(--bs-tertiary-bg);
-    border-top: 1px solid var(--bs-border-color);
-    font-size: 0.85rem;
-    touch-action: manipulation;
+    gap: 8px;
+    flex: none;
+    padding: 12px 8px 10px 18px;
+    border-bottom: 1px solid var(--reader-rule);
 }
 
-/* Reader-only dark mode (independent of the app Bootswatch theme). The `reader-dark` class lives on
-   <html> (set pre-paint by theme-init.js) so the reader renders in the right mode on first paint —
-   no light-then-dark flash — and Blazor never has to toggle it. */
-.reader-dark .reader-shell {
-    --reader-chrome-bg: #1c1c1e;
-    --reader-chrome-border: #3a3a3c;
-    --reader-viewport-bg: #0d0d0d;
-    background-color: var(--reader-viewport-bg);
-    color: #e5e5ea;
+.reader-panel-head h2 {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 19px;
+    font-weight: 600;
 }
 
-    .reader-dark .reader-topbar,
-    .reader-dark .reader-bottombar {
-        background-color: var(--reader-chrome-bg);
-        border-color: var(--reader-chrome-border);
-        color: #e5e5ea;
-    }
+.reader-textbtn,
+.reader-save {
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
 
-    .reader-dark .reader-sidebar {
-        background-color: var(--reader-chrome-bg);
-        border-color: var(--reader-chrome-border);
-        color: #e5e5ea;
-    }
+.reader-save {
+    background: var(--reader-accent);
+    color: #fbf7f2;
+}
 
-    .reader-dark .reader-document-viewport,
-    .reader-dark #pdf-viewer {
-        background-color: var(--reader-viewport-bg);
-    }
+.reader-tabs {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--reader-rule);
+}
 
-    .reader-dark .reader-title .text-secondary {
-        color: #aeaeb2 !important;
-    }
+.reader-tabs button {
+    padding: 11px 12px 9px;
+    font-size: 16px;
+    color: var(--reader-dim);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+}
 
-    .reader-dark .reader-shell .btn-outline-secondary {
-        --bs-btn-color: #e5e5ea;
-        --bs-btn-border-color: #48484a;
-        --bs-btn-hover-color: #fff;
-        --bs-btn-hover-bg: #48484a;
-        --bs-btn-hover-border-color: #636366;
-        --bs-btn-active-bg: #636366;
-        --bs-btn-active-border-color: #636366;
-    }
+.reader-tabs button.is-on {
+    color: var(--reader-ink);
+    border-bottom-color: var(--reader-accent);
+}
 
-/* Dark-mode toggle button in the reader toolbar: which icon shows and whether it looks "active"
-   is derived purely from the `.reader-dark` ancestor class (see above) instead of a Blazor bool,
-   so toggling never needs a JS round-trip + component re-render — see Reader.razor. */
-.reader-dark-toggle-icon-on {
+.reader-tab-count {
+    margin-left: 4px;
+    font-size: 13px;
+    color: var(--reader-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-panel-body,
+.reader-settings-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.reader-panel-body {
+    padding: 6px 0 24px;
+}
+
+.reader-settings-body {
+    padding: 8px 18px 18px;
+}
+
+.reader-empty {
+    margin: 0;
+    padding: 18px;
+    color: var(--reader-dim);
+    font-size: 15px;
+}
+
+.reader-toc-item {
+    display: block;
+    width: 100%;
+    padding: 9px 18px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.35;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+}
+
+.reader-toc-item.depth-1 {
+    padding-left: 34px;
+    font-size: 15px;
+    color: var(--reader-dim);
+}
+
+.reader-toc-item.depth-2 {
+    padding-left: 50px;
+    font-size: 14.5px;
+    color: var(--reader-dim);
+}
+
+.reader-toc-item.is-here {
+    border-left-color: var(--reader-accent);
+    color: var(--reader-accent);
+}
+
+.reader-entry {
+    padding: 14px 16px 12px 18px;
+    border-bottom: 1px solid var(--reader-rule);
+}
+
+.reader-quote {
+    margin: 0 0 7px;
+    padding-left: 12px;
+    border-left: 2px solid var(--reader-accent);
+    font-size: 16.5px;
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.reader-entry.is-mark .reader-quote {
+    border-left-color: var(--reader-gilt);
+    color: var(--reader-dim);
+    font-style: italic;
+    -webkit-line-clamp: 2;
+}
+
+.reader-note,
+.reader-meta {
+    margin: 0 0 6px 14px;
+    color: var(--reader-dim);
+    font-size: 14px;
+}
+
+.reader-note {
+    font-style: italic;
+}
+
+.reader-meta {
+    font-size: 13.5px;
+}
+
+.reader-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-left: 14px;
+}
+
+.reader-entry-actions button {
+    padding: 2px 0;
+    font-size: 13.5px;
+    color: var(--reader-dim);
+}
+
+.reader-setting {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--reader-rule);
+}
+
+.reader-setting-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.reader-setting-label span:last-child {
+    color: var(--reader-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-stepper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reader-stepper button {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.reader-stepper input[type="range"] {
+    flex: 1;
+    accent-color: var(--reader-gilt);
+}
+
+.reader-swatches {
+    display: flex;
+    gap: 14px;
+}
+
+.reader-swatches button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.reader-swatches button[aria-pressed="true"] {
+    outline: 2px solid var(--reader-accent);
+    outline-offset: 3px;
+}
+
+.swatch-paper { background: #f7f6f3; }
+.swatch-sepia { background: #efe3cc; }
+.swatch-dark { background: #191412; }
+
+.reader-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--reader-rule);
+}
+
+.reader-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--reader-rule);
+    font-size: 15px;
+}
+
+.reader-note-quote {
+    margin: 0 0 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--reader-accent);
+    color: var(--reader-dim);
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+}
+
+.reader-note-input {
+    width: 100%;
+    min-height: 96px;
+    padding: 8px 10px;
+    border: 1px solid var(--reader-rule);
+    border-radius: 6px;
+    background: var(--reader-raise);
+    color: var(--reader-ink);
+    font: inherit;
+    resize: vertical;
+}
+
+.reader-note-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--reader-rule);
+}
+
+.reader-selbar {
+    position: fixed;
+    z-index: 2000;
     display: none;
+    background: var(--reader-raise, #fffdf9);
+    color: var(--reader-ink, #1c1917);
+    border: 1px solid rgba(58, 46, 31, 0.16);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(58, 46, 31, 0.18);
+    overflow: hidden;
 }
 
-.reader-dark .reader-dark-toggle-icon-off {
-    display: none;
+.reader-selbar.on {
+    display: flex;
 }
 
-.reader-dark .reader-dark-toggle-icon-on {
-    display: inline;
+.reader-selbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 64px;
+    padding: 8px 12px 7px;
+    border: 0;
+    border-left: 1px solid rgba(58, 46, 31, 0.12);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
 }
 
-.reader-dark .reader-dark-toggle {
-    color: var(--bs-btn-hover-color, #fff);
-    background-color: var(--bs-btn-active-bg, #636366);
-    border-color: var(--bs-btn-active-border-color, #636366);
+.reader-selbar button:first-child {
+    border-left: 0;
+}
+
+.reader-selbar button:hover {
+    background: rgba(58, 46, 31, 0.06);
+}
+
+.reader-selbar button.is-danger {
+    color: #8a2b27;
+}
+
+.reader-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 2100;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #221c19;
+    color: #f4ead7;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.reader-toast.on {
+    opacity: 1;
+}
+
+.passage-quote {
+    margin: 0 0 0.35rem;
+    padding-left: 0.8rem;
+    border-left: 3px solid #8a2b27;
+}
+
+@media (max-width: 760px), (max-height: 520px) {
+    .reader-document-content {
+        padding: 0;
+    }
+
+    #epub-viewer,
+    .reader-shell.reader-scroll #epub-viewer,
+    .reader-shell.reader-spread #epub-viewer {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .reader-shell.reader-spread #epub-viewer::after {
+        display: none;
+    }
+
+    .reader-back span {
+        display: none;
+    }
+
+    .reader-panel {
+        top: auto;
+        left: 0;
+        width: 100%;
+        height: 86vh;
+        border-left: 0;
+        border-top: 1px solid var(--reader-rule);
+        border-radius: 10px 10px 0 0;
+    }
+
+    .reader-settings {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        max-height: 90vh;
+        border-radius: 10px 10px 0 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+    }
 }
 
 /* Star rating widget (Components/Shared/StarRating.razor). Amber uses the theme's warning colour so

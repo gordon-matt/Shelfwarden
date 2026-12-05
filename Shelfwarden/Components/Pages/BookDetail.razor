@@ -3,6 +3,7 @@
 @implements IAsyncDisposable
 @inject IBookService BookService
 @inject IBookmarkService BookmarkService
+@inject IHighlightService HighlightService
 @inject IBookUserService BookUserService
 @inject IAudiobookService AudiobookService
 @inject IAdditionalContentService ContentService
@@ -166,6 +167,16 @@ else
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
+                    <button class="nav-link @(activeTab == DetailTab.Passages ? "active" : null)" type="button"
+                            @onclick="() => activeTab = DetailTab.Passages">
+                        <i class="bi bi-highlighter"></i> @L[ShelfwardenStrings.Reader.Passages]
+                        @if (highlights.Count > 0)
+                        {
+                            <span class="badge text-bg-secondary ms-1">@highlights.Count</span>
+                        }
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
                     <button class="nav-link @(activeTab == DetailTab.Notes ? "active" : null)" type="button"
                             @onclick="() => activeTab = DetailTab.Notes">
                         <i class="bi bi-journal-text"></i> @L[ShelfwardenStrings.Common.Notes]
@@ -201,7 +212,7 @@ else
                                         <button class="accordion-button @(isOpen ? null : "collapsed")" type="button"
                                                 @onclick="() => ToggleBookmark(bm)">
                                             <span class="d-flex flex-column text-start">
-                                                <span class="fw-semibold">@(bm.Title ?? DefaultBookmarkTitle(bm))</span>
+                                                <span class="fw-semibold">@(string.IsNullOrWhiteSpace(bm.Excerpt) ? (bm.Title ?? DefaultBookmarkTitle(bm)) : bm.Excerpt)</span>
                                                 <span class="text-secondary small">
                                                     @bm.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
                                                     @if (bm.PageNumber.HasValue)
@@ -224,7 +235,7 @@ else
                                                             @onclick="() => SaveBookmarkNoteAsync(bm)">
                                                         <i class="bi bi-save"></i> @L[ShelfwardenStrings.BookDetail.SaveNote]
                                                     </button>
-                                                    <a class="btn btn-sm btn-outline-secondary" href="@($"read/{book.Id}")">
+                                                    <a class="btn btn-sm btn-outline-secondary" href="@BookmarkHref(bm)">
                                                         <i class="bi bi-box-arrow-up-right"></i> @L[ShelfwardenStrings.BookDetail.Open]
                                                     </a>
                                                     <button class="btn btn-sm btn-outline-danger ms-auto"
@@ -242,6 +253,42 @@ else
                                 </div>
                             }
                         </div>
+                    }
+                }
+                else if (activeTab == DetailTab.Passages)
+                {
+                    @if (highlights.Count == 0)
+                    {
+                        <p class="text-secondary mb-0">@L[ShelfwardenStrings.Reader.NoPassages]</p>
+                    }
+                    else
+                    {
+                        @foreach (var passage in highlights)
+                        {
+                            <article class="border-bottom py-3">
+                                <blockquote class="passage-quote">@passage.Text</blockquote>
+                                @if (!string.IsNullOrWhiteSpace(passage.Note))
+                                {
+                                    <p class="text-secondary fst-italic mb-1">@passage.Note</p>
+                                }
+                                <div class="d-flex align-items-center gap-2">
+                                    @if (!string.IsNullOrWhiteSpace(passage.Chapter))
+                                    {
+                                        <span class="text-secondary small me-auto">@passage.Chapter</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="me-auto"></span>
+                                    }
+                                    <a class="btn btn-sm btn-outline-secondary" href="@HighlightHref(passage)">
+                                        <i class="bi bi-box-arrow-up-right"></i> @L[ShelfwardenStrings.BookDetail.Open]
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" @onclick="() => RemoveHighlightAsync(passage)">
+                                        <i class="bi bi-trash"></i> @L[ShelfwardenStrings.Common.Remove]
+                                    </button>
+                                </div>
+                            </article>
+                        }
                     }
                 }
                 else

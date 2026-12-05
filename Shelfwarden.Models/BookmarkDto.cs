@@ -10,6 +10,8 @@ namespace Shelfwarden.Models;
 /// <param name="Location">EPUB position, or <see langword="null"/> for a PDF.</param>
 /// <param name="Note">Note, or <see langword="null"/>.</param>
 /// <param name="CreatedAt">When the bookmark was saved, in UTC.</param>
+/// <param name="Excerpt">Quote from the page, or <see langword="null"/>.</param>
+/// <param name="Chapter">Chapter title, or <see langword="null"/>.</param>
 public record BookmarkDto(
     int Id,
     int BookId,
@@ -17,7 +19,9 @@ public record BookmarkDto(
     int? PageNumber,
     string? Location,
     string? Note,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    string? Excerpt = null,
+    string? Chapter = null);
 
 /// <summary>
 /// A bookmark the reader wants to save. Either <see cref="PageNumber"/> or <see cref="Location"/> is required.
@@ -39,6 +43,14 @@ public record CreateBookmarkRequest
     /// <summary>Note. Blank is stored as <see langword="null"/>.</summary>
     [StringLength(2048)]
     public string? Note { get; init; }
+
+    /// <summary>Quote from the page. Blank is stored as <see langword="null"/>.</summary>
+    [StringLength(512)]
+    public string? Excerpt { get; init; }
+
+    /// <summary>Chapter title. Blank is stored as <see langword="null"/>.</summary>
+    [StringLength(512)]
+    public string? Chapter { get; init; }
 }
 
 /// <summary>New title and note for an existing bookmark. The page and the location are not part of this request.</summary>

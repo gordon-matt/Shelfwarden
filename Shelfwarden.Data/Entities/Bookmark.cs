@@ -15,6 +15,12 @@ public class Bookmark : BaseEntity<int>
 
     public string? Note { get; set; }
 
+    /// <summary>Short quote from the page, shown in the reader drawer. Null on older bookmarks.</summary>
+    public string? Excerpt { get; set; }
+
+    /// <summary>Chapter title at the saved spot, when the book has one.</summary>
+    public string? Chapter { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public virtual Book Book { get; set; } = null!;
@@ -30,6 +36,8 @@ public class BookmarkMap : IEntityTypeConfiguration<Bookmark>
         builder.Property(m => m.Title).HasMaxLength(256).IsUnicode(true);
         builder.Property(m => m.Location).HasMaxLength(1024);
         builder.Property(m => m.Note).HasMaxLength(2048).IsUnicode(true);
+        builder.Property(m => m.Excerpt).HasMaxLength(512).IsUnicode(true);
+        builder.Property(m => m.Chapter).HasMaxLength(512).IsUnicode(true);
 
         builder.HasOne(m => m.Book)
             .WithMany(m => m.Bookmarks)

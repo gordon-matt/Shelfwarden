@@ -3,6 +3,7 @@ namespace Shelfwarden.Components.Pages;
 public partial class BookDetail : ComponentBase
 {
     private readonly List<BookmarkDto> bookmarks = [];
+    private readonly List<HighlightDto> highlights = [];
     private AudiobookDto? audiobook;
     private bool audiobookActionBusy;
     private bool audiobookSupported;
@@ -37,6 +38,7 @@ public partial class BookDetail : ComponentBase
     {
         Description,
         Bookmarks,
+        Passages,
         Notes,
     }
 
@@ -130,6 +132,7 @@ public partial class BookDetail : ComponentBase
         book = result.IsSuccess ? result.Value : null;
 
         bookmarks.Clear();
+        highlights.Clear();
         audiobook = null;
         showPlayer = false;
         audiobookSupported = false;
@@ -146,13 +149,19 @@ public partial class BookDetail : ComponentBase
         if (book is not null)
         {
             var bmTask = BookmarkService.ListAsync(Id);
+            var highlightTask = HighlightService.ListAsync(Id);
             var contentTask = ContentService.GetForBookAsync(Id);
             var bookUserTask = BookUserService.GetAsync(Id);
-            await Task.WhenAll(bmTask, contentTask, bookUserTask);
+            await Task.WhenAll(bmTask, highlightTask, contentTask, bookUserTask);
 
             if (bmTask.Result.IsSuccess)
             {
                 bookmarks.AddRange(bmTask.Result.Value);
+            }
+
+            if (highlightTask.Result.IsSuccess)
+            {
+                highlights.AddRange(highlightTask.Result.Value);
             }
 
             if (bookUserTask.Result.IsSuccess)
@@ -515,6 +524,46 @@ public partial class BookDetail : ComponentBase
         if (result.IsSuccess)
         {
             bookExtraContent = result.Value;
+        }
+    }
+
+    private string BookmarkHref(BookmarkDto bm)
+    {
+        if (!string.IsNullOrEmpty(bm.Location))
+        {
+            return $"read/{Id}?at={Uri.EscapeDataString(bm.Location)}";
+        }
+
+        if (bm.PageNumber.HasValue)
+        {
+            return $"read/{Id}?page={bm.PageNumber.Value}";
+        }
+
+        return $"read/{Id}";
+    }
+
+    private string HighlightHref(HighlightDto passage)
+    {
+        if (!string.IsNullOrEmpty(passage.Location)
+            && passage.Location.Contains("epubcfi", StringComparison.Ordinal))
+        {
+            return $"read/{Id}?at={Uri.EscapeDataString(passage.Location)}";
+        }
+
+        if (passage.PageNumber.HasValue)
+        {
+            return $"read/{Id}?page={passage.PageNumber.Value}";
+        }
+
+        return $"read/{Id}";
+    }
+
+    private async Task RemoveHighlightAsync(HighlightDto passage)
+    {
+        var result = await HighlightService.DeleteAsync(passage.Id);
+        if (result.IsSuccess)
+        {
+            highlights.Remove(passage);
         }
     }
 

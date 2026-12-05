@@ -67,6 +67,9 @@ public class Book : BaseEntity<int>
 
     public virtual ICollection<Bookmark> Bookmarks { get; set; } = [];
 
+    /// <summary>Passages the user has highlighted in this book.</summary>
+    public virtual ICollection<Highlight> Highlights { get; set; } = [];
+
     /// <summary>Per-user state (rating, notes) for this book.</summary>
     public virtual ICollection<BookUser> BookUsers { get; set; } = [];
 
