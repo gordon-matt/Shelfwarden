@@ -1,3 +1,4 @@
+@using System.Globalization
 @using System.Text.Json
 @using Microsoft.Extensions.Options
 @using Heroicsoft.NetForge.Abstractions.Theming
@@ -16,9 +17,12 @@
     string storageKey = Constants.ClientThemeLocalStorageKey;
     string defaultScheme = BootswatchThemes.IsDarkColorScheme(BootswatchThemes.Default) ? "dark" : "light";
     string darkThemesJson = JsonSerializer.Serialize(BootswatchThemes.DarkColorScheme.ToArray());
+    var uiCulture = CultureInfo.CurrentUICulture;
+    string documentLanguage = string.IsNullOrEmpty(uiCulture.Name) ? "en" : uiCulture.Name;
+    string documentDirection = uiCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
 }
 <!DOCTYPE html>
-<html lang="en" data-theme="@defaultScheme">
+<html lang="@documentLanguage" dir="@documentDirection" data-theme="@defaultScheme">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

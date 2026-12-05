@@ -231,7 +231,7 @@ else
                                 }
                             </div>
                             <div class="form-text">
-                                Adding a book only creates its universe membership — the book itself is untouched.
+                                @L[ShelfwardenStrings.UniversesPage.AddBookHint]
                             </div>
                         </div>
                     </div>
@@ -331,7 +331,7 @@ else
                         <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
                            href="@($"reading-lists/{l.Id}")">
                             <span>
-                                <span class="fw-semibold">@l.Name</span>
+                                <span class="fw-semibold">@OrderLabel(l.Name)</span>
                                 @if (!string.IsNullOrEmpty(l.Description))
                                 {
                                     <span class="text-body-secondary small d-block">@l.Description</span>

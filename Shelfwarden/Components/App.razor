@@ -1,4 +1,6 @@
-<ForgeHostPage Title="Shelfwarden" IconHref="img/Icon.png" AppStylesheet="@Assets["css/site.css"]">
+@using System.Globalization
+
+<ForgeHostPage Title="Shelfwarden" Language="@DocumentLanguage" Dir="@DocumentDirection" IconHref="img/Icon.png" AppStylesheet="@Assets["css/site.css"]">
     <AdditionalHead>
         <script src="@Assets["js/reader-init.js"]"></script>
         <link rel="stylesheet" href="@Assets["css/file-picker.css"]" />
@@ -12,3 +14,17 @@
         <script src="@Assets["js/chapterPicker.js"]"></script>
     </AdditionalBody>
 </ForgeHostPage>
+
+@code {
+    private static string DocumentLanguage
+    {
+        get
+        {
+            string name = CultureInfo.CurrentUICulture.Name;
+            return string.IsNullOrEmpty(name) ? "en" : name;
+        }
+    }
+
+    private static string DocumentDirection =>
+        CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+}

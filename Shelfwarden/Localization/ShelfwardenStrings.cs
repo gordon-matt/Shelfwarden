@@ -1237,6 +1237,12 @@ public static class ShelfwardenStrings
         /// <summary>Catalog key <c>Shelfwarden/UniversesPage.OrderStartsHint</c>.</summary>
         public const string OrderStartsHint = Prefix + "UniversesPage.OrderStartsHint";
 
+        /// <summary>Catalog key <c>Shelfwarden/UniversesPage.AddBookHint</c>.</summary>
+        public const string AddBookHint = Prefix + "UniversesPage.AddBookHint";
+
+        /// <summary>Catalog key <c>Shelfwarden/UniversesPage.Chronological</c>.</summary>
+        public const string Chronological = Prefix + "UniversesPage.Chronological";
+
         /// <summary>Catalog key <c>Shelfwarden/UniversesPage.TimelineNumericHint</c>.</summary>
         public const string TimelineNumericHint = Prefix + "UniversesPage.TimelineNumericHint";
 
@@ -1862,6 +1868,9 @@ public static class ShelfwardenStrings
 
         /// <summary>Catalog key <c>Shelfwarden/MetadataDialog.Intro</c>.</summary>
         public const string Intro = Prefix + "MetadataDialog.Intro";
+
+        /// <summary>Catalog key <c>Shelfwarden/MetadataDialog.SearchIntro</c>.</summary>
+        public const string SearchIntro = Prefix + "MetadataDialog.SearchIntro";
 
         /// <summary>Catalog key <c>Shelfwarden/MetadataDialog.Searching</c>.</summary>
         public const string Searching = Prefix + "MetadataDialog.Searching";

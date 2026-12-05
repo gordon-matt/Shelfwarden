@@ -41,6 +41,12 @@ public partial class UniverseDetail : ComponentBase
         _ => label,
     };
 
+    private string OrderLabel(string name) => name switch
+    {
+        "Chronological" => L[ShelfwardenStrings.UniversesPage.Chronological],
+        _ => name,
+    };
+
     private IEnumerable<TabDescriptor> Tabs => universe is null
         ? []
         :
