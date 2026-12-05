@@ -636,7 +636,6 @@ a.stat-card-link {
 .reader-iconbtn,
 .reader-textbtn,
 .reader-save,
-.reader-more,
 .reader-toc-item,
 .reader-entry-actions button,
 .reader-stepper button {
@@ -813,33 +812,6 @@ a.stat-card-link {
     width: 100%;
 }
 
-.reader-shell.reader-pdf-spread .pdf-pages-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    column-gap: 16px;
-    row-gap: 12px;
-}
-
-.reader-shell.reader-pdf-spread #pdf-viewer .pdf-page:not(.pdf-spread-solo) {
-    flex: 0 0 calc(50% - 8px);
-    width: calc(50% - 8px);
-    max-width: calc(50% - 8px);
-    display: flex;
-    justify-content: center;
-    margin: 0;
-}
-
-.reader-shell.reader-pdf-spread #pdf-viewer .pdf-page.pdf-spread-solo {
-    flex: 1 0 100%;
-    width: 100%;
-    max-width: 100%;
-    display: flex;
-    justify-content: center;
-    margin: 0;
-}
-
 #pdf-viewer .pdf-page {
     margin: 0 auto 1rem auto;
     background-color: var(--reader-paper);
@@ -955,6 +927,20 @@ a.stat-card-link {
     border-inline-start: 1px solid var(--reader-rule);
 }
 
+/* Size the contents drawer to its tabs so long translations stay on one line.
+   The title and list stretch to that width and wrap, instead of widening it further. */
+.reader-panel:not(.reader-settings-drawer) {
+    width: max-content;
+    min-width: min(380px, 100%);
+    max-width: 100%;
+}
+
+.reader-panel:not(.reader-settings-drawer) > .reader-panel-head,
+.reader-panel:not(.reader-settings-drawer) > .reader-panel-body {
+    width: 0;
+    min-width: 100%;
+}
+
 .reader-note-dialog {
     z-index: 60;
     top: 50%;
@@ -1000,14 +986,20 @@ a.stat-card-link {
 .reader-tabs {
     display: flex;
     flex: none;
+    flex-wrap: nowrap;
     gap: 2px;
+    width: max-content;
+    max-width: 100%;
     padding: 0 8px;
     border-bottom: 1px solid var(--reader-rule);
+    overflow: hidden;
 }
 
 .reader-tabs button {
-    padding: 11px 12px 9px;
-    font-size: 16px;
+    flex: none;
+    white-space: nowrap;
+    padding: 11px 10px 9px;
+    font-size: 15px;
     color: var(--reader-dim);
     background: none;
     border: 0;
@@ -1048,6 +1040,119 @@ a.stat-card-link {
     padding: 18px;
     color: var(--reader-dim);
     font-size: 15px;
+}
+
+.reader-find {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px 4px;
+}
+
+.reader-find input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--reader-rule);
+    border-radius: 6px;
+    background: var(--reader-raise);
+    color: var(--reader-ink);
+    font: inherit;
+}
+
+.reader-find-count {
+    margin: 0;
+    padding: 8px 18px 4px;
+    color: var(--reader-dim);
+    font-size: 13px;
+}
+
+.reader-find-hit {
+    display: block;
+    width: 100%;
+    padding: 10px 18px;
+    border: 0;
+    border-bottom: 1px solid var(--reader-rule);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.reader-find-hit:hover {
+    background: rgba(168, 134, 47, 0.08);
+}
+
+.reader-find-excerpt {
+    display: block;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.reader-find-mark {
+    background: rgba(226, 179, 64, 0.55);
+    color: inherit;
+}
+
+.reader-find-hit .reader-meta {
+    display: block;
+    margin: 4px 0 0;
+}
+
+.reader-format {
+    display: flex;
+    width: 100%;
+}
+
+.reader-format .btn {
+    flex: 1;
+}
+
+.reader-cite .form-check-input {
+    float: none;
+    margin: 0;
+    flex: none;
+}
+
+.reader-export-preview {
+    max-height: 180px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    overflow: auto;
+    border: 1px solid var(--reader-rule);
+    border-radius: 6px;
+    background: var(--reader-raise);
+    color: var(--reader-ink);
+    font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.reader-export-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--reader-rule);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.reader-export-action i {
+    font-size: 18px;
+    color: var(--reader-dim);
+}
+
+.reader-export-action small {
+    display: block;
+    color: var(--reader-dim);
+    font-size: 13px;
 }
 
 .reader-toc-item {
@@ -1174,15 +1279,6 @@ a.stat-card-link {
 .reader-stepper input[type="range"] {
     flex: 1;
     accent-color: var(--reader-gilt);
-}
-
-.reader-more {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--reader-rule);
 }
 
 .reader-check {
@@ -1325,18 +1421,20 @@ a.stat-card-link {
         display: none;
     }
 
-    .reader-shell.reader-pdf-spread .pdf-pages-wrapper {
-        display: block;
-    }
-
     .reader-panel {
         top: auto;
         inset-inline: 0;
         width: 100%;
+        min-width: 0;
         height: 86vh;
         border-inline-start: 0;
         border-top: 1px solid var(--reader-rule);
         border-radius: 10px 10px 0 0;
+    }
+
+    .reader-tabs {
+        width: 100%;
+        flex-wrap: wrap;
     }
 
 }

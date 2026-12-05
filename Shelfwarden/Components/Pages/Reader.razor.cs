@@ -31,7 +31,20 @@ public partial class Reader : ComponentBase
     private bool panelOpen;
     private ReaderTab panelTab = ReaderTab.Contents;
     private bool showSettings;
-    private bool showMoreSettings;
+    private bool exportOpen;
+    private bool exportMarkdown;
+    private bool exportCite = true;
+    private bool exportBookmarks;
+    private readonly List<ExportItem> exportItems = [];
+    private string searchQuery = string.Empty;
+    private string searchCommitted = string.Empty;
+    private bool searching;
+    private bool searchRan;
+    private bool searchTruncated;
+    private int searchToken;
+    private bool? pdfSearchable;
+    private bool pdfProbeRunning;
+    private readonly List<SearchHit> searchHits = [];
     private string? currentChapter;
     private string? currentHref;
     private int visibleBookmarkId;
@@ -57,10 +70,34 @@ public partial class Reader : ComponentBase
     {
         ReaderTab.Bookmarks => L[ShelfwardenStrings.Common.Bookmarks],
         ReaderTab.Passages => L[ShelfwardenStrings.Reader.Passages],
+        ReaderTab.Search => L[ShelfwardenStrings.Common.Search],
         _ => L[ShelfwardenStrings.Reader.Contents],
     };
 
-    private int ExportCount => panelTab == ReaderTab.Bookmarks ? bookmarks.Count : highlights.Count;
+    private int ExportCount => panelTab switch
+    {
+        ReaderTab.Bookmarks => bookmarks.Count,
+        ReaderTab.Passages => highlights.Count,
+        _ => 0,
+    };
+
+    private bool searchUnavailable => book?.FileFormat == EbookFormat.Pdf && pdfSearchable == false;
+
+    private string SearchCountLabel => searchHits.Count == 1
+        ? L[ShelfwardenStrings.Reader.SearchOneMatch]
+        : L[ShelfwardenStrings.Reader.SearchMatches, searchHits.Count];
+
+    private string? BookAuthor => book?.Authors.Count > 0 ? book.Authors[0].Name : null;
+
+    private string ExportTitle => exportBookmarks
+        ? exportItems.Count > 1
+            ? L[ShelfwardenStrings.Reader.ExportBookmarks]
+            : L[ShelfwardenStrings.Reader.ExportBookmark]
+        : exportItems.Count > 1
+            ? L[ShelfwardenStrings.Reader.ExportPassages]
+            : L[ShelfwardenStrings.Reader.ExportPassage];
+
+    private string ExportPreview => BuildExport();
 
     private string? activeTocHref => ActiveTocHref();
 
@@ -557,10 +594,18 @@ public partial class Reader : ComponentBase
 
     private void CloseOverlays()
     {
+        if (exportOpen)
+        {
+            exportOpen = false;
+            return;
+        }
+
         panelOpen = false;
         showSettings = false;
         CancelNote();
     }
+
+    private void CloseExport() => exportOpen = false;
 
     private void HandleShellKeyDown(KeyboardEventArgs e)
     {
@@ -839,65 +884,151 @@ public partial class Reader : ComponentBase
         catch (JSDisconnectedException) { }
     }
 
-    private async Task ExportAllAsync()
+    private void OpenExportAll()
     {
         if (panelTab == ReaderTab.Bookmarks)
         {
-            await DownloadAsync(BuildBookmarkExport(bookmarks), "bookmarks");
+            OpenExport(true, bookmarks.Select(BookmarkExportItem));
         }
         else if (panelTab == ReaderTab.Passages)
         {
-            await DownloadAsync(BuildHighlightExport(highlights), "passages");
+            OpenExport(false, highlights.Select(PassageExportItem));
         }
     }
 
-    private Task ExportBookmarkAsync(BookmarkDto bm) => DownloadAsync(BuildBookmarkExport([bm]), "bookmark");
+    private void OpenBookmarkExport(BookmarkDto bm) => OpenExport(true, [BookmarkExportItem(bm)]);
 
-    private Task ExportHighlightAsync(HighlightDto passage) => DownloadAsync(BuildHighlightExport([passage]), "passage");
+    private void OpenPassageExport(HighlightDto passage) => OpenExport(false, [PassageExportItem(passage)]);
 
-    private string BuildBookmarkExport(IEnumerable<BookmarkDto> rows)
+    private void OpenExport(bool bookmarksExport, IEnumerable<ExportItem> items)
     {
-        var lines = new List<string> { $"{L[ShelfwardenStrings.Common.Bookmarks]} — {book?.Title}", string.Empty };
-        foreach (var bm in rows)
-        {
-            string quote = string.IsNullOrWhiteSpace(bm.Excerpt) ? bm.Title ?? DefaultBookmarkTitle(bm) : bm.Excerpt!;
-            lines.Add("\"" + quote + "\"");
-            if (!string.IsNullOrWhiteSpace(bm.Chapter))
-            {
-                lines.Add("— " + bm.Chapter);
-            }
+        exportBookmarks = bookmarksExport;
+        exportItems.Clear();
+        exportItems.AddRange(items);
+        exportOpen = exportItems.Count > 0;
+    }
 
-            if (!string.IsNullOrWhiteSpace(bm.Note))
+    private ExportItem BookmarkExportItem(BookmarkDto bm)
+    {
+        string text = string.IsNullOrWhiteSpace(bm.Excerpt) ? bm.Title ?? DefaultBookmarkTitle(bm) : bm.Excerpt!;
+        return new ExportItem(true, text, bm.Note, bm.Chapter);
+    }
+
+    private static ExportItem PassageExportItem(HighlightDto passage)
+        => new(false, passage.Text, passage.Note, passage.Chapter);
+
+    private void OnExportCite(ChangeEventArgs e) => exportCite = e.Value is bool on && on;
+
+    private async Task SaveExportAsync()
+    {
+        string suffix = exportItems.Count > 1
+            ? exportBookmarks ? "bookmarks" : "passages"
+            : exportBookmarks ? "bookmark" : "passage";
+        string extension = exportMarkdown ? ".md" : ".txt";
+        await DownloadAsync(ExportPreview, suffix + extension);
+        await ToastAsync(L[ShelfwardenStrings.Reader.FileSaved]);
+    }
+
+    private Task CopyExportAsync() => CopyTextAsync(ExportPreview);
+
+    private string BuildExport()
+    {
+        bool markdown = exportMarkdown;
+        var lines = new List<string>();
+        if (exportItems.Count > 1)
+        {
+            string heading = exportBookmarks
+                ? L[ShelfwardenStrings.Reader.BookmarksFrom, book?.Title ?? string.Empty]
+                : L[ShelfwardenStrings.Reader.ExportHeading, book?.Title ?? string.Empty];
+            lines.Add(markdown ? "# " + heading : heading);
+            if (!string.IsNullOrWhiteSpace(BookAuthor))
             {
-                lines.Add(bm.Note);
+                lines.Add(markdown ? "*" + BookAuthor + "*" : BookAuthor!);
             }
 
             lines.Add(string.Empty);
         }
 
-        return string.Join('\n', lines).TrimEnd() + "\n";
-    }
-
-    private string BuildHighlightExport(IEnumerable<HighlightDto> rows)
-    {
-        var lines = new List<string> { $"{L[ShelfwardenStrings.Reader.ExportHeading, book?.Title ?? string.Empty]}", string.Empty };
-        foreach (var passage in rows)
+        string? chapter = null;
+        foreach (ExportItem item in exportItems)
         {
-            lines.Add("\"" + passage.Text + "\"");
-            if (!string.IsNullOrWhiteSpace(passage.Chapter))
+            if (exportItems.Count > 1
+                && !string.IsNullOrWhiteSpace(item.Chapter)
+                && !string.Equals(item.Chapter, chapter, StringComparison.Ordinal))
             {
-                lines.Add("— " + passage.Chapter);
+                chapter = item.Chapter;
+                lines.Add(markdown ? "## " + chapter : chapter);
+                lines.Add(string.Empty);
             }
 
-            if (!string.IsNullOrWhiteSpace(passage.Note))
+            string quote = TidyExportText(item.Text);
+            if (item.IsBookmark)
             {
-                lines.Add(passage.Note);
+                string tag = L[ShelfwardenStrings.Reader.BookmarkTag];
+                lines.Add(markdown ? "- " + tag + ": " + quote + "…" : "[" + tag + "] " + quote + "…");
+            }
+            else if (markdown)
+            {
+                lines.Add(string.Join('\n', quote.Split('\n').Select(line => "> " + line)));
+            }
+            else
+            {
+                lines.Add("\u201c" + quote + "\u201d");
+            }
+
+            if (exportCite)
+            {
+                lines.Add(string.Empty);
+                lines.Add("\u2014 " + Citation(item));
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.Note))
+            {
+                lines.Add(string.Empty);
+                lines.Add(item.IsBookmark
+                    ? (markdown ? "  - " + item.Note : "  " + item.Note)
+                    : markdown ? "- " + item.Note : L[ShelfwardenStrings.Reader.NotePrefix, item.Note]);
             }
 
             lines.Add(string.Empty);
         }
 
-        return string.Join('\n', lines).TrimEnd() + "\n";
+        string text = string.Join('\n', lines);
+        while (text.Contains("\n\n\n", StringComparison.Ordinal))
+        {
+            text = text.Replace("\n\n\n", "\n\n", StringComparison.Ordinal);
+        }
+
+        return text.Trim() + "\n";
+    }
+
+    private string Citation(ExportItem item)
+    {
+        var bits = new List<string>();
+        if (!string.IsNullOrWhiteSpace(book?.Title))
+        {
+            bits.Add(book.Title);
+        }
+
+        if (!string.IsNullOrWhiteSpace(BookAuthor))
+        {
+            bits.Add(BookAuthor!);
+        }
+
+        if (!string.IsNullOrWhiteSpace(item.Chapter))
+        {
+            bits.Add(item.Chapter);
+        }
+
+        return string.Join(", ", bits);
+    }
+
+    private static string TidyExportText(string text)
+    {
+        string normalized = text.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
+        string[] lines = normalized.Split('\n');
+        return string.Join('\n', lines.Select(line =>
+            string.Join(' ', line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)))).Trim();
     }
 
     private async Task DownloadAsync(string text, string suffix)
@@ -908,7 +1039,10 @@ public partial class Reader : ComponentBase
             title = title.Replace(c, '-');
         }
 
-        await InvokeReaderAsync("downloadText", title + " — " + suffix + ".txt", text);
+        string fileName = suffix.Contains('.')
+            ? title + " — " + suffix
+            : title + " — " + suffix + ".txt";
+        await InvokeReaderAsync("downloadText", fileName, text);
     }
 
     private static string PassageCopyText(HighlightDto passage)
@@ -942,6 +1076,17 @@ public partial class Reader : ComponentBase
         lastSavedCfi = null;
         panelOpen = false;
         showSettings = false;
+        exportOpen = false;
+        exportItems.Clear();
+        searchQuery = string.Empty;
+        searchCommitted = string.Empty;
+        searching = false;
+        searchRan = false;
+        searchTruncated = false;
+        searchToken++;
+        pdfSearchable = null;
+        pdfProbeRunning = false;
+        searchHits.Clear();
         currentChapter = null;
         currentHref = null;
         visibleBookmarkId = 0;
@@ -1032,11 +1177,134 @@ public partial class Reader : ComponentBase
         return slash >= 0 ? path[(slash + 1)..] : path;
     }
 
+    private async Task OpenSearchTabAsync()
+    {
+        panelTab = ReaderTab.Search;
+        if (book?.FileFormat != EbookFormat.Pdf || pdfSearchable is not null || pdfProbeRunning)
+        {
+            return;
+        }
+
+        pdfProbeRunning = true;
+        try
+        {
+            pdfSearchable = await JS.InvokeAsync<bool>("shelfwardenReader.pdfCanSearch");
+        }
+        catch (JSDisconnectedException)
+        {
+            pdfSearchable = true;
+        }
+        finally
+        {
+            pdfProbeRunning = false;
+        }
+    }
+
+    private void OnSearchInput(ChangeEventArgs e) => searchQuery = e.Value?.ToString() ?? string.Empty;
+
+    private async Task SearchAsync()
+    {
+        string query = searchQuery.Trim();
+        if (query.Length == 0 || searchUnavailable)
+        {
+            if (query.Length == 0)
+            {
+                searchHits.Clear();
+                searchRan = false;
+                searchTruncated = false;
+                searchCommitted = string.Empty;
+                await InvokeReaderAsync("clearSearch");
+            }
+
+            return;
+        }
+
+        int token = ++searchToken;
+        searching = true;
+        try
+        {
+            SearchResponse? response = await JS.InvokeAsync<SearchResponse>("shelfwardenReader.search", query);
+            if (token != searchToken || response is null || response.Cancelled)
+            {
+                return;
+            }
+
+            if (!response.Searchable)
+            {
+                pdfSearchable = false;
+                searchHits.Clear();
+                searchRan = false;
+                searchTruncated = false;
+                return;
+            }
+
+            pdfSearchable ??= true;
+            searchCommitted = query;
+            searchHits.Clear();
+            if (response.Hits is { Count: > 0 })
+            {
+                searchHits.AddRange(response.Hits);
+            }
+
+            searchTruncated = response.Truncated;
+            searchRan = true;
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            if (token == searchToken)
+            {
+                searching = false;
+            }
+        }
+    }
+
+    private async Task GoToSearchHitAsync(SearchHit hit)
+    {
+        if (!string.IsNullOrWhiteSpace(hit.Cfi))
+        {
+            await InvokeReaderAsync("gotoEpub", hit.Cfi);
+            return;
+        }
+
+        if (hit.Page is int page)
+        {
+            await InvokeReaderAsync("gotoPdfPage", page);
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(hit.Href))
+        {
+            await InvokeReaderAsync("gotoEpub", hit.Href);
+        }
+    }
+
+    private static (string Before, string Match, string After) SplitExcerpt(string? excerpt, string query)
+    {
+        string text = excerpt ?? string.Empty;
+        string needle = query.Trim();
+        if (text.Length == 0 || needle.Length == 0)
+        {
+            return (text, string.Empty, string.Empty);
+        }
+
+        int at = text.IndexOf(needle, StringComparison.OrdinalIgnoreCase);
+        if (at < 0)
+        {
+            return (text, string.Empty, string.Empty);
+        }
+
+        return (text[..at], text.Substring(at, needle.Length), text[(at + needle.Length)..]);
+    }
+
     private enum ReaderTab
     {
         Contents,
         Bookmarks,
         Passages,
+        Search,
     }
 
     private enum NoteTarget
@@ -1064,4 +1332,30 @@ public partial class Reader : ComponentBase
         bool Hyphenate);
 
     private record PdfMountResult(int PageCount);
+
+    private sealed record ExportItem(bool IsBookmark, string Text, string? Note, string? Chapter);
+
+    private sealed class SearchResponse
+    {
+        public bool Searchable { get; set; }
+
+        public bool Cancelled { get; set; }
+
+        public bool Truncated { get; set; }
+
+        public List<SearchHit>? Hits { get; set; }
+    }
+
+    private sealed class SearchHit
+    {
+        public string Excerpt { get; set; } = string.Empty;
+
+        public string? Chapter { get; set; }
+
+        public string? Cfi { get; set; }
+
+        public string? Href { get; set; }
+
+        public int? Page { get; set; }
+    }
 }

@@ -1874,6 +1874,75 @@ public static class ShelfwardenStrings
         /// <summary>Catalog key <c>Shelfwarden/Reader.ExportHeading</c>.</summary>
         public const string ExportHeading = Prefix + "Reader.ExportHeading";
 
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchThisBook</c>.</summary>
+        public const string SearchThisBook = Prefix + "Reader.SearchThisBook";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchMatches</c>.</summary>
+        public const string SearchMatches = Prefix + "Reader.SearchMatches";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchOneMatch</c>.</summary>
+        public const string SearchOneMatch = Prefix + "Reader.SearchOneMatch";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.NoMatches</c>.</summary>
+        public const string NoMatches = Prefix + "Reader.NoMatches";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchingBook</c>.</summary>
+        public const string SearchingBook = Prefix + "Reader.SearchingBook";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchScanned</c>.</summary>
+        public const string SearchScanned = Prefix + "Reader.SearchScanned";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SearchTruncated</c>.</summary>
+        public const string SearchTruncated = Prefix + "Reader.SearchTruncated";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportBookmarks</c>.</summary>
+        public const string ExportBookmarks = Prefix + "Reader.ExportBookmarks";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportBookmark</c>.</summary>
+        public const string ExportBookmark = Prefix + "Reader.ExportBookmark";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportPassages</c>.</summary>
+        public const string ExportPassages = Prefix + "Reader.ExportPassages";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.ExportPassage</c>.</summary>
+        public const string ExportPassage = Prefix + "Reader.ExportPassage";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.PlainText</c>.</summary>
+        public const string PlainText = Prefix + "Reader.PlainText";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Markdown</c>.</summary>
+        public const string Markdown = Prefix + "Reader.Markdown";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.IncludeCitation</c>.</summary>
+        public const string IncludeCitation = Prefix + "Reader.IncludeCitation";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.SaveFile</c>.</summary>
+        public const string SaveFile = Prefix + "Reader.SaveFile";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.DownloadsText</c>.</summary>
+        public const string DownloadsText = Prefix + "Reader.DownloadsText";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.DownloadsMarkdown</c>.</summary>
+        public const string DownloadsMarkdown = Prefix + "Reader.DownloadsMarkdown";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.CopyHint</c>.</summary>
+        public const string CopyHint = Prefix + "Reader.CopyHint";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.BookmarksFrom</c>.</summary>
+        public const string BookmarksFrom = Prefix + "Reader.BookmarksFrom";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.BookmarkTag</c>.</summary>
+        public const string BookmarkTag = Prefix + "Reader.BookmarkTag";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.NotePrefix</c>.</summary>
+        public const string NotePrefix = Prefix + "Reader.NotePrefix";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.Export</c>.</summary>
+        public const string Export = Prefix + "Reader.Export";
+
+        /// <summary>Catalog key <c>Shelfwarden/Reader.FileSaved</c>.</summary>
+        public const string FileSaved = Prefix + "Reader.FileSaved";
+
     }
 
     /// <summary>Keys for BookEdit text.</summary>
